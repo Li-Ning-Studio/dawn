@@ -8,6 +8,13 @@
  * ------------------------------------------------------------
  */
 {
+  "shopify": {
+    "checkout": {
+      "payment_gateway": {
+        "deferred_payment_label": "Pay later by invoice"
+      }
+    }
+  },
   "studio": {
     "labels": {
       "customisations": "Customisations"
