@@ -288,24 +288,24 @@
       "announcement": "Meddelande",
       "menu": "Meny",
       "cart_count": {
-        "one": "{{ count }} artikel",
+        "one": "{{ count }} vara",
         "other": "{{ count }} artiklar"
       }
     },
     "cart": {
       "title": "Din varukorg",
-      "caption": "Varukorgsartiklar",
+      "caption": "Varor i väskan",
       "remove_title": "Ta bort {{ title }}",
-      "note": "Beställ särskilda instruktioner",
-      "checkout": "Gå till kassan",
+      "note": "Särskilda instruktioner för beställningen",
+      "checkout": "Kolla in",
       "empty": "Din varukorg är tom",
-      "cart_error": "Ett fel uppstod när du uppdaterade din varukorg. Försök igen.",
-      "cart_quantity_error_html": "Du kan endast lägga till {{ quantity }} av denna artikel i din varukorg.",
+      "cart_error": "Ett fel uppstod när din varukorg skulle uppdateras. Försök igen.",
+      "cart_quantity_error_html": "Du kan bara lägga {{ quantity }} av den här varan i din varukorg.",
       "headings": {
         "product": "Produkt",
         "price": "Pris",
         "total": "Totalt",
-        "quantity": "Kvantitet",
+        "quantity": "Antal",
         "image": "Produktbild"
       },
       "update": "Uppdatera",
@@ -314,33 +314,37 @@
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Logga in</a> för att gå till kassan snabbare."
       },
       "estimated_total": "Beräknad totalsumma",
-      "new_estimated_total": "Nytt beräknat totalbelopp",
-      "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Tullavgifter och skatter ingår. Rabatter och <a href=\"{{ link }}\">fraktkostnad</a> beräknas i kassan.",
-      "duties_and_taxes_included_shipping_at_checkout_without_policy": "Tullavgifter och skatter ingår. Rabatter och fraktkostnad beräknas i kassan.",
-      "taxes_included_shipping_at_checkout_with_policy_html": "Skatter ingår. Rabatter och <a href=\"{{ link }}\">fraktkostnad</a> beräknas i kassan.",
-      "taxes_included_shipping_at_checkout_without_policy": "Skatter ingår. Rabatter och fraktkostnad beräknas i kassan.",
-      "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Tullavgifter ingår. Skatter, rabatter och <a href=\"{{ link }}\">fraktkostnad</a> beräknas i kassan.",
-      "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Tullavgifter ingår. Skatter, rabatter och fraktkostnad beräknas i kassan.",
-      "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Skatter, rabatter och <a href=\"{{ link }}\">fraktkostnad</a> beräknas i kassan.",
-      "taxes_at_checkout_shipping_at_checkout_without_policy": "Skatter, rabatter och fraktkostnad beräknas i kassan."
+      "new_estimated_total": "Nytt uppskattat totalbelopp",
+      "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Tullar och skatter ingår. Rabatter och <a href=\"{{ link }}\">frakt</a> beräknas i kassan.",
+      "duties_and_taxes_included_shipping_at_checkout_without_policy": "Tullar och skatter ingår. Rabatter och frakt beräknas i kassan.",
+      "taxes_included_shipping_at_checkout_with_policy_html": "Skatter ingår. Rabatter och <a href=\"{{ link }}\">frakt</a> beräknas i kassan.",
+      "taxes_included_shipping_at_checkout_without_policy": "Skatter ingår. Rabatter och frakt beräknas i kassan.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Tullar ingår. Skatter, rabatter och <a href=\"{{ link }}\">frakt</a> beräknas i kassan.",
+      "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Tullar ingår. Skatter, rabatter och frakt beräknas i kassan.",
+      "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Skatter, rabatter och <a href=\"{{ link }}\">frakt</a> beräknas i kassan.",
+      "taxes_at_checkout_shipping_at_checkout_without_policy": "Skatter, rabatter och frakt beräknas i kassan.",
+      "show_bundle": "Visa paketet",
+      "hide_bundle": "Dölj paketet"
     },
     "footer": {
-      "payment": "Betalningsmetoder"
+      "payment": "Betalningsmetoder",
+      "communication_channels": "Kommunikationskanaler",
+      "social_links": "Länkar till sociala medier"
     },
     "featured_blog": {
       "view_all": "Visa alla",
       "onboarding_title": "Blogginlägg",
-      "onboarding_content": "Ge en sammanfattning av dina bloggposter till dina kunder"
+      "onboarding_content": "Ge dina kunder en sammanfattning av ditt blogginlägg"
     },
     "featured_collection": {
       "view_all": "Visa alla",
-      "view_all_label": "Visa alla produkter i produktserien {{ collection_name }}"
+      "view_all_label": "Visa alla produkter i kollektionen {{ collection_name }}"
     },
     "collection_list": {
       "view_all": "Visa alla"
     },
     "collection_template": {
-      "title": "Produktserie",
+      "title": "Kollektion",
       "empty": "Inga produkter hittades",
       "use_fewer_filters_html": "Använd färre filter eller <a class=\"{{ class }}\" href=\"{{ link }}\">ta bort alla</a>"
     },
@@ -348,48 +352,56 @@
       "load_video": "Ladda video: {{ description }}"
     },
     "slideshow": {
-      "load_slide": "Ladda bild",
+      "load_slide": "Ladda bilden",
       "previous_slideshow": "Föregående bild",
-      "next_slideshow": "Nästa bild",
+      "next_slideshow": "Nästa bildruta",
       "pause_slideshow": "Pausa bildspelet",
       "play_slideshow": "Spela bildspel",
       "carousel": "Karusell",
-      "slide": "Bild"
+      "slide": "Bildspel"
     },
     "page": {
-      "title": "Sidrubrik"
+      "title": "Sidtitel"
     },
     "announcements": {
-      "previous_announcement": "Tidigare meddelande",
-      "next_announcement": "Kommande meddelande",
+      "previous_announcement": "Föregående meddelande",
+      "next_announcement": "Nästa meddelande",
       "carousel": "Karusell",
       "announcement": "Meddelande",
       "announcement_bar": "Meddelandefält"
     },
     "quick_order_list": {
-      "product_total": "Delsumma för produkt",
-      "view_cart": "Visa varukorg",
-      "each": "{{ money }}/st.",
+      "product_total": "Delsumma för produkterna",
+      "view_cart": "Visa varukorgen",
+      "each": "{{ money }}/st",
       "product": "Produkt",
       "variant": "Variant",
-      "variant_total": "Totalbelopp för variant",
+      "variant_total": "Totalt antal varianter",
       "items_added": {
-        "one": "{{ quantity }} artikel lades till",
-        "other": "{{ quantity }} artiklar lades till"
+        "one": "{{ quantity }} vara har lagts till",
+        "other": "{{ quantity }} artiklar har lagts till"
       },
       "items_removed": {
-        "one": "{{ quantity }} artikel togs bort",
+        "one": "{{ quantity }} artikel borttagen",
         "other": "{{ quantity }} artiklar togs bort"
       },
       "product_variants": "Produktvarianter",
-      "total_items": "Totalt antal artiklar",
+      "total_items": "Totalt antal objekt",
       "remove_all_items_confirmation": "Ta bort alla {{ quantity }} artiklar från din varukorg?",
       "remove_all": "Ta bort alla",
       "cancel": "Avbryt",
-      "remove_all_single_item_confirmation": "Vill du ta bort 1 artikel från varukorgen?",
-      "min_error": "Den här artikeln har minst {{ min }}",
-      "max_error": "Den här artikeln har max {{ max }}",
-      "step_error": "Du kan endast lägga till den här artikeln med ökningar om {{ step }}"
+      "remove_all_single_item_confirmation": "Ta bort 1 artikel från din varukorg?",
+      "min_error": "Den här artikeln har ett minimum på {{ min }}",
+      "max_error": "Den här artikeln har ett maximum på {{ max }}",
+      "step_error": "Du kan bara lägga till den här artikeln i steg om {{ step }}"
+    },
+    "main-product": {
+      "download_catalog": "Ladda ner produktkatalogen"
+    },
+    "brand_assets": {
+      "download": "Ladda ner",
+      "empty": "Inga varumärkestillgångar tillgängliga ännu.",
+      "uncategorized": "Annat"
     }
   },
   "localization": {
@@ -2143,7 +2155,8 @@
         "draft_order_payment_due_later_terms": "Du kommer att vara på {{translatedName}}-villkor när din beställning har bekräftats.",
         "draft_order_payment_due_on_fulfillment": "Din betalning ska göras när din beställning har bekräftats och fullföljts.",
         "draft_order_deposit_due_later": "{{depositAmount}} ska betalas när din beställning bekräftas. Resterande belopp betalas enligt villkoren för {{translatedName}}.",
-        "draft_order_deposit_due_on_fulfillment": "{{depositAmount}} ska betalas när din beställning bekräftas. Resterande belopp betalas när din beställning har fullgjorts."
+        "draft_order_deposit_due_on_fulfillment": "{{depositAmount}} ska betalas när din beställning bekräftas. Resterande belopp betalas när din beställning har fullgjorts.",
+        "deferred_payment_label": "Betala senare mot faktura"
       },
       "payment_summary": {
         "credit_card_expires_on_notice": "Går ut %{month}/%{year}",
