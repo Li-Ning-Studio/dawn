@@ -137,6 +137,29 @@
   .hc-l.is-disc{color:var(--sale)}
   .hc-tot{border-top:1px solid #e1dcd2;margin-top:8px;padding-top:16px;font-weight:800;font-size:22px}
   .hc-note{font-size:13px;color:var(--soft);margin:4px 0 18px}
+  .hc-note--sticky{margin:-4px 0 10px;font-size:12px}
+  .hc-osbtn{display:block;width:100%;margin:0 0 12px;background:transparent;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:14px;font:700 13px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+  .hc-osbtn:hover{background:var(--ink);color:#fff}
+  .hc-osd{border:0;border-radius:12px;padding:0;width:min(920px,calc(100vw - 32px));max-height:calc(100vh - 48px);color:var(--ink);background:#fff}
+  .hc-osd::backdrop{background:rgba(0,0,0,.45)}
+  .hc-osd-in{padding:28px 28px 8px;overflow:auto;max-height:calc(100vh - 140px)}
+  .hc-osd-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+  .hc-osd-head h2{font:italic 800 26px/1 var(--display);text-transform:uppercase;margin:0 0 6px}
+  .hc-osd-head p{margin:0;color:var(--soft);font-size:13px}
+  .hc-osd-x{background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--ink)}
+  .hc-osd-t{width:100%;border-collapse:collapse;font-size:14px}
+  .hc-osd-t th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border-bottom:1.5px solid var(--ink);padding:8px 8px 8px 0}
+  .hc-osd-t td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .hc-osd-t td span{display:block;color:var(--soft);font-size:12px;margin-top:2px}
+  .hc-osd-t .n{text-align:right;white-space:nowrap}
+  .hc-osd-t tfoot td{border-bottom:0;padding-top:8px}
+  .hc-osd-t tfoot tr.tot td{font-weight:800;font-size:16px;border-top:1.5px solid var(--ink);padding-top:12px}
+  .hc-osd-note{font-size:12px;color:var(--soft);margin:8px 0 0;text-align:right}
+  .hc-osd-act{display:flex;gap:10px;justify-content:flex-end;padding:16px 28px 24px}
+  .hc-osd-act button{border-radius:999px;padding:13px 22px;font:700 13px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+  .hc-osd-print{background:var(--ink);color:#fff;border:0}
+  .hc-osd-close{background:transparent;border:1.5px solid var(--ink);color:var(--ink)}
+  @media (max-width:749px){.hc-osd-in{padding:20px 16px 4px}.hc-osd-t{font-size:12px}.hc-osd-t th:nth-child(2),.hc-osd-t td:nth-child(2){display:none}.hc-osd-act{padding:12px 16px 18px}}
   .hc-cta{display:block;width:100%;border:0;cursor:pointer;background:var(--ink);color:#fff;border-radius:999px;padding:18px;font:700 14px/1 var(--body);letter-spacing:.2em;text-transform:uppercase}
   .hc-cta:hover{background:#2a2a2a}
   .hc-dyn{margin-top:10px}
@@ -195,6 +218,21 @@
   }
 </style>
 
+{%- liquid
+  # Momstekst: B2B-priser er altid uden moms
+  assign tax_note = s.label_tax
+  if customer.b2b?
+    assign b2b_cc = localization.country.iso_code
+    if customer.current_location.shipping_address.country_code != blank
+      assign b2b_cc = customer.current_location.shipping_address.country_code
+    endif
+    if b2b_cc == 'DK'
+      assign tax_note = s.label_tax_b2b_dk
+    else
+      assign tax_note = s.label_tax_b2b
+    endif
+  endif
+-%}
 <div class="hc" id="hc-{{ section.id }}" data-hc data-section="{{ section.id }}">
   <div class="hc-wrap">
   {%- if cart.item_count == 0 -%}
@@ -303,7 +341,10 @@
         {%- endfor -%}
         <div class="hc-l"><span>{{ s.label_shipping | escape }}</span><span>{{ s.label_shipping_val | escape }}</span></div>
         <div class="hc-l hc-tot"><span>{{ s.label_total | escape }}</span><span>{{ cart.total_price | money_with_currency }}</span></div>
-        <p class="hc-note">{{ s.label_tax | escape }}</p>
+        <p class="hc-note">{{ tax_note | escape }}</p>
+        {%- if customer.b2b? -%}
+          <button type="button" class="hc-osbtn" data-hc-os>{{ s.label_os | escape }}</button>
+        {%- endif -%}
         <form action="{{ routes.cart_url }}" method="post" id="hc-form-{{ section.id }}">
           <button type="submit" name="checkout" class="hc-cta">{{ s.label_checkout | escape }}</button>
         </form>
@@ -360,10 +401,54 @@
     {%- endif -%}
   {%- endif -%}
 
+  {%- if customer.b2b? and cart.item_count > 0 -%}
+    <dialog class="hc-osd" data-hc-osd aria-label="{{ s.label_os | escape }}">
+      <div class="hc-osd-in" data-hc-osdoc>
+        <div class="hc-osd-head">
+          <div>
+            <h2>{{ s.label_os_title | escape }}</h2>
+            <p>{{ customer.current_company.name | default: customer.name | escape }} · {{ 'now' | date: '%Y-%m-%d' }} · {{ cart.item_count }} {{ s.label_items | escape }}</p>
+          </div>
+          <button type="button" class="hc-osd-x" data-hc-osclose aria-label="Close">×</button>
+        </div>
+        <table class="hc-osd-t">
+          <thead><tr><th>{{ s.label_os_product | escape }}</th><th>{{ s.label_os_sku | escape }}</th><th class="n">{{ s.label_os_qty | escape }}</th><th class="n">{{ s.label_os_unit | escape }}</th><th class="n">{{ s.label_os_line | escape }}</th></tr></thead>
+          <tbody>
+          {%- for li in cart.items -%}
+            <tr>
+              <td><strong>{{ li.product.title | escape }}</strong>
+                {%- unless li.product.has_only_default_variant -%}<span>{{ li.variant.title | escape }}</span>{%- endunless -%}
+                {%- for prop in li.properties -%}{%- assign first = prop.first | slice: 0 -%}{%- if prop.last != blank and first != '_' -%}<span>{{ prop.first | escape }}: {{ prop.last | escape }}</span>{%- endif -%}{%- endfor -%}
+              </td>
+              <td>{{ li.sku | default: '–' | escape }}</td>
+              <td class="n">{{ li.quantity }}</td>
+              <td class="n">{{ li.final_price | money }}</td>
+              <td class="n">{{ li.final_line_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+          </tbody>
+          <tfoot>
+            <tr><td colspan="4">{{ s.label_subtotal | escape }}</td><td class="n">{{ cart.items_subtotal_price | money }}</td></tr>
+            {%- for d in cart.cart_level_discount_applications -%}
+              <tr><td colspan="4">{{ d.title | escape }}</td><td class="n">−{{ d.total_allocated_amount | money }}</td></tr>
+            {%- endfor -%}
+            <tr class="tot"><td colspan="4">{{ s.label_total | escape }}</td><td class="n">{{ cart.total_price | money_with_currency }}</td></tr>
+          </tfoot>
+        </table>
+        <p class="hc-osd-note">{{ tax_note | escape }}</p>
+      </div>
+      <div class="hc-osd-act">
+        <button type="button" class="hc-osd-print" data-hc-print>{{ s.label_os_print | escape }}</button>
+        <button type="button" class="hc-osd-close" data-hc-osclose>{{ s.label_os_close | escape }}</button>
+      </div>
+    </dialog>
+  {%- endif -%}
+
   {%- if cart.item_count > 0 -%}
     <div class="hc-spacer"></div>
     <div class="hc-sticky">
       <div class="hc-l"><span>{{ s.label_total | escape }}</span><span>{{ cart.total_price | money }}</span></div>
+      {%- if customer.b2b? -%}<p class="hc-note hc-note--sticky">{{ tax_note | escape }}</p>{%- endif -%}
       <button type="submit" form="hc-form-{{ section.id }}" name="checkout" class="hc-cta">{{ s.label_checkout | escape }}</button>
     </div>
   {%- endif -%}
@@ -428,8 +513,30 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrows); else arrows();
 
   document.addEventListener('click', function(e){
+    if (e.target.matches && e.target.matches('dialog[data-hc-osd]')) { e.target.close(); return; }
     var t = e.target.closest('[data-hc] button');
     if (!t) return;
+
+    /* B2B ordreoversigt */
+    if (t.hasAttribute('data-hc-os')) {
+      var d = document.querySelector('[data-hc-osd]');
+      if (d && d.showModal) d.showModal(); else if (d) d.setAttribute('open', '');
+      return;
+    }
+    if (t.hasAttribute('data-hc-osclose')) {
+      var dc = t.closest('dialog'); if (dc && dc.close) dc.close(); else if (dc) dc.removeAttribute('open');
+      return;
+    }
+    if (t.hasAttribute('data-hc-print')) {
+      var doc = t.closest('dialog').querySelector('[data-hc-osdoc]').cloneNode(true);
+      var x = doc.querySelector('.hc-osd-x'); if (x) x.remove();
+      var w = window.open('', '_blank');
+      if (!w) { window.print(); return; }
+      w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Order summary</title><style>body{font:14px/1.4 -apple-system,Helvetica,Arial,sans-serif;color:#111;margin:32px}h2{font-size:22px;margin:0 0 4px;text-transform:uppercase}.hc-osd-head p{color:#666;margin:0 0 18px;font-size:12px}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#666;border-bottom:1.5px solid #111;padding:6px 8px 6px 0}td{padding:8px 8px 8px 0;border-bottom:1px solid #ddd;vertical-align:top}td span{display:block;color:#666;font-size:11px}.n{text-align:right;white-space:nowrap}tfoot td{border-bottom:0}tr.tot td{font-weight:800;border-top:1.5px solid #111}.hc-osd-note{font-size:11px;color:#666;text-align:right}</style></head><body>' + doc.innerHTML + '</body></html>');
+      w.document.close(); w.focus();
+      setTimeout(function(){ w.print(); }, 250);
+      return;
+    }
 
     if (t.hasAttribute('data-hc-arrow')) {
       var rail = t.parentNode.querySelector('.hc-rail');
@@ -494,6 +601,17 @@
     { "type": "text", "id": "label_shipping_val", "label": "Fragt-tekst", "default": "Calculated at checkout" },
     { "type": "text", "id": "label_total", "label": "Total", "default": "Total" },
     { "type": "text", "id": "label_tax", "label": "Moms-tekst", "default": "Taxes included." },
+    { "type": "text", "id": "label_tax_b2b_dk", "label": "Moms-tekst B2B – Danmark", "default": "Prices excl. VAT. 25% Danish VAT is added at checkout." },
+    { "type": "text", "id": "label_tax_b2b", "label": "Moms-tekst B2B – andre lande", "default": "Prices excl. VAT." },
+    { "type": "text", "id": "label_os", "label": "B2B: knap til ordreoversigt", "default": "View order summary" },
+    { "type": "text", "id": "label_os_title", "label": "B2B: overskrift i ordreoversigt", "default": "Order summary" },
+    { "type": "text", "id": "label_os_product", "label": "B2B: kolonne produkt", "default": "Product" },
+    { "type": "text", "id": "label_os_sku", "label": "B2B: kolonne varenummer", "default": "SKU" },
+    { "type": "text", "id": "label_os_qty", "label": "B2B: kolonne antal", "default": "Qty" },
+    { "type": "text", "id": "label_os_unit", "label": "B2B: kolonne stykpris", "default": "Unit price" },
+    { "type": "text", "id": "label_os_line", "label": "B2B: kolonne linjetotal", "default": "Line total" },
+    { "type": "text", "id": "label_os_print", "label": "B2B: knap print", "default": "Print / Save PDF" },
+    { "type": "text", "id": "label_os_close", "label": "B2B: knap luk", "default": "Close" },
     { "type": "text", "id": "label_checkout", "label": "Knap", "default": "Check out" }
   ],
   "presets": [{ "name": "HUNDRED Kurv" }],
