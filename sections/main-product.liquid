@@ -151,7 +151,7 @@
                   </p>
                 {%- endif -%}
               {%- when 'price' -%}
-                {%- if product.available or section.settings.display_price_out_of_stock -%}
+                {%- if customer.b2b? -%}{%- comment -%}B2B: prisen staar i variantlisten{%- endcomment -%}{%- elsif product.available or section.settings.display_price_out_of_stock -%}
                   <div
                     style="margin-top: 0.6rem; margin-bottom: 0rem"
                     id="price-{{ section.id }}"
@@ -277,7 +277,7 @@
                 {%- liquid
                   assign collapsible_tab_open = block.settings.open_by_default
                 -%}
-                {%- if block.settings.content != blank or block.settings.page.content != blank -%}
+                {%- if customer.b2b? and block.settings.heading contains 'Shipping' -%}{%- comment -%}B2B: ingen Shipping og Returns{%- endcomment -%}{%- elsif block.settings.content != blank or block.settings.page.content != blank -%}
                   <div
                     class="product__accordion accordion quick-add-hidden"
                     {{ block.shopify_attributes }}
