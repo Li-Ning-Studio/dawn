@@ -1634,7 +1634,7 @@
         "discount_and_gift_card_savings_notice": "Efter %{discount_amount} i rabatter og %{gift_card_amount} i gavekort",
         "cost_table_title": "Omkostningsoversigt",
         "cost_table_item_column_header": "Genstand",
-        "estimated_tax_label": "Anslået skat",
+        "estimated_tax_label": "Anslået moms",
         "amount_off_shipping": "%{amount} rabat på fragt",
         "deferred_payment_info": {
           "title": "Betaling af %{amount_due} forfalder den %{due_at}",
@@ -1691,9 +1691,9 @@
         "pickup_unavailable_banner_body": {
           "ship_to_address": "Send til adressen"
         },
-        "estimated_taxes_label": "Estimeret skat",
-        "estimated_taxes_finalization_tooltip_content": "Den endelige afgift og det samlede beløb bekræftes via e-mail eller sms, efter du har afgivet din bestilling.",
-        "estimated_taxes_finalization_tooltip_content_short": "Skat fastlagt efter betaling",
+        "estimated_taxes_label": "Estimeret moms",
+        "estimated_taxes_finalization_tooltip_content": "Den endelige moms og det samlede beløb bekræftes via e-mail eller sms, efter du har afgivet din bestilling.",
+        "estimated_taxes_finalization_tooltip_content_short": "Moms fastlægges efter betaling",
         "order_total_label": "Ordretotal",
         "price_after_discount_aria_text": "Nedsat pris",
         "partial_total_label": "Total",
@@ -1758,7 +1758,8 @@
             "other": "%{price} pr. %{count} varer"
           }
         },
-        "updated_shipping_method": "Opdateret forsendelsesmetode: %{shipping_method}"
+        "updated_shipping_method": "Opdateret forsendelsesmetode: %{shipping_method}",
+        "information_estimated_taxes_label": "Moms (anslået)"
       },
       "order_payment_collection": {
         "custom_line_item_description": "Beløb til betaling for ordre %{order_name}",
