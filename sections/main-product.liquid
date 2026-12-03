@@ -165,8 +165,75 @@
                       price_class: 'price--large',
                       show_compare_at_price: true,
                       show_savings_percent: true,
-                      show_tax_note: true
+                      show_tax_note: false
                     -%}
+                    {%- liquid
+                      assign hb_v = product.selected_or_first_available_variant
+                      assign hb_lang = request.locale.iso_code | slice: 0, 2
+                      case hb_lang
+                        when 'da' or 'nb' or 'no'
+                          assign hb_stock = 'På lager'
+                        when 'sv'
+                          assign hb_stock = 'I lager'
+                        when 'de'
+                          assign hb_stock = 'Auf Lager'
+                        when 'fr' or 'es'
+                          assign hb_stock = 'En stock'
+                        when 'nl'
+                          assign hb_stock = 'Op voorraad'
+                        when 'fi'
+                          assign hb_stock = 'Varastossa'
+                        else
+                          assign hb_stock = 'In stock'
+                      endcase
+                      assign hb_cc = localization.country.iso_code
+                      assign hb_info = ''
+                      case hb_cc
+                        when 'DK'
+                          assign hb_days = '2–3'
+                          assign hb_amt_local = '610 kr.'
+                        when 'SE'
+                          assign hb_days = '2–4'
+                          assign hb_amt_local = '910 kr'
+                        when 'DE'
+                          assign hb_days = '2–3'
+                          assign hb_amt_local = '79 €'
+                          assign hb_amt_en = '€79'
+                        when 'FR'
+                          assign hb_days = '2–3'
+                          assign hb_amt_local = '99 €'
+                          assign hb_amt_en = '€99'
+                      endcase
+                      if hb_days != blank
+                        assign hb_amt = hb_amt_local
+                        if hb_lang == 'en' and hb_amt_en != blank
+                          assign hb_amt = hb_amt_en
+                        endif
+                        case hb_lang
+                          when 'da'
+                            assign hb_info = 'Fri fragt til pakkeshop ved køb over ' | append: hb_amt | append: ' · Levering ' | append: hb_days | append: ' hverdage'
+                          when 'sv'
+                            assign hb_info = 'Fri frakt till paketombud vid köp över ' | append: hb_amt | append: ' · Leverans ' | append: hb_days | append: ' vardagar'
+                          when 'de'
+                            assign hb_info = 'Kostenloser Versand an Paketshop bei Bestellungen über ' | append: hb_amt | append: ' · Lieferung in ' | append: hb_days | append: ' Werktagen'
+                          when 'fr'
+                            assign hb_info = 'Livraison gratuite en point relais dès ' | append: hb_amt | append: ' d’achat · Livraison en ' | append: hb_days | append: ' jours ouvrés'
+                          else
+                            assign hb_info = 'Free shipping to parcel shop on orders over ' | append: hb_amt | append: ' · Delivery ' | append: hb_days | append: ' business days'
+                        endcase
+                      endif
+                    -%}
+                    {%- if hb_v.available -%}
+                      <span class="hb-instock"><span class="hb-instock__dot" aria-hidden="true"></span>{{ hb_stock }}</span>
+                    {%- endif -%}
+                    {%- if hb_info != blank -%}
+                      <p class="hb-shipinfo">{{ hb_info }}</p>
+                    {%- endif -%}
+                    <style>
+                      #price-{{ section.id }} .hb-instock{display:inline-flex;align-items:center;gap:.5rem;margin-top:.6rem;padding:.3rem .9rem;border-radius:99px;background:#e8f5ec;color:#1e7a3c;font-size:1.25rem;font-weight:600;line-height:1.4}
+                      #price-{{ section.id }} .hb-instock__dot{width:.7rem;height:.7rem;border-radius:50%;background:#22a04b}
+                      #price-{{ section.id }} .hb-shipinfo{margin:.6rem 0 0;font-size:1.3rem;line-height:1.5;color:rgba(var(--color-foreground),.75)}
+                    </style>
                   </div>
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
