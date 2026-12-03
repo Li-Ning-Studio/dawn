@@ -1,0 +1,247 @@
+{%- comment -%}
+HUNDRED – B2B account application (skjult side, kun via direkte link).
+Sendes med Shopifys kontaktformular til butikkens e-mail.
+{%- endcomment -%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap">
+
+<style>
+.hba{
+--bg:#0a0a0b;--panel:#131315;--line:#2a2722;--text:#f3efe7;--soft:#cfc9be;--muted:#8c867b;
+--gold:#f2a81d;--ember:#e5701a;--warn:#ff8a65;--ok:#7bc47f;
+--display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+--body:"Barlow","Helvetica Neue",Arial,sans-serif;
+background:var(--bg);color:var(--text);font:16px/1.6 var(--body);letter-spacing:0;
+padding-block:clamp(60px,10vh,110px);
+}
+.hba *{box-sizing:border-box}
+.hba-wrap{max-width:820px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.hba .hba-title{font:italic 900 clamp(46px,7vw,88px)/.88 var(--display);text-transform:uppercase;margin:0 0 14px;letter-spacing:-.01em;
+background:linear-gradient(180deg,#ffc94a,var(--gold) 45%,var(--ember));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hba-intro{color:var(--soft);max-width:60ch;margin:0 0 40px}
+.hba-intro p{margin:0}
+.hba-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,4vw,36px)}
+.hba-form{display:grid;gap:28px}
+.hba-sec{display:grid;gap:16px;border:0;margin:0;padding:0;min-width:0}
+.hba-sec + .hba-sec{border-top:1px solid var(--line);padding-top:28px}
+.hba-sec legend,.hba-h{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding:0;margin:0 0 4px}
+.hba-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.hba-field{display:grid;gap:8px;min-width:0}
+.hba-field > label,.hba-q{font-weight:600;font-size:15px}
+.hba-q{margin:0}
+.hba-req{color:var(--gold)}
+.hba-opt{color:var(--muted);font-weight:400}
+.hba-help{color:var(--muted);font-size:14px;margin:0}
+.hba input[type=text],.hba input[type=email],.hba input[type=tel],.hba select{
+width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-height:48px;
+font:inherit;font-size:16px;letter-spacing:0;box-shadow:none}
+.hba select{appearance:none;-webkit-appearance:none;padding-right:40px;
+background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.hba select option{background:#131315;color:#f3efe7}
+.hba input:focus,.hba select:focus{outline:2px solid var(--gold);outline-offset:0;border-color:transparent}
+.hba-choices{display:grid;gap:10px}
+.hba-choice{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;color:var(--soft)}
+.hba-choice:has(input:checked){border-color:var(--gold);color:var(--text)}
+.hba-choice input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--gold);flex:none}
+.hba-billing[hidden]{display:none}
+.hba-consent{display:flex;gap:12px;align-items:flex-start;color:var(--soft);font-size:14px;cursor:pointer}
+.hba-consent input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--gold);flex:none}
+.hba .hba-btn{justify-self:start;border:0;border-radius:999px;padding:16px 34px;background:var(--gold);color:#000;
+font:700 14px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.hba .hba-btn:hover{background:#ffbb3a}
+.hba .hba-btn:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.hba-msg{border-radius:8px;padding:14px 16px;font-size:15px}
+.hba-msg--ok{border:1px solid var(--ok);color:var(--ok);font-size:17px;padding:22px 20px}
+.hba-msg--error{border:1px solid var(--warn);color:var(--warn)}
+.hba-msg ul{margin:6px 0 0;padding-left:18px}
+</style>
+
+<div class="hba" id="hba-{{ section.id }}">
+<div class="hba-wrap">
+<h1 class="hba-title">{{ section.settings.title | escape }}</h1>
+{%- if section.settings.intro != blank -%}<div class="hba-intro">{{ section.settings.intro }}</div>{%- endif -%}
+
+<div class="hba-card">
+{%- assign hba_form_id = 'B2BForm-' | append: section.id -%}
+{%- form 'contact', id: hba_form_id, class: 'hba-form' -%}
+{%- if form.posted_successfully? -%}
+<div class="hba-msg hba-msg--ok" role="status" tabindex="-1" autofocus>{{ section.settings.success | escape }}</div>
+{%- else -%}
+{%- if form.errors -%}
+<div class="hba-msg hba-msg--error" role="alert" tabindex="-1" autofocus>
+Please check the form:
+<ul>
+{%- for field in form.errors -%}
+<li>{% if field == 'form' %}{{ form.errors.messages[field] }}{% else %}{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}{% endif %}</li>
+{%- endfor -%}
+</ul>
+</div>
+{%- endif -%}
+
+<input type="hidden" name="contact[Form]" value="B2B account application">
+
+<fieldset class="hba-sec">
+<legend>Company</legend>
+<div class="hba-field">
+<label for="hba-company">Company name <span class="hba-req">*</span></label>
+<input type="text" id="hba-company" name="contact[Company name]" autocomplete="organization" required>
+</div>
+</fieldset>
+
+<fieldset class="hba-sec">
+<legend>Primary contact</legend>
+<div class="hba-row">
+<div class="hba-field">
+<label for="hba-first">First name <span class="hba-req">*</span></label>
+<input type="text" id="hba-first" name="contact[First name]" autocomplete="given-name" required>
+</div>
+<div class="hba-field">
+<label for="hba-last">Last name <span class="hba-req">*</span></label>
+<input type="text" id="hba-last" name="contact[Last name]" autocomplete="family-name" required>
+</div>
+</div>
+<div class="hba-row">
+<div class="hba-field">
+<label for="hba-phone">Mobile number <span class="hba-req">*</span></label>
+<input type="tel" id="hba-phone" name="contact[Mobile number]" autocomplete="tel" required placeholder="+45 12 34 56 78"
+pattern="\+[0-9][0-9 ]{6,18}" title="Start with + and your country code, e.g. +45 12 34 56 78">
+<p class="hba-help">Include your country code, e.g. +45.</p>
+</div>
+<div class="hba-field">
+<label for="hba-email">Email <span class="hba-req">*</span></label>
+<input type="email" id="hba-email" name="contact[email]" autocomplete="email" required autocorrect="off" autocapitalize="off">
+<p class="hba-help">This email will be used to log in and place B2B orders.</p>
+</div>
+</div>
+</fieldset>
+
+<fieldset class="hba-sec">
+<legend>Shipping address</legend>
+<div class="hba-field">
+<label for="hba-s1">Address line 1 <span class="hba-req">*</span></label>
+<input type="text" id="hba-s1" name="contact[Shipping address line 1]" autocomplete="shipping address-line1" required>
+</div>
+<div class="hba-field">
+<label for="hba-s2">Address line 2 <span class="hba-opt">(optional)</span></label>
+<input type="text" id="hba-s2" name="contact[Shipping address line 2]" autocomplete="shipping address-line2">
+</div>
+<div class="hba-row">
+<div class="hba-field">
+<label for="hba-szip">Postcode <span class="hba-req">*</span></label>
+<input type="text" id="hba-szip" name="contact[Shipping postcode]" autocomplete="shipping postal-code" required>
+</div>
+<div class="hba-field">
+<label for="hba-scity">City <span class="hba-req">*</span></label>
+<input type="text" id="hba-scity" name="contact[Shipping city]" autocomplete="shipping address-level2" required>
+</div>
+</div>
+<div class="hba-field">
+<label for="hba-scountry">Country <span class="hba-req">*</span></label>
+<select id="hba-scountry" name="contact[Shipping country]" autocomplete="shipping country-name" required>
+<option value="">Select country</option>
+{{ all_country_option_tags }}
+</select>
+</div>
+</fieldset>
+
+<fieldset class="hba-sec">
+<legend>Billing address</legend>
+<p class="hba-q">Is the billing address the same as the shipping address? <span class="hba-req">*</span></p>
+<div class="hba-choices">
+<label class="hba-choice"><input type="radio" name="contact[Billing same as shipping]" value="Yes" required data-hba-bill="no">Yes</label>
+<label class="hba-choice"><input type="radio" name="contact[Billing same as shipping]" value="No" required data-hba-bill="yes">No – use a different billing address</label>
+</div>
+<div class="hba-billing hba-sec" data-hba-billing hidden>
+<div class="hba-field">
+<label for="hba-b1">Billing address line 1 <span class="hba-req">*</span></label>
+<input type="text" id="hba-b1" name="contact[Billing address line 1]" autocomplete="billing address-line1" required disabled>
+</div>
+<div class="hba-field">
+<label for="hba-b2">Billing address line 2 <span class="hba-opt">(optional)</span></label>
+<input type="text" id="hba-b2" name="contact[Billing address line 2]" autocomplete="billing address-line2" disabled>
+</div>
+<div class="hba-row">
+<div class="hba-field">
+<label for="hba-bzip">Postcode <span class="hba-req">*</span></label>
+<input type="text" id="hba-bzip" name="contact[Billing postcode]" autocomplete="billing postal-code" required disabled>
+</div>
+<div class="hba-field">
+<label for="hba-bcity">City <span class="hba-req">*</span></label>
+<input type="text" id="hba-bcity" name="contact[Billing city]" autocomplete="billing address-level2" required disabled>
+</div>
+</div>
+<div class="hba-field">
+<label for="hba-bcountry">Country <span class="hba-req">*</span></label>
+<select id="hba-bcountry" name="contact[Billing country]" autocomplete="billing country-name" required disabled>
+<option value="">Select country</option>
+{{ all_country_option_tags }}
+</select>
+</div>
+</div>
+</fieldset>
+
+<fieldset class="hba-sec">
+<legend>Tax</legend>
+<div class="hba-field">
+<label for="hba-vat">VAT number <span class="hba-req">*</span></label>
+<input type="text" id="hba-vat" name="contact[VAT number]" required autocapitalize="characters" placeholder="DK12345678"
+pattern="[A-Za-z]{2}[A-Za-z0-9 .\-]{2,16}" title="Start with the two-letter country code, e.g. DK12345678">
+<p class="hba-help">Start with the two-letter country code, e.g. DK12345678 or SE556677889901.</p>
+</div>
+</fieldset>
+
+<fieldset class="hba-sec">
+<legend>Delivery</legend>
+<p class="hba-q">Should we always ship to this address? <span class="hba-req">*</span></p>
+<div class="hba-choices">
+<label class="hba-choice"><input type="radio" name="contact[Always ship to this address]" value="Yes – always this address" required>Yes – always this address</label>
+<label class="hba-choice"><input type="radio" name="contact[Always ship to this address]" value="No – we may want to ship to other addresses per order" required>No – we may want to ship to other addresses per order</label>
+</div>
+</fieldset>
+
+<div class="hba-sec">
+<label class="hba-consent">
+<input type="checkbox" name="contact[Consent]" value="Yes" required>
+<span>{{ section.settings.consent | escape }}</span>
+</label>
+<button type="submit" class="hba-btn">{{ section.settings.button | escape }}</button>
+</div>
+{%- endif -%}
+{%- endform -%}
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+  var root = document.getElementById('hba-{{ section.id }}');
+  if (!root) return;
+  var box = root.querySelector('[data-hba-billing]');
+  if (!box) return;
+  root.querySelectorAll('[data-hba-bill]').forEach(function(r){
+    r.addEventListener('change', function(){
+      var show = r.checked && r.getAttribute('data-hba-bill') === 'yes';
+      box.hidden = !show;
+      box.querySelectorAll('input, select').forEach(function(el){ el.disabled = !show; });
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+"name": "HUNDRED B2B application",
+"tag": "section",
+"class": "section-hundred-b2b-application",
+"settings": [
+{ "type": "text", "id": "title", "label": "Overskrift", "default": "B2B account application" },
+{ "type": "richtext", "id": "intro", "label": "Indledning", "default": "<p>Fill in your company details and we will set up your B2B account. You will receive an email when your account is ready.</p>" },
+{ "type": "text", "id": "consent", "label": "Samtykke-tekst", "default": "I agree that HUNDRED may use this information to set up and manage our B2B account." },
+{ "type": "text", "id": "button", "label": "Knaptekst", "default": "Send application" },
+{ "type": "text", "id": "success", "label": "Tak-besked", "default": "Thank you! We have received your application and will get back to you once your B2B account is ready." }
+]
+}
+{% endschema %}
