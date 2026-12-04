@@ -258,6 +258,16 @@
         "padding_bottom": 64
       }
     },
+    "custom_liquid_rpDwQe": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<style>\n  #hyper-court-hidden-100 {\n    position: absolute;\n    z-index: 10;\n    font-size: 11px;\n    line-height: 1;\n    pointer-events: none;\n    user-select: none;\n    transform: translate(-50%, -50%) rotate(-8deg);\n    display: none;\n  }\n\n  @media (max-width: 749px) {\n    #hyper-court-hidden-100 {\n      font-size: 8px;\n    }\n  }\n</style>\n\n<script>\n(function () {\n  function init() {\n    if (location.pathname.replace(/\\/$/, '') !==\n        '/products/hyper-court') return;\n\n    if (document.getElementById(\n      'hyper-court-hidden-100'\n    )) return;\n\n    const heading = Array.from(\n      document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,strong')\n    ).find(el =>\n      el.textContent.trim().toUpperCase() ===\n      'ACTIVE GRIP OUTSOLE'\n    );\n\n    if (!heading) return;\n\n    let section = heading.parentElement;\n    let image = null;\n\n    while (section && section !== document.body) {\n      const images = section.querySelectorAll('img');\n\n      if (images.length === 1) {\n        image = images[0];\n        break;\n      }\n\n      if (images.length > 1) return;\n\n      section = section.parentElement;\n    }\n\n    if (!image) return;\n\n    const emoji = document.createElement('span');\n    emoji.id = 'hyper-court-hidden-100';\n    emoji.textContent = '💯';\n    emoji.setAttribute('aria-hidden', 'true');\n\n    document.body.appendChild(emoji);\n\n    function updatePosition() {\n      const rect = image.getBoundingClientRect();\n\n      if (!rect.width || !rect.height) {\n        emoji.style.display = 'none';\n        return;\n      }\n\n      emoji.style.left =\n        (rect.left + window.scrollX +\n        rect.width * 0.245) + 'px';\n\n      emoji.style.top =\n        (rect.top + window.scrollY +\n        rect.height * 0.25) + 'px';\n\n      emoji.style.display = 'block';\n    }\n\n    updatePosition();\n\n    window.addEventListener('resize', updatePosition);\n    window.addEventListener('scroll', updatePosition, {\n      passive: true\n    });\n\n    window.addEventListener('load', updatePosition);\n    image.addEventListener('load', updatePosition);\n\n    if ('ResizeObserver' in window) {\n      const observer = new ResizeObserver(updatePosition);\n      observer.observe(image);\n    }\n  }\n\n  if (document.readyState === 'loading') {\n    document.addEventListener('DOMContentLoaded', init, {\n      once: true\n    });\n  } else {\n    init();\n  }\n})();\n</script>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
     "grouped_accordions_73M8Y6": {
       "type": "grouped-accordions",
       "blocks": {
@@ -390,6 +400,7 @@
     "main",
     "product_specifications_ygFx6W",
     "product_s_plus_9EmbcA",
+    "custom_liquid_rpDwQe",
     "grouped_accordions_73M8Y6",
     "product_reviews_4xqUcx",
     "1749537046e7aecdbc",
