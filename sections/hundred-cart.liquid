@@ -138,6 +138,10 @@
   .hc-tot{border-top:1px solid #e1dcd2;margin-top:8px;padding-top:16px;font-weight:800;font-size:22px}
   .hc-note{font-size:13px;color:var(--soft);margin:4px 0 18px}
   .hc-note--sticky{margin:-4px 0 10px;font-size:12px}
+.hc-club{display:grid;gap:4px;margin:0 0 18px;padding:14px 16px;border-radius:10px;background:#0a0a0b;color:#f3efe7}
+.hc-club span{font-size:13px;color:#cfc9be}
+.hc-club strong{font:italic 800 30px/1 var(--display);color:#f2a81d;letter-spacing:0}
+.hc-club small{font-size:12px;color:#8c867b;line-height:1.4}
   .hc-osbtn{display:block;width:100%;margin:0 0 12px;background:transparent;border:1.5px solid var(--ink);color:var(--ink);border-radius:999px;padding:14px;font:700 13px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
   .hc-osbtn:hover{background:var(--ink);color:#fff}
   .hc-osd{border:0;border-radius:12px;padding:0;width:min(920px,calc(100vw - 32px));max-height:calc(100vh - 48px);color:var(--ink);background:#fff}
@@ -342,6 +346,78 @@
         <div class="hc-l"><span>{{ s.label_shipping | escape }}</span><span>{{ s.label_shipping_val | escape }}</span></div>
         <div class="hc-l hc-tot"><span>{{ s.label_total | escape }}</span><span>{{ cart.total_price | money_with_currency }}</span></div>
         <p class="hc-note">{{ tax_note | escape }}</p>
+          {%- liquid
+            assign hcc_member = false
+            assign hcc_handle = ''
+            if customer
+              unless customer.b2b?
+                for t in customer.tags
+                  if t == 'club-member'
+                    assign hcc_member = true
+                  elsif t contains 'club:'
+                    assign hcc_handle = t | remove_first: 'club:'
+                  endif
+                endfor
+              endunless
+            endif
+            if hcc_member and hcc_handle != blank
+              assign hcc_club = metaobjects.club[hcc_handle]
+            endif
+          -%}
+          {%- if hcc_club != blank -%}
+            {%- liquid
+              assign hcc_lang = request.locale.iso_code | slice: 0, 2
+              assign hcc_pct = hcc_club.commission_percent.value | default: 0 | times: 1.0
+              assign hcc_pct_show = hcc_pct | round
+              assign hcc_cc = localization.country.iso_code
+              case hcc_cc
+                when 'DK', 'SE', 'HR'
+                  assign hcc_vat = 1.25
+                when 'FI'
+                  assign hcc_vat = 1.255
+                when 'DE', 'CY'
+                  assign hcc_vat = 1.19
+                when 'RO'
+                  assign hcc_vat = 1.19
+                when 'FR', 'AT', 'BG'
+                  assign hcc_vat = 1.2
+                when 'NL', 'BE', 'ES', 'CZ', 'LV', 'LT'
+                  assign hcc_vat = 1.21
+                when 'IT', 'SI'
+                  assign hcc_vat = 1.22
+                when 'IE', 'PL', 'PT', 'SK'
+                  assign hcc_vat = 1.23
+                when 'GR', 'EE'
+                  assign hcc_vat = 1.24
+                when 'HU'
+                  assign hcc_vat = 1.27
+                when 'LU'
+                  assign hcc_vat = 1.17
+                when 'MT'
+                  assign hcc_vat = 1.18
+                else
+                  assign hcc_vat = 1.0
+              endcase
+              assign hcc_base = 0
+              for item in cart.items
+                unless item.product.tags contains 'no-club-benefit'
+                  assign hcc_base = hcc_base | plus: item.final_line_price
+                endunless
+              endfor
+              assign hcc_earn = hcc_base | times: 1.0 | divided_by: hcc_vat | times: hcc_pct | divided_by: 100 | round
+              assign hcc_total = customer.metafields.custom.club_support_total.value | default: 0 | times: 100 | round
+            -%}
+            <div class="hc-club">
+              {%- if hcc_earn > 0 -%}
+                <span>{% if hcc_lang == 'da' %}Med denne ordre støtter du {{ hcc_club.name.value }} med{% else %}With this order you support {{ hcc_club.name.value }} with{% endif %}</span>
+                <strong>{{ hcc_earn | money }}</strong>
+              {%- else -%}
+                <span>{% if hcc_lang == 'da' %}Klubtøj og bolde giver ikke penge til klubben – læg andre varer i kurven for at støtte {{ hcc_club.name.value }}.{% else %}Club kit and balls do not earn for your club – add other products to support {{ hcc_club.name.value }}.{% endif %}</span>
+              {%- endif -%}
+              <small>{% if hcc_lang == 'da' %}{{ hcc_pct_show }} % af ordren efter fragt og moms. Gælder ikke klubtøj og bolde.{% else %}{{ hcc_pct_show }}% of your order after shipping and VAT. Does not apply to club kit and balls.{% endif %}</small>
+              {%- if hcc_total > 0 -%}<small>{% if hcc_lang == 'da' %}Du har indtil nu støttet klubben med €{{ hcc_total | money_without_currency }}.{% else %}So far you have supported your club with €{{ hcc_total | money_without_currency }}.{% endif %}</small>{%- endif -%}
+            </div>
+          {%- endif -%}
         {%- if customer.b2b? -%}
           <button type="button" class="hc-osbtn" data-hc-os>{{ s.label_os | escape }}</button>
         {%- endif -%}
