@@ -9,8 +9,19 @@
  */
 {
   "sections": {
+    "custom_liquid_qN9Whe": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<h1 class=\"visually-hidden\">{{ collection.title | escape }}</h1>\n\n{% if collection.image != blank %}\n  {{ collection.image\n    | image_url: width: 3840\n    | image_tag:\n      widths: '375, 550, 750, 1100, 1500, 1920, 2560, 3840',\n      sizes: '100vw',\n      loading: 'eager',\n      style: 'display: block; width: 100%; height: auto;'\n  }}\n{% endif %}",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
     "banner": {
       "type": "main-collection-banner",
+      "disabled": true,
       "settings": {
         "show_collection_description": false,
         "show_collection_image": true,
@@ -52,6 +63,7 @@
     }
   },
   "order": [
+    "custom_liquid_qN9Whe",
     "banner",
     "product-grid",
     "custom_liquid_jx6XCk"
