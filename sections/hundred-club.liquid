@@ -1,0 +1,225 @@
+{%- comment -%}
+HUNDRED – Club portal (/pages/club)
+- Ikke logget ind / ikke medlem: fordele + log ind + tilmeldingsformular (Shopify Forms-sektionen "signup" under denne sektion)
+- Klubmedlem (tag club-member + club:<handle>): klubnavn, beloeb man har stoettet klubben med, regler og klubtoej
+Data: metaobject "club" (navn, land, provision %, klubprodukter) + kundens metafelt custom.club_support_total (EUR), sat af Flow.
+{%- endcomment -%}
+
+{%- liquid
+  assign lang = request.locale.iso_code | slice: 0, 2
+  assign is_member = false
+  assign invalid_code = false
+  assign club_handle = ''
+  if customer
+    for t in customer.tags
+      if t == 'club-member'
+        assign is_member = true
+      elsif t == 'club-code-invalid'
+        assign invalid_code = true
+      elsif t contains 'club:'
+        assign club_handle = t | remove_first: 'club:'
+      endif
+    endfor
+  endif
+  if club_handle != blank
+    assign club = metaobjects.club[club_handle]
+  endif
+  if is_member and club == blank
+    assign is_member = false
+  endif
+  assign pct = 10
+  if club.commission_percent.value != blank
+    assign pct = club.commission_percent.value | round: 1
+    assign pct_int = club.commission_percent.value | round
+    if pct == pct_int
+      assign pct = pct_int
+    endif
+  endif
+  assign total = customer.metafields.custom.club_support_total.value | default: 0
+  assign total_cents = total | times: 100 | round
+  assign club_page = request.path
+  assign login_url = routes.account_login_url | append: '?return_url=' | append: club_page
+
+  if lang == 'da'
+    assign t_kicker = 'Klubportal'
+    assign t_title = 'Støt din klub, når du handler'
+    assign t_intro = 'Opret en klubkonto og få klubpris på hele shoppen, adgang til din klubs klubtøj – og din klub tjener penge, hver gang du handler.'
+    assign t_b1h = '10 % klubpris'
+    assign t_b1 = 'på vejledende udsalgspris på alt andet i shoppen.'
+    assign t_b2h = 'Dit klubtøj'
+    assign t_b2 = 'Køb din klubs spillertrøje, shorts og træningstøj.'
+    assign t_b3h = 'Klubben tjener penge'
+    assign t_b3 = 'Din klub får provision af det, du køber.'
+    assign t_login = 'Log ind som klubmedlem'
+    assign t_signup = 'Opret klubkonto'
+    assign t_login_note = 'Du logger ind med din mail – vi sender dig en engangskode. Ingen adgangskode.'
+    assign t_form_h = 'Opret klubkonto'
+    assign t_form_p = 'Vælg din klub og skriv klubkoden. Spørg din klub, hvis du ikke har koden.'
+    assign t_invalid = 'Vi kunne ikke godkende din klubkode. Tjek koden med din klub, og udfyld formularen igen – eller skriv til os på service@hndrd.eu.'
+    assign t_welcome = 'Hej'
+    assign t_member_of = 'Du er klubmedlem i'
+    assign t_supported = 'Du har nu støttet din klub med'
+    assign t_rule1 = 'Din klub får ' | append: pct | append: ' % af det, du køber – beregnet efter fragt og moms.'
+    assign t_rule2 = 'Gælder ikke klubtøj og bolde – dem sælger vi allerede til klubpris.'
+    assign t_rule3 = 'Du får 10 % klubpris på vejledende udsalgspris – trækkes automatisk fra i kurven. Gælder ikke klubtøj, bolde og varer på tilbud.'
+    assign t_kit = 'Dit klubtøj'
+    assign t_shop = 'Shop alt andet med klubpris'
+  else
+    assign t_kicker = 'Club portal'
+    assign t_title = 'Support your club when you shop'
+    assign t_intro = 'Create a club account to get club prices across the shop, access to your club kit – and your club earns money every time you shop.'
+    assign t_b1h = '10% club price'
+    assign t_b1 = 'off the recommended retail price on everything else in the shop.'
+    assign t_b2h = 'Your club kit'
+    assign t_b2 = 'Buy your club shirt, shorts and training wear.'
+    assign t_b3h = 'Your club earns'
+    assign t_b3 = 'Your club gets commission on what you buy.'
+    assign t_login = 'Log in as club member'
+    assign t_signup = 'Create club account'
+    assign t_login_note = 'You log in with your email – we send you a one-time code. No password.'
+    assign t_form_h = 'Create club account'
+    assign t_form_p = 'Choose your club and enter the club code. Ask your club if you do not have the code.'
+    assign t_invalid = 'We could not verify your club code. Check the code with your club and fill in the form again – or email us at service@hndrd.eu.'
+    assign t_welcome = 'Hi'
+    assign t_member_of = 'You are a club member of'
+    assign t_supported = 'You have supported your club with'
+    assign t_rule1 = 'Your club gets ' | append: pct | append: '% of what you buy – calculated after shipping and VAT.'
+    assign t_rule2 = 'Does not apply to club kit and balls – they are already sold at club prices.'
+    assign t_rule3 = 'You get 10% club price off the recommended retail price – deducted automatically in your bag. Does not apply to club kit, balls or sale items.'
+    assign t_kit = 'Your club kit'
+    assign t_shop = 'Shop everything else at club price'
+  endif
+-%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap">
+
+<style>
+.hcl{
+--bg:#0a0a0b;--panel:#131315;--line:#2a2722;--text:#f3efe7;--soft:#cfc9be;--muted:#8c867b;
+--gold:#f2a81d;--ember:#e5701a;--warn:#ff8a65;--ok:#7bc47f;
+--display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+--body:"Barlow","Helvetica Neue",Arial,sans-serif;
+background:var(--bg);color:var(--text);font:16px/1.6 var(--body);letter-spacing:0;
+padding-block:clamp(56px,9vh,100px) clamp(32px,5vh,56px);
+}
+.hcl *{box-sizing:border-box}
+.hcl-wrap{max-width:1080px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.hcl-kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.hcl .hcl-title{font:italic 900 clamp(44px,7vw,92px)/.88 var(--display);text-transform:uppercase;margin:0 0 16px;letter-spacing:-.01em;
+background:linear-gradient(180deg,#ffc94a,var(--gold) 45%,var(--ember));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hcl-intro{color:var(--soft);max-width:60ch;margin:0 0 36px;font-size:17px}
+.hcl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:0 0 32px}
+.hcl-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.hcl-card h3{margin:0 0 4px;font:italic 800 26px/1 var(--display);text-transform:uppercase;color:var(--text)}
+.hcl-card p{margin:0;color:var(--soft);font-size:15px}
+.hcl-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 10px}
+.hcl .hcl-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;padding:0 30px;
+font:700 14px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+.hcl .hcl-btn--gold{background:var(--gold);color:#000}
+.hcl .hcl-btn--gold:hover{background:#ffbb3a}
+.hcl .hcl-btn--ghost{border:1px solid var(--line);color:var(--text)}
+.hcl .hcl-btn--ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hcl .hcl-btn:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.hcl-note{color:var(--muted);font-size:14px;margin:0}
+.hcl-msg{border:1px solid var(--warn);color:var(--warn);border-radius:10px;padding:14px 16px;margin:0 0 28px}
+.hcl-formhead{margin:48px 0 0;padding-top:32px;border-top:1px solid var(--line)}
+.hcl-formhead h2{margin:0 0 6px;font:italic 900 clamp(32px,4.5vw,52px)/.95 var(--display);text-transform:uppercase}
+.hcl-formhead p{margin:0;color:var(--soft)}
+/* medlem */
+.hcl-support{background:linear-gradient(135deg,#1a1712,var(--panel));border:1px solid #3a3226;border-radius:14px;padding:clamp(22px,4vw,36px);margin:0 0 16px}
+.hcl-support span{display:block;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+.hcl-amount{font:italic 900 clamp(52px,9vw,104px)/.9 var(--display);margin:0;color:var(--text)}
+.hcl-rules{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;color:var(--soft);font-size:15px}
+.hcl-rules li{display:flex;gap:10px;align-items:flex-start}
+.hcl-rules li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:.6em}
+.hcl-h2{margin:40px 0 14px;font:italic 900 clamp(30px,4vw,44px)/1 var(--display);text-transform:uppercase}
+.hcl-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;margin:0 0 28px}
+.hcl-p{display:block;background:#fff;border-radius:12px;overflow:hidden;text-decoration:none;color:#111;border:1px solid var(--line);transition:transform .2s}
+.hcl-p:hover{transform:translateY(-2px)}
+.hcl-p img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.hcl-p div{padding:12px 14px 14px;background:var(--panel);color:var(--text)}
+.hcl-p strong{display:block;font-size:15px;line-height:1.3;font-weight:600}
+.hcl-p em{display:block;font-style:normal;color:var(--gold);font-weight:700;margin-top:4px}
+{%- if is_member -%}
+[id$="__signup"]{display:none!important}
+{%- else -%}
+[id$="__signup"]{background:#0a0a0b;padding-bottom:56px}
+{%- endif -%}
+</style>
+
+<div class="hcl" id="hcl-{{ section.id }}">
+<div class="hcl-wrap">
+{%- if is_member -%}
+  <p class="hcl-kicker">{{ t_kicker }}</p>
+  <h1 class="hcl-title">{{ t_welcome }} {{ customer.first_name | escape }}</h1>
+  <p class="hcl-intro">{{ t_member_of }} <strong>{{ club.name.value | escape }}</strong>.</p>
+
+  <div class="hcl-support">
+    <span>{{ t_supported }}</span>
+    <p class="hcl-amount">€{{ total_cents | money_without_currency }}</p>
+    <ul class="hcl-rules">
+      <li>{{ t_rule1 }}</li>
+      <li>{{ t_rule2 }}</li>
+      <li>{{ t_rule3 }}</li>
+    </ul>
+  </div>
+
+  {%- assign kit = club.products.value -%}
+  {%- if kit != blank -%}
+    <h2 class="hcl-h2">{{ t_kit }}</h2>
+    <div class="hcl-products">
+      {%- for p in kit -%}
+        {%- if p.available or p.variants.size > 0 -%}
+        <a class="hcl-p" href="{{ p.url }}">
+          {%- if p.featured_image -%}
+            <img src="{{ p.featured_image | image_url: width: 500 }}" alt="{{ p.featured_image.alt | default: p.title | escape }}" width="500" height="500" loading="lazy">
+          {%- endif -%}
+          <div><strong>{{ p.title | escape }}</strong><em>{{ p.price | money }}</em></div>
+        </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <div class="hcl-actions">
+    <a class="hcl-btn hcl-btn--gold" href="{{ routes.root_url }}">{{ t_shop }}</a>
+  </div>
+{%- else -%}
+  <p class="hcl-kicker">{{ t_kicker }}</p>
+  <h1 class="hcl-title">{{ t_title }}</h1>
+  <p class="hcl-intro">{{ t_intro }}</p>
+
+  {%- if invalid_code -%}<p class="hcl-msg" role="status">{{ t_invalid }}</p>{%- endif -%}
+
+  <div class="hcl-grid">
+    <div class="hcl-card"><h3>{{ t_b1h }}</h3><p>{{ t_b1 }}</p></div>
+    <div class="hcl-card"><h3>{{ t_b2h }}</h3><p>{{ t_b2 }}</p></div>
+    <div class="hcl-card"><h3>{{ t_b3h }}</h3><p>{{ t_b3 }}</p></div>
+  </div>
+
+  <div class="hcl-actions">
+    {%- unless customer -%}
+      <a class="hcl-btn hcl-btn--gold" href="{{ login_url }}" rel="nofollow">{{ t_login }}</a>
+    {%- endunless -%}
+    <a class="hcl-btn hcl-btn--ghost" href="#club-signup">{{ t_signup }}</a>
+  </div>
+  {%- unless customer -%}<p class="hcl-note">{{ t_login_note }}</p>{%- endunless -%}
+
+  <div class="hcl-formhead" id="club-signup">
+    <h2>{{ t_form_h }}</h2>
+    <p>{{ t_form_p }}</p>
+  </div>
+{%- endif -%}
+</div>
+</div>
+
+{% schema %}
+{
+  "name": "HUNDRED Club portal",
+  "tag": "section",
+  "class": "section-hundred-club",
+  "settings": []
+}
+{% endschema %}

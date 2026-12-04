@@ -248,35 +248,73 @@
     {% endcomment %}{% render 'header-search', input_id: 'Search-In-Modal', featured_collection: header_search_featured_collection %}
 
     {%- if shop.customer_accounts_enabled and settings.catalog_mode_enabled != true -%}
-      <a
-        href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-        class="header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}"
-        rel="nofollow"
-      >
-        {%- if section.settings.enable_customer_avatar -%}
-          <account-icon>
-            {%- if customer and customer.has_avatar? -%}
-              {{ customer | avatar }}
-            {%- else -%}
-              <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-            {%- endif -%}
-          </account-icon>
-        {%- else -%}
-          <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-        {%- endif -%}
-        <span class="visually-hidden">
           {%- liquid
-            if customer
-              echo 'customer.account_fallback' | t
-            else
-              echo 'customer.log_in' | t
+            assign hacc_lang = request.locale.iso_code | slice: 0, 2
+            assign hacc_member = false
+            if customer and customer.tags contains 'club-member'
+              assign hacc_member = true
             endif
+            assign hacc_club = pages.club.url | default: '/pages/club'
+            assign hacc_login_club = routes.account_login_url | append: '?return_url=' | append: hacc_club
           -%}
-        </span>
-      </a>
-    {%- endif -%}
+          <details class="hacc{% if section.settings.menu != blank %} small-hide{% endif %}" data-hacc>
+            <summary class="header__icon header__icon--account link focus-inset">
+              {%- if section.settings.enable_customer_avatar -%}
+                <account-icon>
+                  {%- if customer and customer.has_avatar? -%}
+                    {{ customer | avatar }}
+                  {%- else -%}
+                    <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+                  {%- endif -%}
+                </account-icon>
+              {%- else -%}
+                <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+              {%- endif -%}
+              <span class="visually-hidden">
+                {%- liquid
+                  if customer
+                    echo 'customer.account_fallback' | t
+                  else
+                    echo 'customer.log_in' | t
+                  endif
+                -%}
+              </span>
+            </summary>
+            <div class="hacc__menu">
+              {%- if customer -%}
+                <a href="{{ routes.account_url }}" rel="nofollow">{% if hacc_lang == 'da' %}Min konto{% else %}My account{% endif %}</a>
+                {%- unless customer.b2b? -%}
+                  {%- if hacc_member -%}
+                    <a href="{{ hacc_club }}">{% if hacc_lang == 'da' %}Min klub{% else %}My club{% endif %}</a>
+                  {%- else -%}
+                    <a href="{{ hacc_club }}#club-signup">{% if hacc_lang == 'da' %}Bliv klubmedlem{% else %}Join your club{% endif %}</a>
+                  {%- endif -%}
+                {%- endunless -%}
+              {%- else -%}
+                <a href="{{ routes.account_login_url }}" rel="nofollow">{% if hacc_lang == 'da' %}Log ind{% else %}Log in{% endif %}</a>
+                <a href="{{ hacc_login_club }}" rel="nofollow">{% if hacc_lang == 'da' %}Log ind som klubmedlem{% else %}Log in as club member{% endif %}</a>
+                <a href="{{ hacc_club }}#club-signup" class="hacc__cta">{% if hacc_lang == 'da' %}Opret klubkonto{% else %}Create club account{% endif %}</a>
+              {%- endif -%}
+            </div>
+          </details>
+          <style>
+            .hacc{position:relative}
+            .hacc>summary{list-style:none;cursor:pointer}
+            .hacc>summary::-webkit-details-marker{display:none}
+            .hacc__menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:230px;display:grid;padding:8px;border-radius:12px;background:rgb(var(--color-background));box-shadow:0 12px 32px rgba(0,0,0,.18);border:1px solid rgba(var(--color-foreground),.08)}
+            .hacc__menu a{display:block;padding:10px 12px;border-radius:8px;color:rgb(var(--color-foreground));text-decoration:none;font-size:1.4rem;white-space:nowrap}
+            .hacc__menu a:hover{background:rgba(var(--color-foreground),.06)}
+            .hacc__menu a.hacc__cta{margin-top:4px;background:#f2a81d;color:#000;font-weight:700;text-align:center}
+            .hacc__menu a.hacc__cta:hover{background:#ffbb3a}
+          </style>
+          <script>
+            document.addEventListener('click', function (e) {
+              document.querySelectorAll('details[data-hacc][open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+            });
+          </script>
+        {%- endif -%}
 
-    {%- for block in section.blocks -%}
+        {%- for block in section.blocks -%}
       {%- case block.type -%}
         {%- when '@app' -%}
           {% render block %}

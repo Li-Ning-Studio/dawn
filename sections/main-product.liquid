@@ -226,6 +226,27 @@
                     {%- if hb_v.available -%}
                       <span class="hb-instock"><span class="hb-instock__dot" aria-hidden="true"></span>{{ hb_stock }}</span>
                     {%- endif -%}
+                    {%- liquid
+                      assign hb_member = false
+                      if customer and customer.tags contains 'club-member'
+                        assign hb_member = true
+                      endif
+                      assign hb_cp_ok = false
+                      if hb_member and hb_v.available
+                        assign hb_cp_ok = true
+                        if product.tags contains 'no-club-benefit' or product.tags contains 'on-sale'
+                          assign hb_cp_ok = false
+                        endif
+                        if hb_v.compare_at_price > hb_v.price
+                          assign hb_cp_ok = false
+                        endif
+                      endif
+                    -%}
+                    {%- if hb_cp_ok -%}
+                      {%- assign hb_cp = hb_v.price | times: 0.9 | round -%}
+                      <p class="hb-clubprice"><span>{% if hb_lang == 'da' %}Din klubpris{% else %}Your club price{% endif %}</span> <strong>{{ hb_cp | money }}</strong> <small>{% if hb_lang == 'da' %}−10 % trækkes fra i kurven{% else %}−10% applied in your bag{% endif %}</small></p>
+                      <style>#price-{{ section.id }} .hb-clubprice{margin:.8rem 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .8rem;font-size:1.4rem}#price-{{ section.id }} .hb-clubprice span{font-weight:700;color:#b26b00;text-transform:uppercase;letter-spacing:.06em;font-size:1.2rem}#price-{{ section.id }} .hb-clubprice strong{font-size:2rem}#price-{{ section.id }} .hb-clubprice small{color:rgba(var(--color-foreground),.65);font-size:1.25rem}</style>
+                    {%- endif -%}
                     {%- if hb_info != blank -%}
                       <p class="hb-shipinfo">{{ hb_info }}</p>
                     {%- endif -%}
@@ -719,7 +740,38 @@
                   {% render 'tshirt-printing' %}
                 {% endif %}
               {%- when 'buy_buttons' -%}
+                {%- liquid
+                  assign hb_club_lock = false
+                  assign hb_club_handle = ''
+                  if product.tags contains 'club-only'
+                    assign hb_club_lock = true
+                    for pt in product.tags
+                      if pt contains 'club:'
+                        assign hb_club_handle = pt | remove_first: 'club:'
+                        if customer and customer.tags contains 'club-member' and customer.tags contains pt
+                          assign hb_club_lock = false
+                        endif
+                      endif
+                    endfor
+                  endif
+                -%}
                 {% if customer.b2b? %}
+                {% elsif hb_club_lock %}
+                  {%- liquid
+                    assign hb_cl_lang = request.locale.iso_code | slice: 0, 2
+                    assign hb_cl_name = metaobjects.club[hb_club_handle].name.value | default: 'the club'
+                  -%}
+                  <div class="hb-clublock">
+                    <p class="hb-clublock__t">{% if hb_cl_lang == 'da' %}Kun for medlemmer af {{ hb_cl_name }}{% else %}Only for members of {{ hb_cl_name }}{% endif %}</p>
+                    <p class="hb-clublock__p">{% if hb_cl_lang == 'da' %}Log ind med din klubkonto for at købe klubtøjet. Har du ikke en klubkonto, kan du oprette en med din klubs kode.{% else %}Log in with your club account to buy the club kit. No club account yet? Create one with your club code.{% endif %}</p>
+                    <a class="hb-clublock__btn" href="{{ pages.club.url | default: '/pages/club' }}">{% if hb_cl_lang == 'da' %}Til klubportalen{% else %}Go to the club portal{% endif %}</a>
+                  </div>
+                  <style>
+                    .hb-clublock{border:1px solid rgba(var(--color-foreground),.15);border-radius:12px;padding:18px 20px;margin:8px 0 16px;background:rgba(var(--color-foreground),.03)}
+                    .hb-clublock__t{margin:0 0 4px;font-weight:700;font-size:1.6rem}
+                    .hb-clublock__p{margin:0 0 14px;font-size:1.4rem;color:rgba(var(--color-foreground),.75)}
+                    .hb-clublock__btn{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border-radius:999px;background:rgb(var(--color-foreground));color:rgb(var(--color-background));text-decoration:none;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:1.3rem}
+                  </style>
                 {% elsif product.tags contains 'Service' %}
                   <p>This service cannot be purchased seperately.</p>
                 {% elsif settings.catalog_mode_enabled != true %}
