@@ -53,6 +53,22 @@
       "name": "t:sections.slideshow.presets.name",
       "settings": {}
     },
+    "hero_component_bryecW": {
+      "type": "hero-component",
+      "name": "Hero Component",
+      "settings": {
+        "image": "shopify://shop_images/Main_Banner_c55ddee1-8b35-42d5-aada-36ef65e50e2f.jpg",
+        "mobile_image": "shopify://shop_images/Main_Banner_R_88fc300c-bca8-4a64-819a-e14cbdb80eb9.jpg",
+        "subtitle": "The wait is over",
+        "title": "Ready for Your Game.",
+        "description": "Your next court favourite is waiting.",
+        "button_text": "Be the First to Grab",
+        "link_to": "",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 32
+      }
+    },
     "hero_component_D4bCLN": {
       "type": "hero-component",
       "name": "Hero Component",
@@ -289,23 +305,6 @@
         "padding_bottom": 20
       }
     },
-    "hero_component_bryecW": {
-      "type": "hero-component",
-      "disabled": true,
-      "name": "Hero Component",
-      "settings": {
-        "image": "shopify://shop_images/d_banner.png",
-        "mobile_image": "shopify://shop_images/d_banner_responsive.png",
-        "subtitle": "Your Next Step Starts Here",
-        "title": "Worth the Wait",
-        "description": "The comeback you've been waiting for is almost here",
-        "button_text": "Be the First to Know",
-        "link_to": "shopify://pages/li-ning-halberd-strike-pre-launch",
-        "color_scheme": "",
-        "padding_top": 0,
-        "padding_bottom": 32
-      }
-    },
     "hero_component_Nd47g8": {
       "type": "hero-component",
       "disabled": true,
@@ -495,6 +494,7 @@
   },
   "order": [
     "responsive_slideshow_iH6DVM",
+    "hero_component_bryecW",
     "hero_component_D4bCLN",
     "swipeable_products_XYKJa8",
     "hero_component_xTDVjV",
@@ -510,7 +510,6 @@
     "custom_liquid_yLVFUK",
     "hero_video_component_rjR7UX",
     "swipeable_products_qfYdBf",
-    "hero_component_bryecW",
     "hero_component_Nd47g8",
     "swipeable_products_h9aq4L",
     "hero_component_iq8qEP",
