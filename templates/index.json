@@ -53,6 +53,16 @@
       "name": "t:sections.slideshow.presets.name",
       "settings": {}
     },
+    "custom_liquid_rCCxmV": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div id=\"wc-premium-strip-{{ section.id }}\" class=\"wc-premium-strip\">\n\n  <a href=\"/pages/winter-court-sale\"\n     class=\"wc-banner-click\"\n     aria-label=\"Shop the Winter Court Sale\"></a>\n\n  <div class=\"wc-strip-viewport\">\n\n    <div class=\"wc-strip-track\">\n\n      {% for copy in (1..2) %}\n\n        <div class=\"wc-strip-group\"\n          {% if copy == 2 %}aria-hidden=\"true\"{% endif %}>\n\n          <span class=\"wc-sale-label\">\n            <span class=\"wc-live-dot\"></span>\n            WINTER COURT SALE\n          </span>\n\n          <span class=\"wc-divider\"></span>\n\n          <span class=\"wc-offer wc-gift\">\n            FREE KIT BAG WITH SELECTED PRODUCTS\n          </span>\n\n          <span class=\"wc-separator\">•</span>\n\n          <span class=\"wc-offer\">\n            UP TO 60% OFF\n          </span>\n\n          <span class=\"wc-separator\">•</span>\n\n          <span class=\"wc-offer\">\n            FREE STRINGING\n          </span>\n\n          <span class=\"wc-separator\">•</span>\n\n          <span class=\"wc-offer\">\n            FREE RACKET REMIX\n          </span>\n\n          <span class=\"wc-separator\">•</span>\n\n          <span class=\"wc-offer\">\n            FREE SHIRT PERSONALISATION\n          </span>\n\n          <span class=\"wc-divider\"></span>\n\n          <span class=\"wc-ends-label\">ENDS IN</span>\n\n          <span class=\"wc-countdown\" data-countdown>\n            <span data-hours>00</span><i>:</i><span data-minutes>00</span><i>:</i><span data-seconds>00</span>\n          </span>\n\n          <span class=\"wc-shop-now\">\n            SHOP NOW\n          </span>\n\n        </div>\n\n      {% endfor %}\n\n    </div>\n\n  </div>\n\n</div>\n\n<style>\n\n/* MAIN STRIP */\n\n#wc-premium-strip-{{ section.id }} {\n  --wc-gold: #e9c994;\n  --wc-white: #fff8ef;\n\n  position: relative;\n  isolation: isolate;\n  width: 100%;\n  margin: 0 !important;\n  padding: 9px 0;\n  overflow: hidden;\n  box-sizing: border-box;\n  font-family: inherit;\n\n  background:\n    linear-gradient(\n      105deg,\n      #651522,\n      #400a14 50%,\n      #64121f\n    );\n\n  border-top: 1px solid #e9c99455;\n  border-bottom: 1px solid #e9c99455;\n}\n\n#wc-premium-strip-{{ section.id }} *,\n#wc-premium-strip-{{ section.id }} *::before,\n#wc-premium-strip-{{ section.id }} *::after {\n  box-sizing: border-box;\n}\n\n/* ENTIRE BANNER CLICKABLE */\n\n#wc-premium-strip-{{ section.id }} .wc-banner-click {\n  position: absolute;\n  inset: 0;\n  z-index: 5;\n  display: block;\n  cursor: pointer;\n}\n\n#wc-premium-strip-{{ section.id }} .wc-banner-click:focus-visible {\n  outline: 2px solid #f5d49a;\n  outline-offset: -4px;\n}\n\n/* SUBTLE LIGHT */\n\n#wc-premium-strip-{{ section.id }}::before {\n  content: \"\";\n  position: absolute;\n  inset: 0 auto 0 -25%;\n  width: 18%;\n  pointer-events: none;\n  z-index: 0;\n\n  background: linear-gradient(\n    100deg,\n    transparent,\n    #ffffff09,\n    #f5d9a218,\n    transparent\n  );\n\n  animation: wcPremiumShine-{{ section.id }} 12s ease-in-out infinite;\n}\n\n/* MARQUEE */\n\n#wc-premium-strip-{{ section.id }} .wc-strip-viewport {\n  position: relative;\n  z-index: 1;\n  width: 100%;\n  overflow: hidden;\n  pointer-events: none;\n}\n\n#wc-premium-strip-{{ section.id }} .wc-strip-track {\n  display: flex;\n  align-items: center;\n  width: max-content;\n\n  animation: wcPremiumScroll-{{ section.id }} 18s linear infinite;\n\n  will-change: transform;\n}\n\n#wc-premium-strip-{{ section.id }} .wc-strip-group {\n  display: flex;\n  flex-shrink: 0;\n  align-items: center;\n  justify-content: flex-start;\n\n  gap: 21px;\n  padding-right: 21px;\n\n  white-space: nowrap;\n  line-height: 1.3;\n}\n\n/* SALE LABEL */\n\n#wc-premium-strip-{{ section.id }} .wc-sale-label {\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  flex-shrink: 0;\n\n  color: var(--wc-gold);\n\n  font-size: 11px;\n  font-weight: 800;\n  letter-spacing: .09em;\n}\n\n/* LIVE DOT */\n\n#wc-premium-strip-{{ section.id }} .wc-live-dot {\n  width: 6px;\n  height: 6px;\n  flex-shrink: 0;\n  border-radius: 50%;\n\n  background: #f6d49a;\n  box-shadow: 0 0 7px #f6d49a88;\n\n  animation: wcPremiumPulse-{{ section.id }} 1.8s ease-in-out infinite;\n}\n\n/* SEPARATORS */\n\n#wc-premium-strip-{{ section.id }} .wc-divider {\n  display: block;\n  flex-shrink: 0;\n\n  width: 1px;\n  height: 17px;\n\n  background: #e9c99466;\n}\n\n#wc-premium-strip-{{ section.id }} .wc-separator {\n  flex-shrink: 0;\n\n  color: #e9c994;\n  font-size: 10px;\n  opacity: .75;\n}\n\n/* ALL OFFER TEXT UNIFORM */\n\n#wc-premium-strip-{{ section.id }} .wc-offer {\n  flex-shrink: 0;\n\n  color: var(--wc-white);\n\n  font-size: 12px;\n  font-weight: 650;\n  letter-spacing: .035em;\n}\n\n#wc-premium-strip-{{ section.id }} .wc-gift {\n  color: #f6d49a;\n  font-weight: 750;\n}\n\n/* COUNTDOWN */\n\n#wc-premium-strip-{{ section.id }} .wc-ends-label {\n  flex-shrink: 0;\n\n  color: var(--wc-gold);\n\n  font-size: 10px;\n  font-weight: 800;\n  letter-spacing: .1em;\n}\n\n#wc-premium-strip-{{ section.id }} .wc-countdown {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  flex-shrink: 0;\n\n  gap: 3px;\n  padding: 5px 9px;\n\n  color: #fff6e8;\n  background: #ffffff0c;\n\n  border: 1px solid #e9c99466;\n  border-radius: 5px;\n\n  font-size: 12px;\n  font-weight: 800;\n  letter-spacing: .055em;\n  font-variant-numeric: tabular-nums;\n}\n\n#wc-premium-strip-{{ section.id }} .wc-countdown i {\n  color: var(--wc-gold);\n  font-style: normal;\n  opacity: .65;\n}\n\n/* SHOP NOW CTA */\n\n#wc-premium-strip-{{ section.id }} .wc-shop-now {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  flex-shrink: 0;\n\n  min-height: 30px;\n  padding: 7px 19px;\n\n  border-radius: 999px;\n\n  color: #45111b;\n\n  background: linear-gradient(\n    135deg,\n    #f9e4c0,\n    #e7c48d\n  );\n\n  border: 1px solid #f9e4c0;\n\n  font-size: 10px;\n  font-weight: 850;\n  letter-spacing: .09em;\n  white-space: nowrap;\n\n  box-shadow: 0 2px 8px #00000015;\n}\n\n/* ANIMATIONS */\n\n@keyframes wcPremiumScroll-{{ section.id }} {\n  from {\n    transform: translate3d(0, 0, 0);\n  }\n\n  to {\n    transform: translate3d(-50%, 0, 0);\n  }\n}\n\n@keyframes wcPremiumPulse-{{ section.id }} {\n  0%, 100% {\n    opacity: 1;\n  }\n\n  50% {\n    opacity: .4;\n  }\n}\n\n@keyframes wcPremiumShine-{{ section.id }} {\n  0%, 45% {\n    transform: translateX(0);\n  }\n\n  85%, 100% {\n    transform: translateX(700%);\n  }\n}\n\n/* TABLET */\n\n@media (max-width: 1000px) {\n\n  #wc-premium-strip-{{ section.id }} .wc-strip-group {\n    gap: 17px;\n    padding-right: 17px;\n  }\n\n  #wc-premium-strip-{{ section.id }} .wc-strip-track {\n    animation-duration: 16s;\n  }\n\n}\n\n/* MOBILE */\n\n@media (max-width: 749px) {\n\n  #wc-premium-strip-{{ section.id }} {\n    padding: 8px 0;\n  }\n\n  #wc-premium-strip-{{ section.id }} .wc-strip-track {\n    animation-duration: 14s;\n  }\n\n  #wc-premium-strip-{{ section.id }} .wc-strip-group {\n    gap: 14px;\n    padding-right: 14px;\n  }\n\n  #wc-premium-strip-{{ section.id }} .wc-sale-label {\n    font-size: 10px;\n    gap: 6px;\n  }\n\n  #wc-premium-strip-{{ section.id }} .wc-live-dot {\n    width: 5px;\n    height: 5px;\n  }\n\n  #wc-premium-strip-{{ section.id }} .wc-offer {\n    font-size: 10px;\n  }\n\n  #wc-premium-strip-{{ section.id }} .wc-countdown {\n    font-size: 11px;\n    padding: 4px 7px;\n  }\n\n  #wc-premium-strip-{{ section.id }} .wc-ends-label {\n    font-size: 9px;\n  }\n\n  #wc-premium-strip-{{ section.id }} .wc-shop-now {\n    min-height: 27px;\n    padding: 6px 14px;\n    font-size: 9px;\n  }\n\n  #wc-premium-strip-{{ section.id }} .wc-divider {\n    height: 15px;\n  }\n\n}\n\n/* REDUCED MOTION */\n\n@media (prefers-reduced-motion: reduce) {\n\n  #wc-premium-strip-{{ section.id }} .wc-strip-track,\n  #wc-premium-strip-{{ section.id }} .wc-live-dot,\n  #wc-premium-strip-{{ section.id }}::before {\n    animation: none !important;\n  }\n\n  #wc-premium-strip-{{ section.id }} .wc-strip-viewport {\n    overflow-x: auto;\n    scrollbar-width: none;\n  }\n\n}\n\n</style>\n\n<script>\n(function () {\n\n  var root = document.getElementById(\n    'wc-premium-strip-{{ section.id }}'\n  );\n\n  if (!root || root.dataset.initialized === 'true') return;\n\n  root.dataset.initialized = 'true';\n\n  /*\n    SALE ENDS:\n    7 DECEMBER 2026\n    12:00 AM INDIA TIME\n\n    Equivalent UTC:\n    6 DECEMBER 2026\n    6:30 PM UTC\n  */\n\n  var endTime = Date.UTC(\n    2026,\n    11,\n    6,\n    18,\n    30,\n    0\n  );\n\n  var hours = root.querySelectorAll('[data-hours]');\n  var minutes = root.querySelectorAll('[data-minutes]');\n  var seconds = root.querySelectorAll('[data-seconds]');\n  var countdowns = root.querySelectorAll('[data-countdown]');\n\n  var timer = null;\n\n  function updateTimer() {\n\n    var remaining = Math.max(0, endTime - Date.now());\n\n    var h = Math.floor(remaining / 3600000);\n    var m = Math.floor((remaining % 3600000) / 60000);\n    var s = Math.floor((remaining % 60000) / 1000);\n\n    hours.forEach(function(el) {\n      el.textContent = String(h).padStart(2, '0');\n    });\n\n    minutes.forEach(function(el) {\n      el.textContent = String(m).padStart(2, '0');\n    });\n\n    seconds.forEach(function(el) {\n      el.textContent = String(s).padStart(2, '0');\n    });\n\n    if (remaining <= 0) {\n\n      if (timer) {\n        clearInterval(timer);\n        timer = null;\n      }\n\n      countdowns.forEach(function(el) {\n        el.textContent = 'ENDED';\n      });\n\n      root.querySelectorAll('.wc-ends-label').forEach(function(el) {\n        el.textContent = 'SALE ENDED';\n      });\n\n    }\n\n  }\n\n  updateTimer();\n\n  if (Date.now() < endTime) {\n    timer = setInterval(updateTimer, 1000);\n  }\n\n  /* SHOPIFY SECTION CLEANUP */\n\n  function cleanup(event) {\n\n    if (\n      event.target &&\n      (event.target === root || event.target.contains(root))\n    ) {\n\n      if (timer) {\n        clearInterval(timer);\n        timer = null;\n      }\n\n      document.removeEventListener(\n        'shopify:section:unload',\n        cleanup\n      );\n\n    }\n\n  }\n\n  document.addEventListener(\n    'shopify:section:unload',\n    cleanup\n  );\n\n})();\n</script>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
     "hero_component_bryecW": {
       "type": "hero-component",
       "name": "Hero Component",
@@ -417,53 +427,6 @@
         "padding_bottom": 40
       }
     },
-    "multicolumn_zLUfhX": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_ckazza": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/shuttlecock_50_50.png",
-            "title": "HIT WITH CONTROL",
-            "text": "<p>Fly High with superior quality shuttlecocks for better control. </p>",
-            "link_label": "BUY NOW!",
-            "link": "shopify://collections/shuttlecocks"
-          }
-        },
-        "column_Ux4WkB": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/accessories_28f54bdf-7adb-4161-bbd0-0f358920ae97.jpg",
-            "title": "ACCESSORIZE THE WIN",
-            "text": "<p>Secure your place as a champion with our skillfully made gear.</p>",
-            "link_label": "GEAR NOW!",
-            "link": "shopify://collections/accessories"
-          }
-        }
-      },
-      "block_order": [
-        "column_ckazza",
-        "column_Ux4WkB"
-      ],
-      "disabled": true,
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "title": "Gear Made Just For You!",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 2,
-        "column_alignment": "center",
-        "background_style": "none",
-        "color_scheme": "",
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
     "swipeable_products_mQJWYL": {
       "type": "swipeable-products",
       "name": "Swipeable Products",
@@ -494,6 +457,7 @@
   },
   "order": [
     "responsive_slideshow_iH6DVM",
+    "custom_liquid_rCCxmV",
     "hero_component_bryecW",
     "hero_component_D4bCLN",
     "swipeable_products_XYKJa8",
@@ -516,7 +480,6 @@
     "swipeable_products_Dx3YhK",
     "hero_component_8aGUPp",
     "swipeable_products_4Nkray",
-    "multicolumn_zLUfhX",
     "swipeable_products_mQJWYL"
   ]
 }
