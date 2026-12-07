@@ -646,8 +646,10 @@
           rowx.dataset.keys.split('|').slice(1).forEach(function(k){ up[k] = 0; });
           Object.keys(pp).forEach(function(k){ if (k.charAt(0) === '_' && k !== '_link') np[k] = pp[k]; });
         }
+        /* Shopify kan ikke slette noter på en linje – derfor fjernes linjen og varen lægges i igen med de rigtige noter */
+        up[pk] = 0;
         return fetch(root + 'cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ updates: up }) })
-          .then(function(){ return post('cart/change.js', { id: pk, quantity: P.quantity, properties: np }, rowx); });
+          .then(function(){ return post('cart/add.js', { items: [{ id: P.variant_id, quantity: P.quantity, properties: np }] }, rowx); });
       }).catch(function(){ var u = {}; u[ak] = 0; post('cart/update.js', { updates: u }, rowx); });
     }
     else if (t.hasAttribute('data-hc-remove')) {
