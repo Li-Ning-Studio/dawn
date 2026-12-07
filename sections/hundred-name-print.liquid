@@ -29,6 +29,9 @@
     assign name_only = true
     assign v_country = nil
     assign v_logo = nil
+    if section.settings.club_name_product != blank
+      assign v_name = section.settings.club_name_product.selected_or_first_available_variant
+    endif
   endif
 -%}
 
@@ -355,6 +358,7 @@
     { "type": "product", "id": "name_product", "label": "Produkt: Name print", "info": "Påkrævet. Prisen for navnet." },
     { "type": "product", "id": "country_product", "label": "Produkt: Country + logo print", "info": "Tom = valget vises ikke." },
     { "type": "product", "id": "logo_product", "label": "Produkt: Logo print", "info": "Tom = valget vises ikke." },
+    { "type": "product", "id": "club_name_product", "label": "Produkt: Klubtryk (navn)", "info": "Bruges i stedet for Name print på klubtøj med tagget name-print-only." },
     { "type": "range", "id": "max_chars", "label": "Maks. antal tegn i navnet", "min": 5, "max": 25, "step": 1, "default": 15 },
 
     { "type": "header", "content": "Lande" },
