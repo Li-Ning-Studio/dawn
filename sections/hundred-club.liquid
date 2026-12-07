@@ -212,6 +212,23 @@ font:700 14px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;text-d
   <div class="hcl-formhead" id="club-signup">
     <p>{{ t_form_p }}</p>
   </div>
+  {%- unless customer -%}
+  {%- comment -%} Efter tilmelding: send kunden direkte videre til login (engangskode) med mailen udfyldt {%- endcomment -%}
+  <script>(function(){
+    var LOGIN={{ login_url | json }},email='',sent=0,done=0;
+    function roots(){var out=[];document.querySelectorAll('shopify-forms-embed').forEach(function(e){if(e.shadowRoot)out.push(e.shadowRoot)});return out}
+    function deep(r,sel){var a=[].slice.call(r.querySelectorAll(sel));r.querySelectorAll('*').forEach(function(x){if(x.shadowRoot)a=a.concat(deep(x.shadowRoot,sel))});return a}
+    function grab(r){deep(r,'input').forEach(function(i){if(/@/.test(i.value||''))email=i.value.trim()})}
+    function hasForm(r){return deep(r,'input').some(function(i){return i.type==='email'||/@/.test(i.value||'')})}
+    function go(){if(done)return;done=1;var u=LOGIN+(email?'&login_hint='+encodeURIComponent(email):'');setTimeout(function(){location.href=u},1800)}
+    function hook(){roots().forEach(function(r){if(r.__hcl)return;r.__hcl=1;
+      r.addEventListener('submit',function(){grab(r);sent=Date.now()},true);
+      r.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b&&(b.type==='submit'||!b.type)){grab(r);sent=Date.now()}},true);
+      new MutationObserver(function(){if(sent&&Date.now()-sent<30000&&!hasForm(r))go()}).observe(r,{childList:true,subtree:true});
+    })}
+    hook();var t=setInterval(hook,800);setTimeout(function(){clearInterval(t)},20000);
+  })();</script>
+  {%- endunless -%}
 {%- endif -%}
 </div>
 </div>
