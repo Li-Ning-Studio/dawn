@@ -629,6 +629,27 @@
       row.dataset.keys.split('|').forEach(function(k){ updates[k] = q; });
       post('cart/update.js', { updates: updates }, row);
     }
+    else if (t.classList.contains('hc-x')) {
+      /* Fjern et tillæg (tryk/opstrengning) – og ryd noterne på trøjen/ketsjeren, så der ikke står "Name print: Yes" bagefter */
+      var rowx = t.closest('.hc-item'), pk = rowx.dataset.keys.split('|')[0], ak = t.getAttribute('data-hc-remove');
+      var bx = box(); if (bx) bx.classList.add('hc-busy');
+      fetch(root + 'cart.js').then(function(r){ return r.json(); }).then(function(c){
+        var P = null, A = null;
+        c.items.forEach(function(i){ if (i.key === pk) P = i; if (i.key === ak) A = i; });
+        var up = {}; up[ak] = 0;
+        if (!P || !A) return post('cart/update.js', { updates: up }, rowx);
+        var ap = A.properties || {}, pp = P.properties || {}, np = {};
+        var partial = !ap['Name'] && pp['Name'] && (ap['Country'] != null || /logo/i.test(A.product_title || ''));
+        if (partial) {
+          Object.keys(pp).forEach(function(k){ if (k !== 'Country & logo') np[k] = pp[k]; });
+        } else {
+          rowx.dataset.keys.split('|').slice(1).forEach(function(k){ up[k] = 0; });
+          Object.keys(pp).forEach(function(k){ if (k.charAt(0) === '_' && k !== '_link') np[k] = pp[k]; });
+        }
+        return fetch(root + 'cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ updates: up }) })
+          .then(function(){ return post('cart/change.js', { id: pk, quantity: P.quantity, properties: np }, rowx); });
+      }).catch(function(){ var u = {}; u[ak] = 0; post('cart/update.js', { updates: u }, rowx); });
+    }
     else if (t.hasAttribute('data-hc-remove')) {
       var up = {};
       t.getAttribute('data-hc-remove').split('|').forEach(function(k){ up[k] = 0; });
