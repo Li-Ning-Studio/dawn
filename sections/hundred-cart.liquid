@@ -263,7 +263,8 @@
           </div>
         {%- endif -%}
 
-        <ul class="hc-items">
+        <!-- hcdbg {{ cc }}|{{ goal }}|{{ left }}|{{ s.free_shipping_rules | size }}|{{ s.free_shipping_rules | slice: 0, 30 | escape }} -->
+<ul class="hc-items">
         {%- for item in cart.items -%}
           {%- assign as_child = ',' | append: item.key | append: '>' -%}
           {%- if links contains as_child -%}{%- continue -%}{%- endif -%}
