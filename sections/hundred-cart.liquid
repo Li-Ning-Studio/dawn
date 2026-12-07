@@ -415,7 +415,7 @@
                 <span>{% if hcc_lang == 'da' %}Klubtøj og bolde giver ikke penge til klubben – læg andre varer i kurven for at støtte {{ hcc_club.name.value }}.{% else %}Club kit and balls do not earn for your club – add other products to support {{ hcc_club.name.value }}.{% endif %}</span>
               {%- endif -%}
               <small>{% if hcc_lang == 'da' %}{{ hcc_pct_show }} % af ordren efter fragt og moms. Gælder ikke klubtøj og bolde.{% else %}{{ hcc_pct_show }}% of your order after shipping and VAT. Does not apply to club kit and balls.{% endif %}</small>
-              {%- if hcc_total > 0 -%}<small>{% if hcc_lang == 'da' %}Du har indtil nu støttet klubben med €{{ hcc_total | money_without_currency }}.{% else %}So far you have supported your club with €{{ hcc_total | money_without_currency }}.{% endif %}</small>{%- endif -%}
+              {%- if hcc_total > 0 -%}<small>{% if hcc_lang == 'da' %}Du har indtil nu støttet klubben med <span class="hb-eur" data-eur-cents="{{ hcc_total }}">€{{ hcc_total | money_without_currency }}</span>.{% else %}So far you have supported your club with <span class="hb-eur" data-eur-cents="{{ hcc_total }}">€{{ hcc_total | money_without_currency }}</span>.{% endif %}</small>{%- endif -%}
             </div>
           {%- endif -%}
         {%- if customer.b2b? -%}
@@ -644,6 +644,7 @@
 })();
 </script>
 
+<script>(function(){if(window.__hbEur)return;window.__hbEur=1;function run(){var c=window.Shopify&&Shopify.currency;if(!c||!c.active||c.active==='EUR')return;var r=parseFloat(c.rate);if(!r)return;var l=document.documentElement.lang||'da';document.querySelectorAll('.hb-eur:not([data-done])').forEach(function(e){var v=parseInt(e.getAttribute('data-eur-cents'),10)/100*r;try{e.textContent=new Intl.NumberFormat(l,{style:'currency',currency:c.active}).format(v);e.setAttribute('data-done','1')}catch(x){}})}run();document.addEventListener('DOMContentLoaded',run);new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true})})();</script>
 {% schema %}
 {
   "name": "HUNDRED Kurv",
