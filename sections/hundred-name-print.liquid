@@ -20,6 +20,16 @@
     assign show = false
   endif
   assign countries = section.settings.countries | newline_to_br | split: '<br />'
+  comment
+    Klubtøj med tagget "name-print-only": kun navn (ingen land/logo).
+    Forhåndsvisningen vises kun, hvis produktet har metafeltet custom.back_image.
+  endcomment
+  assign name_only = false
+  if product.tags contains 'name-print-only'
+    assign name_only = true
+    assign v_country = nil
+    assign v_logo = nil
+  endif
 -%}
 
 {%- if show -%}
@@ -112,6 +122,7 @@
   {%- endif -%}
   {%- endif -%}
 
+  {%- unless name_only and product.metafields.custom.back_image.value == blank -%}
   <div class="hnp-prev" data-more hidden aria-hidden="true">
     {%- liquid
       assign shirt = product.metafields.custom.shirt_color.value | default: section.settings.shirt_color
@@ -152,6 +163,7 @@
     </svg>
     <small><b>{{ section.settings.label_preview | escape }}</b>{% if section.settings.label_note != blank %}<br>{{ section.settings.label_note | escape }}{% endif %}</small>
   </div>
+  {%- endunless -%}
 
   <p class="hnp-sum" data-more hidden>{{ section.settings.label_adds | escape }} <b data-total></b></p>
   <p class="hnp-msg" role="alert"></p>
@@ -225,7 +237,7 @@
 
     var n = nameIn.value.trim();
     count.textContent = nameIn.value.length;
-    if (on) draw(n || T.placeholder, x === 'country' ? ((cs && cs.value) || 'Country') : '', x !== 'none');
+    if (on && pvName) draw(n || T.placeholder, x === 'country' ? ((cs && cs.value) || 'Country') : '', x !== 'none');
 
     var sum = cents('Name') + (x === 'country' ? cents('Country') : 0) + (x === 'logo' ? cents('Logo') : 0);
     total.textContent = money(sum);
