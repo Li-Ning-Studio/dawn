@@ -59,9 +59,9 @@ Data: metaobject "club" (navn, land, provision %, klubprodukter) + kundens metaf
     assign t_welcome = 'Hej'
     assign t_member_of = 'Du er klubmedlem i'
     assign t_supported = 'Du har nu støttet din klub med'
-    assign t_rule1 = 'Din klub får ' | append: pct | append: ' % af det, du køber – beregnet efter fragt og moms.'
+    assign t_rule1 = 'Din klub får ' | append: pct | append: ' % af det, du køber – beregnet efter fragt og moms (gælder ikke klubtøj og bolde).'
     assign t_rule2 = 'Gælder ikke klubtøj og bolde – dem sælger vi allerede til klubpris.'
-    assign t_rule3 = 'Du får 10 % klubpris på vejledende udsalgspris – trækkes automatisk fra i kurven. Gælder ikke klubtøj, bolde og varer på tilbud.'
+    assign t_rule3 = 'Du får 10 % rabat på alle produkter – så ikke nok med, at du støtter din klub, når du handler, du sparer også selv 10 % (gælder ikke klubtøj og bolde).'
     assign t_kit = 'Dit klubtøj'
     assign t_shop = 'Shop alt andet med klubpris'
   else
@@ -83,9 +83,9 @@ Data: metaobject "club" (navn, land, provision %, klubprodukter) + kundens metaf
     assign t_welcome = 'Hi'
     assign t_member_of = 'You are a club member of'
     assign t_supported = 'You have supported your club with'
-    assign t_rule1 = 'Your club gets ' | append: pct | append: '% of what you buy – calculated after shipping and VAT.'
+    assign t_rule1 = 'Your club gets ' | append: pct | append: '% of what you buy – calculated after shipping and VAT (does not apply to club kit and balls).'
     assign t_rule2 = 'Does not apply to club kit and balls – they are already sold at club prices.'
-    assign t_rule3 = 'You get 10% club price off the recommended retail price – deducted automatically in your bag. Does not apply to club kit, balls or sale items.'
+    assign t_rule3 = 'You get 10% off all products – so you don’t just support your club when you shop, you also save 10% yourself (does not apply to club kit and balls).'
     assign t_kit = 'Your club kit'
     assign t_shop = 'Shop everything else at club price'
   endif
@@ -163,8 +163,7 @@ font:700 14px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;text-d
     <p class="hcl-amount"><span class="hb-eur" data-eur-cents="{{ total_cents }}">€{{ total_cents | money_without_currency }}</span></p>
     <ul class="hcl-rules">
       <li>{{ t_rule1 }}</li>
-      <li>{{ t_rule2 }}</li>
-      <li>{{ t_rule3 }}</li>
+            <li>{{ t_rule3 }}</li>
     </ul>
   </div>
 
