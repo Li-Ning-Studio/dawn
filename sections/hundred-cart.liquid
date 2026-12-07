@@ -71,6 +71,22 @@
     assign goal = fallback
   endif
   assign show_bar = false
+  assign t_ship_left = s.label_ship_left
+  assign t_ship_done = s.label_ship_done
+  case request.locale.iso_code
+    when 'da'
+      assign t_ship_left = 'Du mangler [amount] for at få fri fragt til pakkeshop'
+      assign t_ship_done = 'Du har fri fragt til pakkeshop'
+    when 'sv'
+      assign t_ship_left = 'Du har [amount] kvar till fri frakt till paketombud'
+      assign t_ship_done = 'Du har fri frakt till paketombud'
+    when 'de'
+      assign t_ship_left = 'Noch [amount] bis zum kostenlosen Versand an den Paketshop'
+      assign t_ship_done = 'Kostenloser Versand an den Paketshop'
+    when 'fr'
+      assign t_ship_left = 'Plus que [amount] pour la livraison gratuite en point relais'
+      assign t_ship_done = 'Livraison gratuite en point relais'
+  endcase
   # Firmakunder (B2B) har ingen fri fragt-graense
   if customer.b2b?
     assign goal = 0
@@ -255,16 +271,15 @@
           <div class="hc-ship" role="status">
             {%- if left > 0 -%}
               {%- assign left_money = left | money -%}
-              {{ s.label_ship_left | escape | replace: '[amount]', left_money }}
+              {{ t_ship_left | escape | replace: '[amount]', left_money }}
             {%- else -%}
-              {{ s.label_ship_done | escape }}
+              {{ t_ship_done | escape }}
             {%- endif -%}
             <div class="hc-bar" aria-hidden="true"><i style="width:{{ pct }}%"></i></div>
           </div>
         {%- endif -%}
 
-        <!-- hcdbg {{ cc }}|{{ goal }}|{{ left }}|{{ s.free_shipping_rules | size }}|{{ s.free_shipping_rules | slice: 0, 30 | escape }} -->
-<ul class="hc-items">
+        <ul class="hc-items">
         {%- for item in cart.items -%}
           {%- assign as_child = ',' | append: item.key | append: '>' -%}
           {%- if links contains as_child -%}{%- continue -%}{%- endif -%}
