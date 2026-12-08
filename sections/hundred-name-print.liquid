@@ -307,7 +307,7 @@
     e.preventDefault(); e.stopImmediatePropagation();
     if (!valid()) return;
     update();
-    var q = qty(), n = nameIn.value.trim().toUpperCase(), x = extra();
+    var hnpBtn = form.querySelector('[type="submit"]'); if (form.dataset.hnpBusy === '1' || (hnpBtn && hnpBtn.getAttribute('aria-disabled') === 'true')) return; form.dataset.hnpBusy = '1'; setTimeout(function(){ e.target.dataset.hnpBusy = ''; }, 2500); var q = qty(), n = nameIn.value.trim().toUpperCase(), x = extra();
     /* _for_variant kobler trykket til trøjen i kurven (skjult for kunden) */
     var vIn = form.querySelector('[name="id"]'), fv = vIn ? String(vIn.value) : '';
     /* _link gør trøjen med tryk til sin egen linje i kurven og kobler trykket til netop den (skjult for kunden) */
