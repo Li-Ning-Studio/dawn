@@ -49,11 +49,22 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "custom_liquid_zbLrHY": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<style>\n/* HNDRD | Sold Out Badge - Search Results */\n\n.ln-search-soldout-host {\n  position: relative !important;\n}\n\n.ln-search-soldout-wrap {\n  position: absolute !important;\n  left: 12px !important;\n  bottom: 12px !important;\n  z-index: 5 !important;\n  pointer-events: none !important;\n}\n\n.ln-search-soldout-badge {\n  display: inline-flex !important;\n  align-items: center !important;\n  justify-content: center !important;\n  padding: 8px 13px !important;\n  background: #141414 !important;\n  color: #fff !important;\n  border: 0 !important;\n  border-radius: 999px !important;\n  font-family: inherit !important;\n  font-size: 10px !important;\n  font-weight: 700 !important;\n  letter-spacing: .10em !important;\n  line-height: 1.2 !important;\n  text-transform: uppercase !important;\n  white-space: nowrap !important;\n}\n\n@media(max-width:749px) {\n  .ln-search-soldout-wrap {\n    left: 8px !important;\n    bottom: 8px !important;\n  }\n\n  .ln-search-soldout-badge {\n    padding: 7px 10px !important;\n    font-size: 9px !important;\n  }\n}\n</style>\n\n<script>\n(function () {\n  'use strict';\n\n  if (window.__lnSearchSoldout) return;\n  window.__lnSearchSoldout = true;\n\n  const cache = new Map();\n  const SOLD_RE = /\\b(sold\\s*out|out\\s*of\\s*stock)\\b/i;\n\n  function getHandle(card) {\n    const link = card.querySelector('a[href*=\"/products/\"]');\n    if (!link) return '';\n\n    const match = link.getAttribute('href')\n      .match(/\\/products\\/([^/?#]+)/);\n\n    return match ? decodeURIComponent(match[1]) : '';\n  }\n\n  function getProduct(handle) {\n    if (!cache.has(handle)) {\n      cache.set(\n        handle,\n        fetch(\n          '/products/' + encodeURIComponent(handle) + '.js',\n          { credentials: 'same-origin' }\n        ).then(function (response) {\n          if (!response.ok) {\n            throw new Error('Product unavailable');\n          }\n          return response.json();\n        })\n      );\n    }\n\n    return cache.get(handle);\n  }\n\n  function addSoldOutBadge(card) {\n    if (\n      card.dataset.lnSearchSoldout === 'done' ||\n      card.dataset.lnSearchSoldout === 'loading'\n    ) return;\n\n    const handle = getHandle(card);\n    if (!handle) return;\n\n    card.dataset.lnSearchSoldout = 'loading';\n\n    getProduct(handle)\n      .then(function (product) {\n\n        if (product.available !== false) {\n          card.dataset.lnSearchSoldout = 'done';\n          return;\n        }\n\n        /* Avoid duplicate Sold Out badges */\n        const existing = card.querySelectorAll(\n          '.badge, [class*=\"soldout\"], [class*=\"sold-out\"]'\n        );\n\n        for (const badge of existing) {\n          if (SOLD_RE.test(badge.textContent)) {\n            card.dataset.lnSearchSoldout = 'done';\n            return;\n          }\n        }\n\n        const host =\n          card.querySelector('.card__inner') ||\n          card.querySelector('.card-wrapper .card') ||\n          card;\n\n        host.classList.add('ln-search-soldout-host');\n\n        const wrap = document.createElement('div');\n        wrap.className = 'ln-search-soldout-wrap';\n\n        const badge = document.createElement('span');\n        badge.className = 'ln-search-soldout-badge';\n        badge.textContent = 'Sold Out';\n\n        wrap.appendChild(badge);\n        host.appendChild(wrap);\n\n        card.dataset.lnSearchSoldout = 'done';\n      })\n      .catch(function () {\n        delete card.dataset.lnSearchSoldout;\n      });\n  }\n\n  function scanSearchResults() {\n    const selectors = [\n      '#product-grid .grid__item',\n      '.product-grid .grid__item',\n      '.template-search__results .grid__item',\n      '.search__results .grid__item'\n    ];\n\n    const cards = new Set();\n\n    selectors.forEach(function (selector) {\n      document.querySelectorAll(selector).forEach(function (card) {\n        cards.add(card);\n      });\n    });\n\n    cards.forEach(addSoldOutBadge);\n  }\n\n  scanSearchResults();\n\n  const observer = new MutationObserver(function () {\n    scanSearchResults();\n  });\n\n  observer.observe(document.body, {\n    childList: true,\n    subtree: true\n  });\n\n})();\n</script>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
     }
   },
   "order": [
     "banner",
     "product-grid",
-    "custom_liquid_jx6XCk"
+    "custom_liquid_jx6XCk",
+    "custom_liquid_zbLrHY"
   ]
 }
