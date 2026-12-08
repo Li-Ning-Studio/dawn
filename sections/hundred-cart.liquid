@@ -553,7 +553,7 @@
   window.__hundredCart = true;
   var root = (window.Shopify && Shopify.routes ? Shopify.routes.root : '/');
 
-  function box(){ return document.querySelector('[data-hc]'); }
+  /* Fjerner navnetryk og andre tilvalg, hvis produktet de hoerer til ikke er i kurven (fx efter dobbelttryk) */ fetch(root + 'cart.js', { headers: { 'Accept': 'application/json' } }).then(function(r){ return r.json(); }).then(function(c){ var isAdd = function(p){ return p && (p['For'] || p['Racket'] || p['_for_variant']); }; var up = {}, n = 0; c.items.forEach(function(i){ var p = i.properties || {}; if (!p['_link'] || !isAdd(p)) return; var ok = c.items.some(function(o){ return o.key !== i.key && o.properties && o.properties['_link'] === p['_link'] && !isAdd(o.properties); }); if (!ok) { up[i.key] = 0; n++; } }); if (n) return fetch(root + 'cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ updates: up }) }).then(function(r){ if (r.ok) location.reload(); }); }).catch(function(){}); function box(){ return document.querySelector('[data-hc]'); }
 
   /* Tegner kurven og kurv-ikonet i headeren igen med Shopifys svar */
   function paint(sections){
