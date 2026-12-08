@@ -37,11 +37,27 @@ Data: metaobject "club" (navn, land, provision %, klubprodukter) + kundens metaf
   endif
   assign total = customer.metafields.custom.club_support_total.value | default: 0
   assign total_cents = total | times: 100 | round
+  assign cur = club.currency.value | default: 'DKK'
+  assign cur_lbl = cur
+  if cur == 'DKK'
+    assign cur_lbl = 'kr.'
+  endif
+  assign this_month = 'now' | date: '%Y-%m'
+  assign m_amt = 0
+  if club.month.value == this_month
+    assign m_amt = club.month_amount.value | default: 0
+  endif
+  assign club_total = club.total_earned.value | default: 0
+  assign club_total_cents = club_total | times: 100 | round
+  assign m_amt_cents = m_amt | times: 100 | round
   assign club_page = request.path
   assign login_url = routes.account_login_url | append: '?return_url=' | append: club_page
 
   if lang == 'da'
     assign t_kicker = 'Klubportal'
+    assign t_stat_total = 'har tjent i alt'
+    assign t_stat_month = 'Klubben har tjent i denne måned'
+    assign t_stat_you = 'Du har selv bidraget med'
     assign t_title = 'Støt din klub, når du handler'
     assign t_intro = 'Opret en klubkonto og få klubpris på hele shoppen, adgang til din klubs klubtøj – og din klub tjener penge, hver gang du handler.'
     assign t_b1h = '10 % klubpris'
@@ -83,6 +99,9 @@ Data: metaobject "club" (navn, land, provision %, klubprodukter) + kundens metaf
     assign t_welcome = 'Hi'
     assign t_member_of = 'You are a club member of'
     assign t_supported = 'You have supported your club with'
+    assign t_stat_total = 'has earned in total'
+    assign t_stat_month = 'Your club has earned this month'
+    assign t_stat_you = 'You have contributed'
     assign t_rule1 = 'Your club gets ' | append: pct | append: '% of what you buy – calculated after shipping and VAT (does not apply to club kit and balls).'
     assign t_rule2 = 'Does not apply to club kit and balls – they are already sold at club prices.'
     assign t_rule3 = 'You get 10% off all products – so you don’t just support your club when you shop, you also save 10% yourself (does not apply to club kit and balls).'
@@ -149,6 +168,9 @@ font:700 14px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;text-d
 {%- endif -%}
   .hcl-support .hb-eur{display:inline;font:inherit;letter-spacing:inherit;text-transform:none;color:inherit;margin:0}
   .hcl .hcl-h2{color:var(--text)}
+.hcl-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 14px}
+.hcl-stat span{min-height:2.6em}
+@media (max-width:700px){.hcl-stats{grid-template-columns:1fr}.hcl-stat span{min-height:0}}
 </style>
 
 <div class="hcl" id="hcl-{{ section.id }}">
@@ -159,8 +181,11 @@ font:700 14px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;text-d
   <p class="hcl-intro">{{ t_member_of }} <strong>{{ club.name.value | escape }}</strong>.</p>
 
   <div class="hcl-support">
-    <span>{{ t_supported }}</span>
-    <p class="hcl-amount"><span class="hb-eur" data-eur-cents="{{ total_cents }}">€{{ total_cents | money_without_currency }}</span></p>
+    <div class="hcl-stats">
+      <div class="hcl-stat"><span>{{ club.name.value | escape }} {{ t_stat_total }}</span><p class="hcl-amount">{{ club_total_cents | money_without_currency }} {{ cur_lbl }}</p></div>
+      <div class="hcl-stat"><span>{{ t_stat_month }}</span><p class="hcl-amount">{{ m_amt_cents | money_without_currency }} {{ cur_lbl }}</p></div>
+      <div class="hcl-stat"><span>{{ t_stat_you }}</span><p class="hcl-amount">{{ total_cents | money_without_currency }} {{ cur_lbl }}</p></div>
+    </div>
     <ul class="hcl-rules">
       <li>{{ t_rule1 }}</li>
             <li>{{ t_rule3 }}</li>
