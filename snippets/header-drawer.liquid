@@ -200,6 +200,28 @@
                   endif
                 -%}
               </a>
+        {%- liquid
+          assign hd_lang = request.locale.iso_code | slice: 0, 2
+          assign hd_club = pages.club.url | default: '/pages/club'
+          assign hd_sep = '?'
+          if routes.account_login_url contains '?'
+            assign hd_sep = '&'
+          endif
+          assign hd_login_club = routes.account_login_url | append: hd_sep | append: 'return_url=' | append: hd_club | append: '&return_to=' | append: hd_club
+        -%}
+        {%- if customer -%}
+          {%- unless customer.b2b? -%}
+            {%- if customer.tags contains 'club-member' -%}
+              <a href="{{ hd_club }}" class="menu-drawer__account menu-drawer__club link focus-inset h5 medium-hide large-up-hide">{% if hd_lang == 'da' %}Min klub{% else %}My club{% endif %}</a>
+            {%- else -%}
+              <a href="{{ hd_club }}#club-signup" class="menu-drawer__account menu-drawer__club link focus-inset h5 medium-hide large-up-hide">{% if hd_lang == 'da' %}Bliv klubmedlem{% else %}Join your club{% endif %}</a>
+            {%- endif -%}
+          {%- endunless -%}
+        {%- else -%}
+          <a href="{{ hd_login_club }}" class="menu-drawer__account menu-drawer__club link focus-inset h5 medium-hide large-up-hide" rel="nofollow">{% if hd_lang == 'da' %}Log ind som klubmedlem{% else %}Log in as club member{% endif %}</a>
+          <a href="{{ hd_club }}#club-signup" class="menu-drawer__account menu-drawer__club menu-drawer__club--cta link focus-inset h5 medium-hide large-up-hide">{% if hd_lang == 'da' %}Opret klubkonto{% else %}Create club account{% endif %}</a>
+        {%- endif -%}
+        <style>.menu-drawer__club{padding-left:4.2rem}.menu-drawer__club--cta{color:#f5a623;font-weight:600}</style>
             {%- endif -%}
               {%- render 'hndrd-market-switcher', variant: 'mobile' -%}{% comment %}{%- if localization.available_countries or localization.available_languages -%}
                 <div class="menu-drawer__localization header-localization">

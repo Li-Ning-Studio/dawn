@@ -51,7 +51,11 @@ Data: metaobject "club" (navn, land, provision %, klubprodukter) + kundens metaf
   assign club_total_cents = club_total | times: 100 | round
   assign m_amt_cents = m_amt | times: 100 | round
   assign club_page = request.path
-  assign login_url = routes.account_login_url | append: '?return_url=' | append: club_page
+  assign login_sep = '?'
+  if routes.account_login_url contains '?'
+    assign login_sep = '&'
+  endif
+  assign login_url = routes.account_login_url | append: login_sep | append: 'return_url=' | append: club_page | append: '&return_to=' | append: club_page
 
   if lang == 'da'
     assign t_kicker = 'Klubportal'
@@ -75,9 +79,9 @@ Data: metaobject "club" (navn, land, provision %, klubprodukter) + kundens metaf
     assign t_welcome = 'Hej'
     assign t_member_of = 'Du er klubmedlem i'
     assign t_supported = 'Du har nu støttet din klub med'
-    assign t_rule1 = 'Din klub får ' | append: pct | append: ' % af det, du køber – beregnet efter fragt og moms (gælder ikke klubtøj og bolde).'
-    assign t_rule2 = 'Gælder ikke klubtøj og bolde – dem sælger vi allerede til klubpris.'
-    assign t_rule3 = 'Du får 10 % rabat på alle produkter – så ikke nok med, at du støtter din klub, når du handler, du sparer også selv 10 % (gælder ikke klubtøj og bolde).'
+    assign t_rule1 = 'Din klub får ' | append: pct | append: ' % af det, du køber – beregnet efter fragt og moms (gælder ikke klubtøj, bolde, navnetryk og opstrengning).'
+    assign t_rule2 = 'Gælder ikke klubtøj, bolde, navnetryk og opstrengning – dem sælger vi allerede til klubpris.'
+    assign t_rule3 = 'Du får 10 % rabat på alle produkter – så ikke nok med, at du støtter din klub, når du handler, du sparer også selv 10 % (gælder ikke klubtøj, bolde, navnetryk og opstrengning).'
     assign t_kit = 'Dit klubtøj'
     assign t_shop = 'Shop alt andet med klubpris'
   else
@@ -102,9 +106,9 @@ Data: metaobject "club" (navn, land, provision %, klubprodukter) + kundens metaf
     assign t_stat_total = 'has earned in total'
     assign t_stat_month = 'Your club has earned this month'
     assign t_stat_you = 'You have contributed'
-    assign t_rule1 = 'Your club gets ' | append: pct | append: '% of what you buy – calculated after shipping and VAT (does not apply to club kit and balls).'
-    assign t_rule2 = 'Does not apply to club kit and balls – they are already sold at club prices.'
-    assign t_rule3 = 'You get 10% off all products – so you don’t just support your club when you shop, you also save 10% yourself (does not apply to club kit and balls).'
+    assign t_rule1 = 'Your club gets ' | append: pct | append: '% of what you buy – calculated after shipping and VAT (does not apply to club kit, balls, name printing and stringing).'
+    assign t_rule2 = 'Does not apply to club kit, balls, name printing and stringing – they are already sold at club prices.'
+    assign t_rule3 = 'You get 10% off all products – so you don’t just support your club when you shop, you also save 10% yourself (does not apply to club kit, balls, name printing and stringing).'
     assign t_kit = 'Your club kit'
     assign t_shop = 'Shop everything else at club price'
   endif
@@ -168,7 +172,7 @@ font:700 14px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;text-d
 {%- endif -%}
   .hcl-support .hb-eur{display:inline;font:inherit;letter-spacing:inherit;text-transform:none;color:inherit;margin:0}
   .hcl .hcl-h2{color:var(--text)}
-.hcl-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 14px}
+.hcl-stats{display:grid;grid-template-columns:1fr;gap:18px;margin:0 0 14px}
 .hcl-stat span{min-height:2.6em}
 @media (max-width:700px){.hcl-stats{grid-template-columns:1fr}.hcl-stat span{min-height:0}}
 </style>
@@ -182,8 +186,6 @@ font:700 14px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;text-d
 
   <div class="hcl-support">
     <div class="hcl-stats">
-      <div class="hcl-stat"><span>{{ club.name.value | escape }} {{ t_stat_total }}</span><p class="hcl-amount">{{ club_total_cents | money_without_currency }} {{ cur_lbl }}</p></div>
-      <div class="hcl-stat"><span>{{ t_stat_month }}</span><p class="hcl-amount">{{ m_amt_cents | money_without_currency }} {{ cur_lbl }}</p></div>
       <div class="hcl-stat"><span>{{ t_stat_you }}</span><p class="hcl-amount">{{ total_cents | money_without_currency }} {{ cur_lbl }}</p></div>
     </div>
     <ul class="hcl-rules">

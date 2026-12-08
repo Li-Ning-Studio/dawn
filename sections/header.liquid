@@ -255,7 +255,11 @@
               assign hacc_member = true
             endif
             assign hacc_club = pages.club.url | default: '/pages/club'
-            assign hacc_login_club = routes.account_login_url | append: '?return_url=' | append: hacc_club
+            assign hacc_sep = '?'
+    if routes.account_login_url contains '?'
+      assign hacc_sep = '&'
+    endif
+    assign hacc_login_club = routes.account_login_url | append: hacc_sep | append: 'return_url=' | append: hacc_club | append: '&return_to=' | append: hacc_club
           -%}
           <details class="hacc{% if section.settings.menu != blank %} small-hide{% endif %}" data-hacc>
             <summary class="header__icon header__icon--account link focus-inset">

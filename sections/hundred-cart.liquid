@@ -428,9 +428,9 @@
                 <span>{% if hcc_lang == 'da' %}Med denne ordre støtter du {{ hcc_club.name.value }} med{% else %}With this order you support {{ hcc_club.name.value }} with{% endif %}</span>
                 <strong>{{ hcc_earn | money }}</strong>
               {%- else -%}
-                <span>{% if hcc_lang == 'da' %}Klubtøj og bolde giver ikke penge til klubben – læg andre varer i kurven for at støtte {{ hcc_club.name.value }}.{% else %}Club kit and balls do not earn for your club – add other products to support {{ hcc_club.name.value }}.{% endif %}</span>
+                <span>{% if hcc_lang == 'da' %}Klubtøj, bolde, navnetryk og opstrengning giver ikke penge til klubben – læg andre varer i kurven for at støtte {{ hcc_club.name.value }}.{% else %}Club kit, balls, name printing and stringing do not earn for your club – add other products to support {{ hcc_club.name.value }}.{% endif %}</span>
               {%- endif -%}
-              <small>{% if hcc_lang == 'da' %}{{ hcc_pct_show }} % af ordren efter fragt og moms. Gælder ikke klubtøj og bolde.{% else %}{{ hcc_pct_show }}% of your order after shipping and VAT. Does not apply to club kit and balls.{% endif %}</small>
+              <small>{% if hcc_lang == 'da' %}{{ hcc_pct_show }} % af ordren efter fragt og moms. Gælder ikke klubtøj, bolde, navnetryk og opstrengning.{% else %}{{ hcc_pct_show }}% of your order after shipping and VAT. Does not apply to club kit, balls, name printing and stringing.{% endif %}</small>
               {%- if hcc_total > 0 -%}<small>{% if hcc_lang == 'da' %}Du har indtil nu støttet klubben med <span class="hb-eur" data-eur-cents="{{ hcc_total }}">€{{ hcc_total | money_without_currency }}</span>.{% else %}So far you have supported your club with <span class="hb-eur" data-eur-cents="{{ hcc_total }}">€{{ hcc_total | money_without_currency }}</span>.{% endif %}</small>{%- endif -%}
             </div>
           {%- endif -%}
