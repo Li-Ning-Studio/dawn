@@ -221,7 +221,7 @@
           <a href="{{ hd_login_club }}" class="menu-drawer__account menu-drawer__club link focus-inset h5 medium-hide large-up-hide" rel="nofollow">{% if hd_lang == 'da' %}Log ind som klubmedlem{% else %}Log in as club member{% endif %}</a>
           <a href="{{ hd_club }}#club-signup" class="menu-drawer__account menu-drawer__club menu-drawer__club--cta link focus-inset h5 medium-hide large-up-hide">{% if hd_lang == 'da' %}Opret klubkonto{% else %}Create club account{% endif %}</a>
         {%- endif -%}
-        <style>.menu-drawer__club{padding-left:4.2rem}.menu-drawer__club--cta{color:#f5a623;font-weight:600}</style>
+        <style>.menu-drawer__utility-links .menu-drawer__club{display:flex;width:100%;flex-basis:100%;padding-left:4.4rem;margin-top:.2rem}.menu-drawer__club--cta{color:#f5a623;font-weight:600}</style>
             {%- endif -%}
               {%- render 'hndrd-market-switcher', variant: 'mobile' -%}{% comment %}{%- if localization.available_countries or localization.available_languages -%}
                 <div class="menu-drawer__localization header-localization">
