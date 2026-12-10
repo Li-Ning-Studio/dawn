@@ -12,6 +12,12 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "custom_liquid_BaeG8R": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% doc %}\nOrders existing specifications for the AxForce Cannon family only.\n{% enddoc %}\n{% assign cannon_ids = '8084371800164,8084371832932,8084373274724,8084380516452,8084380745828,8084382253156,8479410782308,8479493390436,8653404602468' | split: ',' %}\n{% assign cannon_id = product.id | append: '' %}\n{% if cannon_ids contains cannon_id %}\n<script>\n(() => {\n  const scope = document.currentScript.closest('[id^=\"ProductInfo-\"]');\n  if (!scope) return;\n  const normalize = text => text.trim().toLowerCase().replace(/\\s+/g, ' ');\n  const order = ['weight', 'racket grip size', 'maximum racket tension', 'balance', 'player type', 'player level', 'frame shape', 'frame material', 'material', 'shaft material', 'shaft thickness mm', 'shaft thickness', 'shaft flexibility', 'grip material', 'hitting sound', 'shock absorption', 'product range', 'net quantity', 'product type', 'mrp (incl taxes)'];\n  const apply = () => {\n    const label = Array.from(scope.querySelectorAll('p')).find(p => normalize(p.textContent) === 'maximum racket tension');\n    const specs = label?.parentElement?.parentElement;\n    if (!specs || specs.dataset.cannonOrdered) return;\n    const entries = Array.from(specs.children).filter(row => row.tagName === 'DIV' && row.querySelector('p')).map(row => ({row, key: normalize(row.querySelector('p').textContent), rule: row.nextElementSibling?.tagName === 'HR' ? row.nextElementSibling : null}));\n    const frame = entries.find(e => e.key === 'frame material');\n    entries.forEach(entry => {\n      if (entry.key === 'material' && frame && normalize(entry.row.lastElementChild.textContent) === normalize(frame.row.lastElementChild.textContent)) {\n        entry.row.style.display = 'none';\n        if (entry.rule) entry.rule.style.display = 'none';\n      }\n      if (entry.key === 'shaft thickness mm') {\n        entry.row.firstElementChild.textContent = 'Shaft Thickness';\n        const value = entry.row.lastElementChild;\n        if (!/mm/i.test(value.textContent)) value.textContent = value.textContent.trim() + ' mm';\n      }\n      if (entry.key === 'hitting sound' || entry.key === 'shock absorption') entry.row.firstElementChild.textContent = 'Head Technology';\n    });\n    specs.dataset.cannonOrdered = 'true';\n    entries.sort((a, b) => (order.indexOf(a.key) < 0 ? 99 : order.indexOf(a.key)) - (order.indexOf(b.key) < 0 ? 99 : order.indexOf(b.key))).forEach(({row, rule}) => {\n      specs.appendChild(row);\n      if (rule) specs.appendChild(rule);\n    });\n  };\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply, {once: true});\n  else apply();\n  new MutationObserver(apply).observe(scope, {childList: true, subtree: true});\n})();\n</script>\n{% endif %}"
+          }
+        },
         "vendor": {
           "type": "text",
           "settings": {
@@ -132,6 +138,7 @@
         }
       },
       "block_order": [
+        "custom_liquid_BaeG8R",
         "vendor",
         "title",
         "caption",
