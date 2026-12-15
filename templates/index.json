@@ -9,6 +9,32 @@
  */
 {
   "sections": {
+    "media_X6cHbF": {
+      "type": "media",
+      "name": "Media",
+      "settings": {
+        "desktop_image": "shopify://shop_images/1000058517.png",
+        "mobile_image": "shopify://shop_images/1000058514.png",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "swipeable_products_MdBFpW": {
+      "type": "swipeable-products",
+      "name": "Swipeable Products",
+      "settings": {
+        "title": "Christmas Special&nbsp;",
+        "products": [
+          "nitrix-70-venom-christmas-edition",
+          "nitrix-70-volta-christmas-special-edition"
+        ],
+        "show_color_variants": false,
+        "color_scheme": "",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
     "hero_video_component_46bRD8": {
       "type": "hero-video-component",
       "name": "Hero Video Component",
@@ -412,6 +438,8 @@
     }
   },
   "order": [
+    "media_X6cHbF",
+    "swipeable_products_MdBFpW",
     "hero_video_component_46bRD8",
     "swipeable_products_Kb8HEn",
     "media_rbydFb",
