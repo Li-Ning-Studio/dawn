@@ -12,6 +12,12 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "custom_liquid_RDfhUJ": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{%- assign bundle_sku = product.variants.first.sku -%}\n{%- assign nitrix_order = false -%}\n{%- if product.id == 10892992217381 and bundle_sku == 'NITRIX-JOAQUIN-XMAS-EDT' -%}\n  {%- assign nitrix_order = true -%}\n{%- elsif product.id == 10892992250149 and bundle_sku == 'NITRIX-INDRA-XMAS-EDT' -%}\n  {%- assign nitrix_order = true -%}\n{%- endif -%}\n{%- if nitrix_order -%}\n<script>\n(() => {\n  function arrange() {\n    const grids = document.querySelectorAll('main .product-specifications__grid');\n    if (grids.length !== 1) return;\n    const grid = grids[0];\n    const rows = Array.from(grid.children);\n    if (!rows.every(row => row.matches('.product-specifications__item'))) return;\n    const order = ['weight', 'maximum racket tension', 'shaft flexibility', 'shaft thickness mm', 'player type', 'player level', 'frame shape', 'material', 'product range', 'product type', 'net quantity'];\n    const rank = row => {\n      const label = row.querySelector('.product-specifications__label')?.textContent.trim().toLowerCase();\n      const index = order.indexOf(label);\n      return index < 0 ? order.length : index;\n    };\n    const sorted = [...rows].sort((a, b) => rank(a) - rank(b));\n    if (sorted.some((row, i) => row !== rows[i])) grid.append(...sorted);\n  }\n  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrange, {once: true});\n  else arrange();\n})();\n</script>\n{%- endif -%}"
+          }
+        },
         "vendor": {
           "type": "text",
           "disabled": true,
@@ -236,6 +242,7 @@
         }
       },
       "block_order": [
+        "custom_liquid_RDfhUJ",
         "vendor",
         "title",
         "custom_liquid_a7NXWH",
