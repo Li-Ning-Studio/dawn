@@ -9,59 +9,35 @@
  */
 {
   "sections": {
-    "responsive_slideshow_iH6DVM": {
-      "type": "responsive-slideshow",
-      "blocks": {
-        "slide_rHCyVx": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/01_851b27f2-9207-45b4-88ca-69aa6e7c8fed.jpg",
-            "mobile_image": "shopify://shop_images/02_696a7b53-963d-493d-babe-0dff06b22867.jpg",
-            "heading": "Image slide",
-            "subheading": "Tell your brand's story through images",
-            "button_label": "Button label",
-            "link": ""
-          }
-        },
-        "slide_TWn4Lm": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/Banner_e6cd7699-fe86-4bd8-b5b4-9c9d9ec61a8e.png",
-            "mobile_image": "shopify://shop_images/Banner_Responsive_9bb705d6-ba2c-4138-bd2b-988c89249d05.jpg",
-            "heading": "Image slide",
-            "subheading": "Tell your brand's story through images",
-            "button_label": "Button label",
-            "link": ""
-          }
-        },
-        "slide_9LYRUq": {
-          "type": "slide",
-          "settings": {
-            "heading": "Image slide",
-            "subheading": "Tell your brand's story through images",
-            "button_label": "Button label",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "slide_rHCyVx",
-        "slide_TWn4Lm",
-        "slide_9LYRUq"
-      ],
-      "disabled": true,
-      "name": "t:sections.slideshow.presets.name",
-      "settings": {}
-    },
-    "custom_liquid_rCCxmV": {
-      "type": "custom-liquid",
-      "disabled": true,
-      "name": "t:sections.custom-liquid.presets.name",
+    "hero_component_Nd47g8": {
+      "type": "hero-component",
+      "name": "Hero Component",
       "settings": {
-        "custom_liquid": "<div id=\"winter-service-strip-{{ section.id }}\">\n\n  <div class=\"wss-snow\" aria-hidden=\"true\">\n    {% for i in (1..6) %}\n      {% assign xpos = i | times: 37 | modulo: 100 %}\n      {% assign delay = i | times: 2 %}\n      {% assign duration = i | modulo: 5 | plus: 7 %}\n\n      <i style=\"\n        --x:{{ xpos }}%;\n        --delay:-{{ delay }}s;\n        --duration:{{ duration }}s;\n      \"></i>\n    {% endfor %}\n  </div>\n\n  <div class=\"wss-viewport\">\n    <div class=\"wss-track\">\n\n      {% for copy in (1..2) %}\n\n        <div class=\"wss-group\"\n          {% if copy == 2 %}aria-hidden=\"true\"{% endif %}>\n\n          <div class=\"wss-heading\">\n            <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n              <path d=\"M3 9h18v4H3z\n                M5 13v8h14v-8\n                M12 9v12\n                M12 9C3 9 5 1 9 4c2 1 3 5 3 5\n                M12 9c9 0 7-8 3-5-2 1-3 5-3 5\"/>\n            </svg>\n\n            <span>Festive Exclusives</span>\n          </div>\n\n          <span class=\"wss-divider\"></span>\n<span class=\"wss-service\">\n            Free KitBags on Selected Products\n          </span>\n\n          <i class=\"wss-dot\"></i>\n<span class=\"wss-service\">\n            Upto 60% OFF\n          </span>\n\n          <i class=\"wss-dot\"></i>\n          <span class=\"wss-service\">\n            Free Stringing\n          </span>\n\n          <i class=\"wss-dot\"></i>\n\n          <span class=\"wss-service\">\n            Free Gripping\n          </span>\n <i class=\"wss-dot\"></i>\n\n          <span class=\"wss-service\">\n            Free Racket Remix\n          </span>\n\n          <i class=\"wss-dot\"></i>\n\n          <span class=\"wss-service\">\n            Free T-Shirt Personalization\n          </span>\n\n          <span class=\"wss-end-star\"\n            aria-hidden=\"true\">✦</span>\n\n        </div>\n\n      {% endfor %}\n\n    </div>\n  </div>\n\n</div>\n\n<style>\n\n#winter-service-strip-{{ section.id }} {\n  position: relative;\n  isolation: isolate;\n  width: 100%;\n  margin: 0 !important;\n  padding: 17px 20px !important;\n  overflow: hidden;\n  box-sizing: border-box;\n  font-family: inherit;\n\n  background:\n    radial-gradient(\n      ellipse at 50% 0%,\n      #b9314545,\n      transparent 75%\n    ),\n    linear-gradient(\n      110deg,\n      #631522,\n      #490b18 55%,\n      #310710\n    );\n\n  border-top: 1px solid #e5c58f55;\n  border-bottom: 1px solid #e5c58f55;\n}\n\n/* GOLDEN SHINE */\n\n#winter-service-strip-{{ section.id }}::before {\n  content: \"\";\n  position: absolute;\n  inset: 0 auto 0 0;\n  width: 25%;\n  pointer-events: none;\n  z-index: 0;\n\n  background: linear-gradient(\n    110deg,\n    transparent,\n    #f9d79b0d,\n    #fff0c51c,\n    #f9d79b0d,\n    transparent\n  );\n\n  animation:\n    wssStripShine 9s ease-in-out infinite;\n}\n\n@keyframes wssStripShine {\n  0%, 45% {\n    transform: translate3d(-120%,0,0);\n  }\n\n  85%, 100% {\n    transform: translate3d(520%,0,0);\n  }\n}\n\n/* SINGLE LINE LAYOUT */\n\n#winter-service-strip-{{ section.id }} .wss-viewport {\n  position: relative;\n  z-index: 2;\n  width: 100%;\n  overflow: hidden;\n}\n\n#winter-service-strip-{{ section.id }} .wss-track {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: max-content;\n  margin: 0 auto;\n}\n\n#winter-service-strip-{{ section.id }} .wss-group {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-shrink: 0;\n  flex-wrap: nowrap;\n  gap: 25px;\n  white-space: nowrap;\n  line-height: 1.4;\n}\n\n#winter-service-strip-{{ section.id }}\n.wss-group:nth-child(2) {\n  display: none;\n}\n\n/* HEADING */\n\n#winter-service-strip-{{ section.id }} .wss-heading {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  flex-shrink: 0;\n  color: #efd29a;\n  font-size: 16px;\n  font-weight: 700;\n  letter-spacing: .025em;\n}\n\n#winter-service-strip-{{ section.id }} .wss-heading svg {\n  display: block;\n  width: 24px;\n  height: 24px;\n  flex-shrink: 0;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 1.5;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n\n  animation:\n    wssStripGift 4s ease-in-out infinite;\n}\n\n@keyframes wssStripGift {\n  0%, 100% {\n    transform: scale(1) rotate(-3deg);\n    opacity: .85;\n  }\n\n  50% {\n    transform: scale(1.08) rotate(3deg);\n    opacity: 1;\n  }\n}\n\n/* SERVICE TEXT */\n\n#winter-service-strip-{{ section.id }} .wss-service {\n  flex-shrink: 0;\n  color: #fff5e5;\n  font-size: 16px;\n  font-weight: 550;\n  white-space: nowrap;\n}\n\n/* SEPARATORS */\n\n#winter-service-strip-{{ section.id }} .wss-divider {\n  width: 1px;\n  height: 24px;\n  flex-shrink: 0;\n  background: #e5c58f55;\n}\n\n#winter-service-strip-{{ section.id }} .wss-dot {\n  display: block;\n  width: 4px;\n  height: 4px;\n  flex-shrink: 0;\n  border-radius: 50%;\n  background: #e5c58f;\n}\n\n#winter-service-strip-{{ section.id }} .wss-end-star {\n  display: none;\n  color: #efd29a;\n  font-size: 13px;\n}\n\n/* SUBTLE SNOW */\n\n#winter-service-strip-{{ section.id }} .wss-snow {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  pointer-events: none;\n  contain: layout paint;\n  z-index: 0;\n}\n\n#winter-service-strip-{{ section.id }} .wss-snow i {\n  position: absolute;\n  top: -5px;\n  left: var(--x);\n  width: 3px;\n  height: 3px;\n  border-radius: 50%;\n  background: #fff5df;\n  opacity: 0;\n\n  animation:\n    wssStripSnow\n    var(--duration)\n    linear\n    var(--delay)\n    infinite;\n}\n\n@keyframes wssStripSnow {\n  0% {\n    transform: translate3d(0,-5px,0);\n    opacity: 0;\n  }\n\n  20% {\n    opacity: .5;\n  }\n\n  80% {\n    opacity: .25;\n  }\n\n  100% {\n    transform: translate3d(12px,75px,0);\n    opacity: 0;\n  }\n}\n\n/* TABLET & MOBILE MARQUEE */\n\n@media (max-width: 1100px) {\n\n  #winter-service-strip-{{ section.id }} {\n    padding: 14px 0 !important;\n  }\n\n  #winter-service-strip-{{ section.id }} .wss-track {\n    justify-content: flex-start;\n    margin: 0;\n\n    animation:\n      wssStripMarquee 24s linear infinite;\n  }\n\n  #winter-service-strip-{{ section.id }} .wss-group {\n    gap: 18px;\n    padding-right: 18px;\n  }\n\n  #winter-service-strip-{{ section.id }}\n  .wss-group:nth-child(2) {\n    display: flex;\n  }\n\n  #winter-service-strip-{{ section.id }} .wss-end-star {\n    display: inline-block;\n  }\n\n  #winter-service-strip-{{ section.id }} .wss-heading,\n  #winter-service-strip-{{ section.id }} .wss-service {\n    font-size: 14px;\n  }\n\n  #winter-service-strip-{{ section.id }}\n  .wss-heading svg {\n    width: 21px;\n    height: 21px;\n  }\n}\n\n/* MOBILE: ALWAYS ONE LINE */\n\n@media (max-width: 749px) {\n\n  #winter-service-strip-{{ section.id }} {\n    padding: 12px 0 !important;\n  }\n\n  #winter-service-strip-{{ section.id }} .wss-group {\n    gap: 15px;\n    padding-right: 15px;\n  }\n\n  #winter-service-strip-{{ section.id }} .wss-heading {\n    font-size: 14px;\n    gap: 7px;\n  }\n\n  #winter-service-strip-{{ section.id }} .wss-service {\n    font-size: 14px;\n    font-weight: 550;\n  }\n\n  #winter-service-strip-{{ section.id }}\n  .wss-heading svg {\n    width: 19px;\n    height: 19px;\n  }\n\n  #winter-service-strip-{{ section.id }} .wss-divider {\n    height: 18px;\n  }\n\n  #winter-service-strip-{{ section.id }} .wss-dot {\n    width: 3px;\n    height: 3px;\n  }\n\n  #winter-service-strip-{{ section.id }}\n  .wss-snow i:nth-child(n+4) {\n    display: none;\n  }\n\n}\n\n@keyframes wssStripMarquee {\n  from {\n    transform: translate3d(0,0,0);\n  }\n\n  to {\n    transform: translate3d(-50%,0,0);\n  }\n}\n\n/* PAUSE ON HOVER */\n\n@media (hover: hover) {\n  #winter-service-strip-{{ section.id }}\n  .wss-viewport:hover .wss-track {\n    animation-play-state: paused;\n  }\n}\n\n/* REDUCED MOTION */\n\n@media (prefers-reduced-motion: reduce) {\n\n  #winter-service-strip-{{ section.id }} *,\n  #winter-service-strip-{{ section.id }}::before {\n    animation: none !important;\n  }\n\n  #winter-service-strip-{{ section.id }} .wss-snow {\n    display: none;\n  }\n\n  #winter-service-strip-{{ section.id }} .wss-viewport {\n    overflow-x: auto;\n    scrollbar-width: none;\n  }\n\n  #winter-service-strip-{{ section.id }}\n  .wss-group:nth-child(2) {\n    display: none;\n  }\n\n}\n\n</style>",
+        "image": "shopify://shop_images/1_e28b559d-15c1-472b-a682-b7c080c08742.jpg",
+        "mobile_image": "shopify://shop_images/01_86f5a43a-c136-42b5-ad43-67cde15b2234.jpg",
+        "subtitle": "AxForce Series",
+        "title": "Unleash the X-Shape",
+        "description": "Featuring a 6.2–6.6mm Stabilized Elastic Shaft and ultra-carbon frame for faster swings and heavier smashes.",
+        "button_text": "Shop X-Shape",
+        "link_to": "shopify://products/axforce-x-shape",
         "color_scheme": "",
         "padding_top": 0,
-        "padding_bottom": 0
+        "padding_bottom": 20
+      }
+    },
+    "swipeable_products_qfYdBf": {
+      "type": "swipeable-products",
+      "disabled": true,
+      "name": "Swipeable Products",
+      "settings": {
+        "title": "Comfort Meets Control",
+        "products": [
+          "halberd-strike"
+        ],
+        "show_color_variants": true,
+        "color_scheme": "",
+        "padding_top": 20,
+        "padding_bottom": 20
       }
     },
     "hero_component_bryecW": {
@@ -302,38 +278,6 @@
         "padding_bottom": 0
       }
     },
-    "swipeable_products_qfYdBf": {
-      "type": "swipeable-products",
-      "disabled": true,
-      "name": "Swipeable Products",
-      "settings": {
-        "title": "Comfort Meets Control",
-        "products": [
-          "halberd-strike"
-        ],
-        "show_color_variants": true,
-        "color_scheme": "",
-        "padding_top": 20,
-        "padding_bottom": 20
-      }
-    },
-    "hero_component_Nd47g8": {
-      "type": "hero-component",
-      "disabled": true,
-      "name": "Hero Component",
-      "settings": {
-        "image": "shopify://shop_images/home_banner_bd10a3a6-8198-4122-bf3c-417c10e994da.jpg",
-        "mobile_image": "shopify://shop_images/Responsive_Banner_1_c8ba996c-8039-4493-914a-8d387d71b729.jpg",
-        "subtitle": "Ignite Series",
-        "title": "Accuracy in Every Attack",
-        "description": "Experience Li-Ning's AeroTec Beam system for better accuracy in your shots and smashes!",
-        "button_text": "Buy Now!",
-        "link_to": "shopify://products/ignite-8-unstrung",
-        "color_scheme": "",
-        "padding_top": 24,
-        "padding_bottom": 0
-      }
-    },
     "swipeable_products_h9aq4L": {
       "type": "swipeable-products",
       "disabled": true,
@@ -390,76 +334,11 @@
         "padding_top": 32,
         "padding_bottom": 32
       }
-    },
-    "hero_component_8aGUPp": {
-      "type": "hero-component",
-      "disabled": true,
-      "name": "Hero Component",
-      "settings": {
-        "image": "shopify://shop_images/Banner_3.png",
-        "mobile_image": "shopify://shop_images/Banner_R_2.png",
-        "subtitle": "Li-Ning Pickleball Store",
-        "title": "Dink and Drop",
-        "description": "Where every dink, drive, and drop shot sets the pace of your game.",
-        "button_text": "PADDLE UP NOW!",
-        "link_to": "shopify://collections/pickleball",
-        "color_scheme": "",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "swipeable_products_4Nkray": {
-      "type": "swipeable-products",
-      "disabled": true,
-      "name": "Swipeable Products",
-      "settings": {
-        "title": "PADDLE UP AND BE GAME - READY",
-        "products": [
-          "hyper-control-2-10-5mm",
-          "hyper-control-5",
-          "hyper-power-20-13-3mm",
-          "hyper-power-20-16mm",
-          "pg40",
-          "pz26",
-          "pz40"
-        ],
-        "show_color_variants": false,
-        "color_scheme": "",
-        "padding_top": 36,
-        "padding_bottom": 40
-      }
-    },
-    "swipeable_products_mQJWYL": {
-      "type": "swipeable-products",
-      "name": "Swipeable Products",
-      "settings": {
-        "title": "EXPLORE BEST SELLERS",
-        "products": [
-          "axforce-cannon-4u",
-          "ignite-8-unstrung",
-          "g-force-5800-superlite",
-          "g-force-superlite-ma-10",
-          "g-force-x5-79-grams",
-          "super-series-ss-100",
-          "raider-max-badminton-kit-bag",
-          "axforce-50-5u",
-          "tectonic-3r-4u",
-          "titan-badminton-backpack",
-          "3d-calibar-x-drive",
-          "aeronaut-9000-instinct",
-          "flash-badminton-kit-bag",
-          "windstorm-79-s"
-        ],
-        "show_color_variants": false,
-        "color_scheme": "",
-        "padding_top": 36,
-        "padding_bottom": 0
-      }
     }
   },
   "order": [
-    "responsive_slideshow_iH6DVM",
-    "custom_liquid_rCCxmV",
+    "hero_component_Nd47g8",
+    "swipeable_products_qfYdBf",
     "hero_component_bryecW",
     "hero_component_D4bCLN",
     "swipeable_products_XYKJa8",
@@ -475,13 +354,8 @@
     "swipeable_products_BcAtaU",
     "custom_liquid_yLVFUK",
     "hero_video_component_rjR7UX",
-    "swipeable_products_qfYdBf",
-    "hero_component_Nd47g8",
     "swipeable_products_h9aq4L",
     "hero_component_iq8qEP",
-    "swipeable_products_Dx3YhK",
-    "hero_component_8aGUPp",
-    "swipeable_products_4Nkray",
-    "swipeable_products_mQJWYL"
+    "swipeable_products_Dx3YhK"
   ]
 }
