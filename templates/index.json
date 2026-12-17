@@ -9,6 +9,36 @@
  */
 {
   "sections": {
+    "hero_component_kqQjcq": {
+      "type": "hero-component",
+      "name": "Hero Component",
+      "settings": {
+        "image": "shopify://shop_images/01_R_d901b718-43e9-4fd4-b9c2-ee8eef271305.avif",
+        "mobile_image": "shopify://shop_images/01_78ea9908-e6e0-4403-980e-ddcce75dbd14.avif",
+        "subtitle": "",
+        "title": "",
+        "description": "",
+        "button_text": "",
+        "link_to": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "swipeable_products_JaWLMp": {
+      "type": "swipeable-products",
+      "name": "Swipeable Products",
+      "settings": {
+        "title": "&nbsp;Christmas Special &nbsp;",
+        "products": [
+          "nitrix-70-venom-christmas-special-joaquin-edition",
+          "nitrix-70-volta-christmas-special-indra-edition"
+        ],
+        "show_color_variants": true,
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 8
+      }
+    },
     "hero_video_component_LbdXtB": {
       "type": "hero-video-component",
       "name": "Hero Video Component",
@@ -288,6 +318,8 @@
     }
   },
   "order": [
+    "hero_component_kqQjcq",
+    "swipeable_products_JaWLMp",
     "hero_video_component_LbdXtB",
     "hero_video_component_i4cfmH",
     "hero_video_component_nCVBG3",
