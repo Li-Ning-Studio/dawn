@@ -2,8 +2,8 @@
   HUNDRED – Opstrengning på ketsjere
   Læg sektionen på produktskabelonen for ketsjere med opstrengning.
   Den flytter sig selv ind over "Add to cart" i produktsektionen.
-  Ja → kunden skal vælge streng og hårdhed. Valgene gemmes som noter på
-  ketsjeren (vises i kurv og på ordren). Betalt opstrengning lægger desuden
+  Ja → kunden skal vælge streng og hårdhed. Valgene gemmes som danske lagernoter
+  på ketsjeren (står på plukssedlen, skjult i kurven). Nej → "Opstrengning: Leveres uden opstrengning". Betalt opstrengning lægger desuden
   produktet "Racket stringing" i kurven i samme antal som ketsjeren.
   Vises aldrig for B2B-kunder.
 {%- endcomment -%}
@@ -20,6 +20,8 @@
     assign show = false
   endif
   assign strings = section.settings.strings | newline_to_br | split: '<br />'
+  # Dansk lagertekst til plukssedlen – samme rækkefølge som listen ovenfor
+  assign strings_da = section.settings.strings_lager | newline_to_br | split: '<br />'
   assign kg_min = section.settings.kg_min | times: 2
   assign kg_max = section.settings.kg_max | times: 2
   if kg_max > 28
@@ -62,27 +64,28 @@
 
   <div class="hstr-f" data-more hidden>
     <label for="hstr-s-{{ section.id }}">{{ section.settings.label_string | escape }} <i>*</i></label>
-    <select id="hstr-s-{{ section.id }}" data-req name="properties[String]" disabled>
+    <select id="hstr-s-{{ section.id }}" data-req data-str disabled>
       <option value="">{{ section.settings.label_choose | escape }}</option>
       {%- for s in strings -%}
         {%- assign parts = s | split: '|' -%}
         {%- assign s_name = parts[0] | strip -%}
         {%- assign s_cols = parts[1] | strip -%}
-        {%- if s_name != blank -%}<option value="{{ s_name | escape }}" data-colors="{{ s_cols | escape }}">{{ s_name | escape }}</option>{%- endif -%}
+        {%- assign s_da = strings_da[forloop.index0] | strip -%}
+        {%- if s_name != blank -%}<option value="{{ s_name | escape }}" data-colors="{{ s_cols | escape }}" data-da="{{ s_da | escape }}">{{ s_name | escape }}</option>{%- endif -%}
       {%- endfor -%}
     </select>
   </div>
 
   <div class="hstr-f" data-more data-colwrap hidden>
     <label for="hstr-c-{{ section.id }}">{{ section.settings.label_colour | escape }} <i>*</i></label>
-    <select id="hstr-c-{{ section.id }}" data-col name="properties[String colour]" disabled>
+    <select id="hstr-c-{{ section.id }}" data-col disabled>
       <option value="">{{ section.settings.label_choose | escape }}</option>
     </select>
   </div>
 
   <div class="hstr-f" data-more hidden>
     <label for="hstr-t-{{ section.id }}">{{ section.settings.label_tension | escape }} <i>*</i></label>
-    <select id="hstr-t-{{ section.id }}" data-req name="properties[Tension]" disabled>
+    <select id="hstr-t-{{ section.id }}" data-req data-ten disabled>
       <option value="">{{ section.settings.label_choose | escape }}</option>
       {%- for i in (kg_min..kg_max) -%}
         {%- assign kg = i | divided_by: 2.0 -%}
@@ -91,12 +94,17 @@
         {%- assign lbs = i | plus: 2 -%}
         {%- assign txt = kg_txt | append: ' kg (' | append: lbs | append: ' lbs)' -%}
         {%- if kg == section.settings.kg_default -%}{%- assign txt = txt | append: ' – Standard' -%}{%- endif -%}
-        <option value="{{ txt | escape }}">{{ txt | escape }}</option>
+        <option value="{{ txt | escape }}" data-kg="{{ kg_txt }}">{{ txt | escape }}</option>
       {%- endfor -%}
     </select>
   </div>
 
   <p class="hstr-msg" role="alert"></p>
+
+  {%- comment -%} Lagerteksten på ketsjeren (altid dansk, står på plukssedlen) – udfyldes af scriptet {%- endcomment -%}
+  <input type="hidden" data-prop="Opstrengning" disabled>
+  <input type="hidden" data-prop="Streng" disabled>
+  <input type="hidden" data-prop="Kilo" disabled>
 </div>
 
 <script>
@@ -107,7 +115,8 @@
   var more = box.querySelectorAll('[data-more]');
   var req = box.querySelectorAll('[data-req]');
   var msg = box.querySelector('.hstr-msg');
-  var sSel = box.querySelector('[name="properties[String]"]');
+  var sSel = box.querySelector('[data-str]');
+  var tSel = box.querySelector('[data-ten]');
   var col = box.querySelector('[data-col]');
   var colWrap = box.querySelector('[data-colwrap]');
   var chooseText = col.options[0].text;
@@ -126,6 +135,38 @@
   }
 
   function isYes(){ return yn.value === 'Yes'; }
+
+  function prop(k, v){
+    var el = box.querySelector('[data-prop="' + k + '"]');
+    if (v) { el.name = 'properties[' + k + ']'; el.value = v; el.disabled = false; }
+    else { el.removeAttribute('name'); el.value = ''; el.disabled = true; }
+  }
+
+  /* Dansk strengtekst til lageret, fx "JP66 Hunter X Gul – 0.66 mm" (fra listen "Strenge på plukssedlen") */
+  function stringDa(){
+    var o = sSel.options[sSel.selectedIndex];
+    if (!o || !o.value) return '';
+    var da = (o.getAttribute('data-da') || '').split('|');
+    var name = (da[0] || '').trim() || o.value;
+    var cols = (da[1] || '').split(',').map(function(c){ return c.trim(); }).filter(Boolean);
+    var ci = col.disabled ? -1 : col.selectedIndex - 1;
+    var c = ci > -1 ? (cols[ci] || col.value) : '';
+    var parts = name.split(' – ');
+    var model = parts[0], mm = '';
+    for (var i = 1; i < parts.length; i++) if (/mm/i.test(parts[i])) { mm = parts[i]; break; }
+    return model + (c ? ' ' + c : '') + (mm ? ' – ' + mm : '');
+  }
+  function kiloDa(){
+    var o = tSel.options[tSel.selectedIndex];
+    var kg = o && o.getAttribute('data-kg');
+    return kg ? String(kg).replace('.', ',') + ' KG' : '';
+  }
+  function notes(){
+    var on = isYes();
+    prop('Opstrengning', on ? 'Ja tak' : 'Leveres uden opstrengning');
+    prop('Streng', on ? stringDa() : '');
+    prop('Kilo', on ? kiloDa() : '');
+  }
 
   /* Farvelisten følger den valgte streng (teksten efter | i indstillingerne) */
   function colours(){
@@ -150,8 +191,7 @@
 
   function toggle(){
     var on = isYes();
-    /* Kun noter på ketsjeren, når kunden har valgt Ja */
-    if (on) yn.setAttribute('name', 'properties[Stringing]'); else yn.removeAttribute('name');
+    
     more.forEach(function(el){ el.hidden = !on; });
     req.forEach(function(el){ el.disabled = !on; if (!on) { el.value = ''; el.classList.remove('is-err'); } });
     colours();
@@ -159,6 +199,7 @@
     /* "Buy it now" tager ikke opstrengning med, så den skjules ved Ja */
     var pay = form && form.querySelector('.shopify-payment-button');
     if (pay) pay.style.display = on ? 'none' : '';
+    notes();
   }
 
   function valid(){
@@ -176,25 +217,28 @@
   }
 
   yn.addEventListener('change', toggle);
-  sSel.addEventListener('change', colours);
+  sSel.addEventListener('change', function(){ colours(); notes(); });
+  box.addEventListener('change', notes);
   [].concat(Array.prototype.slice.call(req), col).forEach(function(el){ el.addEventListener('change', function(){ if (el.value) el.classList.remove('is-err'); if (box.querySelectorAll('.is-err').length === 0) msg.textContent = ''; }); });
 
   /* Fanger "Add to cart" før temaets egen kode */
   document.addEventListener('submit', function(e){
     if (!form || e.target !== form || passing || !isYes()) return;
     if (!valid()) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    notes();
     var id = box.dataset.service;
     if (!id) return; /* gratis: noterne følger bare ketsjeren */
     e.preventDefault(); e.stopImmediatePropagation();
-    var s = box.querySelector('[name="properties[String]"]').value;
-    var t = box.querySelector('[name="properties[Tension]"]').value;
-    var props = { 'Racket': box.dataset.racket, 'String': s };
-    if (!col.disabled) props['String colour'] = col.value;
-    props['Tension'] = t;
+    /* Opstrengnings-linjen har kun skjulte felter (_): _type og _info bruges af kurven til den lille boks på kundens sprog */
+    var tk = tSel.options[tSel.selectedIndex];
+    var info = [sSel.value.split(' – ')[0]];
+    if (!col.disabled && col.value) info.push(col.value);
+    if (tk && tk.getAttribute('data-kg')) info.push(tk.getAttribute('data-kg') + ' kg');
+    var props = { '_type': 'stringing', '_info': info.join(' · ') };
     /* _for_variant kobler opstrengningen til ketsjeren i kurven (skjult for kunden) */
     var vIn = form.querySelector('[name="id"]');
     if (vIn) props['_for_variant'] = String(vIn.value);
-    /* _link gør trøjen med tryk til sin egen linje i kurven og kobler trykket til netop den (skjult for kunden) */
+    /* _link gør ketsjeren med opstrengning til sin egen linje i kurven og kobler opstrengningen til netop den (skjult for kunden) */
     var lk = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     var lkIn = form.querySelector('input[name="properties[_link]"]');
     if (!lkIn) { lkIn = document.createElement('input'); lkIn.type = 'hidden'; lkIn.name = 'properties[_link]'; form.appendChild(lkIn); }
@@ -240,6 +284,8 @@
 
     { "type": "header", "content": "Strenge" },
     { "type": "textarea", "id": "strings", "label": "Strenge (én pr. linje)", "info": "Format: Navn – beskrivelse | Farve, Farve, Farve. Uden | vises intet farvevalg.", "default": "JP58 Magnite – 0.58 mm – Power / Speed | White, Yellow\nJP63 Hunter – 0.63 mm – Power / Crisp sound | White, Yellow, Blue, Pink, Purple\nJP65 Magnite – 0.65 mm – All-round / Power | Black, White, Yellow, Red, Pink, Green, Light Blue, Orange\nJP66 Hunter X – 0.66 mm – Power / Control | White, Yellow, Blue, Pink, Purple\nJP-66 – 0.66 mm – Power / Control | Black, White, Blue, Red, Orange, Green, Yellow\nJP70 Magnite – 0.70 mm – Control / Durability | White, Yellow\nJP70 Hunter – 0.70 mm – Durability / Control | White, Yellow, Blue, Pink" },
+
+    { "type": "textarea", "id": "strings_lager", "label": "Strenge på plukssedlen (dansk – må ikke oversættes)", "info": "Samme rækkefølge og samme farver som listen ovenfor. Format: Navn – tykkelse | Farve, Farve. Plukssedlen viser fx: JP66 Hunter X Gul – 0.66 mm", "default": "JP58 Magnite – 0.58 mm | Hvid, Gul\nJP63 Hunter – 0.63 mm | Hvid, Gul, Blå, Pink, Lilla\nJP65 Magnite – 0.65 mm | Sort, Hvid, Gul, Rød, Pink, Grøn, Lyseblå, Orange\nJP66 Hunter X – 0.66 mm | Hvid, Gul, Blå, Pink, Lilla\nJP-66 – 0.66 mm | Sort, Hvid, Blå, Rød, Orange, Grøn, Gul\nJP70 Magnite – 0.70 mm | Hvid, Gul\nJP70 Hunter – 0.70 mm | Hvid, Gul, Blå, Pink" },
 
     { "type": "header", "content": "Hårdhed" },
     { "type": "range", "id": "kg_min", "label": "Fra (kg)", "min": 7, "max": 15, "step": 1, "default": 10 },

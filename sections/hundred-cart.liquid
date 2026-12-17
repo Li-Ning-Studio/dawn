@@ -8,6 +8,8 @@
 
 {%- liquid
   assign s = section.settings
+  # Dansk lagertekst på varen (står på plukssedlen) – vises ikke i kurven
+  assign lager_keys = '|Navnetryk|Navn|Land|Logo|Opstrengning|Streng|Kilo|'
   assign links = ''
   for item in cart.items
     assign lk = item.properties['_link'] | default: ''
@@ -315,7 +317,9 @@
               {%- if kids == 0 -%}
                 {%- for prop in item.properties -%}
                   {%- assign first = prop.first | slice: 0 -%}
-                  {%- if prop.last != blank and first != '_' -%}<p class="hc-props">{{ prop.first | escape }}: {{ prop.last | escape }}</p>{%- endif -%}
+                  {%- assign pkey = '|' | append: prop.first | append: '|' -%}
+                    {%- if lager_keys contains pkey -%}{%- continue -%}{%- endif -%}
+                    {%- if prop.last != blank and first != '_' -%}<p class="hc-props">{{ prop.first | escape }}: {{ prop.last | escape }}</p>{%- endif -%}
                 {%- endfor -%}
               {%- else -%}
                 <ul class="hc-add">
@@ -323,10 +327,14 @@
                   {%- assign pair = ',' | append: c.key | append: '>' | append: item.key | append: ',' -%}
                   {%- if links contains pair -%}
                     {%- capture info -%}
-                      {%- for prop in c.properties -%}
+                    {%- if c.properties['_info'] != blank -%}&nbsp;· {{ c.properties['_info'] | escape }}
+                    {%- elsif c.properties['_type'] != blank -%}
+                    {%- else -%}
+                    {%- for prop in c.properties -%}
                         {%- assign first = prop.first | slice: 0 -%}
                         {%- if prop.last != blank and first != '_' and prop.first != 'For' and prop.first != 'Racket' -%}{%- assign short = prop.last | split: ' – ' | first -%}&nbsp;· {{ short | escape }}{%- endif -%}
                       {%- endfor -%}
+                    {%- endif -%}
                     {%- endcapture -%}
                     <li><span>{{ c.product.title | escape }}{{ info }}</span><em>+ {{ c.final_line_price | money }}</em>
                       <button type="button" class="hc-x" data-hc-remove="{{ c.key }}" aria-label="{{ s.label_remove | escape }} {{ c.product.title | escape }}">×</button></li>
@@ -655,13 +663,24 @@
         var up = {}; up[ak] = 0;
         if (!P || !A) return post('cart/update.js', { updates: up }, rowx);
         var ap = A.properties || {}, pp = P.properties || {}, np = {};
+            var typ = ap['_type'];
+            if (typ) {
+              /* Nye tillæg: fjern de danske lagernoter, der hører til tillægget */
+              var drop = { name: ['Navnetryk', 'Navn', 'Land', 'Logo'], country: ['Land', 'Logo'], logo: ['Logo'], stringing: ['Opstrengning', 'Streng', 'Kilo'] }[typ] || [];
+              var all = rowx.dataset.keys.split('|');
+              if (typ === 'name') all.slice(1).forEach(function(k){ up[k] = 0; });
+              var keepLink = typ !== 'name' && all.length > 2;
+              Object.keys(pp).forEach(function(k){ if (drop.indexOf(k) > -1) return; if (k === '_link' && !keepLink) return; np[k] = pp[k]; });
+              if (typ === 'stringing') np['Opstrengning'] = 'Leveres uden opstrengning';
+            } else {
         var partial = !ap['Name'] && pp['Name'] && (ap['Country'] != null || /logo/i.test(A.product_title || ''));
         if (partial) {
           Object.keys(pp).forEach(function(k){ if (k !== 'Country & logo') np[k] = pp[k]; });
         } else {
           rowx.dataset.keys.split('|').slice(1).forEach(function(k){ up[k] = 0; });
           Object.keys(pp).forEach(function(k){ if (k.charAt(0) === '_' && k !== '_link') np[k] = pp[k]; });
-        }
+            }
+            }
         /* Shopify kan ikke slette noter på en linje – derfor fjernes linjen og varen lægges i igen med de rigtige noter */
         up[pk] = 0;
         return fetch(root + 'cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ updates: up }) })

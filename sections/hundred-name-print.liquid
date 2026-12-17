@@ -3,7 +3,7 @@
   Læg sektionen på produktskabelonen for tøj med navnetryk.
   Den flytter sig selv ind over "Add to cart" i produktsektionen.
   Ja → kunden skriver navn og vælger evt. land + HUNDRED-logo eller kun logo.
-  Valgene gemmes som noter på tøjet (vises i kurv og på ordren), og de valgte
+  Valgene gemmes som danske lagernoter på tøjet (står på plukssedlen, skjult i kurven), og de valgte
   tryk-produkter lægges i kurven i samme antal. En lille forhåndsvisning viser
   ryggen med navn, land og logo. Vises aldrig for B2B-kunder.
 {%- endcomment -%}
@@ -20,6 +20,8 @@
     assign show = false
   endif
   assign countries = section.settings.countries | newline_to_br | split: '<br />'
+  # Landet på plukssedlen er altid på engelsk (det er det, der trykkes) – samme rækkefølge som listen ovenfor
+  assign countries_en = section.settings.countries_print | newline_to_br | split: '<br />'
   comment
     Klubtøj med tagget "name-print-only": kun navn (ingen land/logo).
     Forhåndsvisningen vises kun, hvis produktet har metafeltet custom.back_image.
@@ -118,7 +120,8 @@
       <option value="">{{ section.settings.label_choose | escape }}</option>
       {%- for c in countries -%}
         {%- assign c = c | strip -%}
-        {%- if c != blank -%}<option value="{{ c | escape }}">{{ c | escape }}</option>{%- endif -%}
+        {%- assign c_en = countries_en[forloop.index0] | strip | default: c -%}
+          {%- if c != blank -%}<option value="{{ c | escape }}" data-en="{{ c_en | escape }}">{{ c | escape }}</option>{%- endif -%}
       {%- endfor -%}
     </select>
   </div>
@@ -171,10 +174,11 @@
   <p class="hnp-sum" data-more hidden>{{ section.settings.label_adds | escape }} <b data-total></b></p>
   <p class="hnp-msg" role="alert"></p>
 
-  {%- comment -%} Noterne på tøjet – udfyldes af scriptet {%- endcomment -%}
-  <input type="hidden" data-prop="Name print" disabled>
-  <input type="hidden" data-prop="Name" disabled>
-  <input type="hidden" data-prop="Country & logo" disabled>
+  {%- comment -%} Lagerteksten på tøjet (altid dansk, står på plukssedlen) – udfyldes af scriptet {%- endcomment -%}
+  <input type="hidden" data-prop="Navnetryk" disabled>
+  <input type="hidden" data-prop="Navn" disabled>
+  <input type="hidden" data-prop="Land" disabled>
+  <input type="hidden" data-prop="Logo" disabled>
 </div>
 
 <script>
@@ -225,6 +229,11 @@
     if (v) { el.name = 'properties[' + k + ']'; el.value = v; el.disabled = false; }
     else { el.removeAttribute('name'); el.value = ''; el.disabled = true; }
   }
+  function countryEn(){
+    if (!cs || !cs.value) return '';
+    var o = cs.options[cs.selectedIndex];
+    return (o && o.getAttribute('data-en')) || cs.value;
+  }
   function extraText(){
     var x = extra();
     if (x === 'country') return (cs && cs.value ? cs.value : 'Country') + ' + ' + T.countryLogo;
@@ -245,9 +254,10 @@
     var sum = cents('Name') + (x === 'country' ? cents('Country') : 0) + (x === 'logo' ? cents('Logo') : 0);
     total.textContent = money(sum);
 
-    prop('Name print', on ? 'Yes' : '');
-    prop('Name', on ? n.toUpperCase() : '');
-    prop('Country & logo', on && x !== 'none' ? extraText() : '');
+    prop('Navnetryk', on ? 'Ja tak' : '');
+    prop('Navn', on ? n.toUpperCase() : '');
+    prop('Land', on && x === 'country' ? countryEn() : '');
+    prop('Logo', on && x !== 'none' ? 'Ja tak' : '');
 
     var pay = form && form.querySelector('.shopify-payment-button');
     if (pay) pay.style.display = on ? 'none' : '';
@@ -315,10 +325,11 @@
     var lkIn = form.querySelector('input[name="properties[_link]"]');
     if (!lkIn) { lkIn = document.createElement('input'); lkIn.type = 'hidden'; lkIn.name = 'properties[_link]'; form.appendChild(lkIn); }
     lkIn.value = lk;
-    var info = { 'For': box.dataset.product, 'Name': n, '_for_variant': fv, '_link': lk };
+    /* Tryk-linjerne har kun skjulte felter (_): _type og _info bruges af kurven til den lille boks på kundens sprog */
+    var info = { '_for_variant': fv, '_link': lk, '_type': 'name', '_info': n };
     var items = [{ id: Number(box.dataset.vName), quantity: q, properties: info }];
-    if (x === 'country' && box.dataset.vCountry) items.push({ id: Number(box.dataset.vCountry), quantity: q, properties: { 'For': box.dataset.product, 'Country': cs.value, '_for_variant': fv, '_link': lk } });
-    if (x === 'logo' && box.dataset.vLogo) items.push({ id: Number(box.dataset.vLogo), quantity: q, properties: { 'For': box.dataset.product, '_for_variant': fv, '_link': lk } });
+    if (x === 'country' && box.dataset.vCountry) items.push({ id: Number(box.dataset.vCountry), quantity: q, properties: { '_for_variant': fv, '_link': lk, '_type': 'country', '_info': cs.value } });
+    if (x === 'logo' && box.dataset.vLogo) items.push({ id: Number(box.dataset.vLogo), quantity: q, properties: { '_for_variant': fv, '_link': lk, '_type': 'logo' } });
     fetch((window.Shopify && Shopify.routes ? Shopify.routes.root : '/') + 'cart/add.js', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -363,6 +374,7 @@
 
     { "type": "header", "content": "Lande" },
     { "type": "textarea", "id": "countries", "label": "Lande (én pr. linje, på engelsk)", "default": "Albania\nAndorra\nAustria\nBelarus\nBelgium\nBosnia and Herzegovina\nBulgaria\nCroatia\nCyprus\nCzech Republic\nDenmark\nEngland\nEstonia\nFaroe Islands\nFinland\nFrance\nGermany\nGibraltar\nGreece\nGreenland\nHungary\nIceland\nIreland\nItaly\nKosovo\nLatvia\nLiechtenstein\nLithuania\nLuxembourg\nMalta\nMoldova\nMonaco\nMontenegro\nNetherlands\nNorth Macedonia\nNorthern Ireland\nNorway\nPoland\nPortugal\nRomania\nSan Marino\nScotland\nSerbia\nSlovakia\nSlovenia\nSpain\nSweden\nSwitzerland\nUkraine\nUnited Kingdom\nWales" },
+    { "type": "textarea", "id": "countries_print", "label": "Lande på plukssedlen (engelsk – må ikke oversættes)", "info": "Samme rækkefølge som listen ovenfor. Det er dette navn, der står på plukssedlen og bliver trykt.", "default": "Albania\nAndorra\nAustria\nBelarus\nBelgium\nBosnia and Herzegovina\nBulgaria\nCroatia\nCyprus\nCzech Republic\nDenmark\nEngland\nEstonia\nFaroe Islands\nFinland\nFrance\nGermany\nGibraltar\nGreece\nGreenland\nHungary\nIceland\nIreland\nItaly\nKosovo\nLatvia\nLiechtenstein\nLithuania\nLuxembourg\nMalta\nMoldova\nMonaco\nMontenegro\nNetherlands\nNorth Macedonia\nNorthern Ireland\nNorway\nPoland\nPortugal\nRomania\nSan Marino\nScotland\nSerbia\nSlovakia\nSlovenia\nSpain\nSweden\nSwitzerland\nUkraine\nUnited Kingdom\nWales" },
 
     { "type": "header", "content": "Forhåndsvisning" },
     { "type": "image_picker", "id": "back_image", "label": "Billede af trøjens ryg (uden tryk)", "info": "Kvadratisk billede. Kan sættes pr. produkt med metafeltet custom.back_image (fil). Tom = tegnet trøje i farven nedenfor." },
