@@ -328,7 +328,7 @@
     /* Tryk-linjerne har kun skjulte felter (_): _type og _info bruges af kurven til den lille boks på kundens sprog */
     var info = { '_for_variant': fv, '_link': lk, '_type': 'name', '_info': n };
     var items = [{ id: Number(box.dataset.vName), quantity: q, properties: info }];
-    if (x === 'country' && box.dataset.vCountry) items.push({ id: Number(box.dataset.vCountry), quantity: q, properties: { '_for_variant': fv, '_link': lk, '_type': 'country', '_info': cs.value } });
+    if (x === 'country' && box.dataset.vCountry) items.push({ id: Number(box.dataset.vCountry), quantity: q, properties: { '_for_variant': fv, '_link': lk, '_type': 'country', '_info': cs.value.trim() } });
     if (x === 'logo' && box.dataset.vLogo) items.push({ id: Number(box.dataset.vLogo), quantity: q, properties: { '_for_variant': fv, '_link': lk, '_type': 'logo' } });
     fetch((window.Shopify && Shopify.routes ? Shopify.routes.root : '/') + 'cart/add.js', {
       method: 'POST',

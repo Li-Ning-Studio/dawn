@@ -326,6 +326,57 @@
                 {%- for c in cart.items -%}
                   {%- assign pair = ',' | append: c.key | append: '>' | append: item.key | append: ',' -%}
                   {%- if links contains pair -%}
+                    {%- liquid
+                      # Navn på tillægget i boksen – på kundens sprog
+                      assign addon_label = c.product.title
+                      assign at = c.properties['_type'] | default: ''
+                      assign al = request.locale.iso_code | slice: 0, 2
+                      if at == 'name'
+                        case al
+                          when 'da'
+                            assign addon_label = 'Navnetryk'
+                          when 'sv'
+                            assign addon_label = 'Namntryck'
+                          when 'de'
+                            assign addon_label = 'Namensdruck'
+                          when 'fr'
+                            assign addon_label = 'Flocage du nom'
+                          else
+                            assign addon_label = 'Name print'
+                        endcase
+                      elsif at == 'country'
+                        case al
+                          when 'da', 'sv'
+                            assign addon_label = 'Land + logo'
+                          when 'de'
+                            assign addon_label = 'Land + Logo'
+                          when 'fr'
+                            assign addon_label = 'Pays + logo'
+                          else
+                            assign addon_label = 'Country + logo'
+                        endcase
+                      elsif at == 'logo'
+                        case al
+                          when 'sv'
+                            assign addon_label = 'Logga'
+                          else
+                            assign addon_label = 'Logo'
+                        endcase
+                      elsif at == 'stringing'
+                        case al
+                          when 'da'
+                            assign addon_label = 'Opstrengning'
+                          when 'sv'
+                            assign addon_label = 'Strängning'
+                          when 'de'
+                            assign addon_label = 'Besaitung'
+                          when 'fr'
+                            assign addon_label = 'Cordage'
+                          else
+                            assign addon_label = 'Stringing'
+                        endcase
+                      endif
+                    -%}
                     {%- capture info -%}
                     {%- if c.properties['_info'] != blank -%}&nbsp;· {{ c.properties['_info'] | escape }}
                     {%- elsif c.properties['_type'] != blank -%}
@@ -336,8 +387,8 @@
                       {%- endfor -%}
                     {%- endif -%}
                     {%- endcapture -%}
-                    <li><span>{{ c.product.title | escape }}{{ info }}</span><em>+ {{ c.final_line_price | money }}</em>
-                      <button type="button" class="hc-x" data-hc-remove="{{ c.key }}" aria-label="{{ s.label_remove | escape }} {{ c.product.title | escape }}">×</button></li>
+                    <li><span>{{ addon_label | escape }}{{ info }}</span><em>+ {{ c.final_line_price | money }}</em>
+                      <button type="button" class="hc-x" data-hc-remove="{{ c.key }}" aria-label="{{ s.label_remove | escape }} {{ addon_label | escape }}">×</button></li>
                   {%- endif -%}
                 {%- endfor -%}
                 </ul>
