@@ -9,13 +9,29 @@
  */
 {
   "sections": {
+    "hero_video_component_46bRD8": {
+      "type": "hero-video-component",
+      "name": "Hero Video Component",
+      "settings": {
+        "video": "shopify://files/videos/16.9.mp4",
+        "mobile_video": "shopify://files/videos/9-16.mp4",
+        "subtitle": "NITRIX 80 BULLET",
+        "title": "UNLEASH THE BULLET",
+        "description": "Ultra-thin 5.9mm shaft built for fast swings and heavy smashes.",
+        "button_text": "DISCOVER THE BULLET",
+        "link_to": "https://in.hndrd.co/products/nitrix-80-bullet-4u",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    },
     "media_X6cHbF": {
       "type": "media",
       "name": "Media",
       "settings": {
         "desktop_image": "shopify://shop_images/01_R_d901b718-43e9-4fd4-b9c2-ee8eef271305.jpg",
         "mobile_image": "shopify://shop_images/01_78ea9908-e6e0-4403-980e-ddcce75dbd14.jpg",
-        "color_scheme": "",
+        "color_scheme": "scheme-4",
         "padding_top": 0,
         "padding_bottom": 0
       }
@@ -33,22 +49,6 @@
         "color_scheme": "",
         "padding_top": 20,
         "padding_bottom": 20
-      }
-    },
-    "hero_video_component_46bRD8": {
-      "type": "hero-video-component",
-      "name": "Hero Video Component",
-      "settings": {
-        "video": "shopify://files/videos/1080x700_4.mp4",
-        "mobile_video": "shopify://files/videos/1-1.mp4",
-        "subtitle": "NITRIX 80 BULLET",
-        "title": "UNLEASH THE BULLET",
-        "description": "Ultra-thin 5.9mm shaft built for fast swings and heavy smashes.",
-        "button_text": "DISCOVER THE BULLET",
-        "link_to": "https://in.hndrd.co/products/nitrix-80-bullet-4u",
-        "color_scheme": "",
-        "padding_top": 0,
-        "padding_bottom": 40
       }
     },
     "swipeable_products_Kb8HEn": {
@@ -395,15 +395,25 @@
       "settings": {
         "custom_liquid": "{% if request.page_type == 'index' %}\n<script>\n(function () {\n  function enableHDImages() {\n    document.querySelectorAll('.card__media img[srcset]').forEach(function (img) {\n      try {\n        const originalWidth = Number(img.getAttribute('width'));\n        const displayWidth = Math.ceil(img.getBoundingClientRect().width);\n\n        if (!originalWidth || !displayWidth) return;\n\n        const url = new URL(img.src, window.location.href);\n\n        if (!url.searchParams.has('width')) return;\n\n        let srcset = img.getAttribute('srcset').trim().replace(/,$/, '');\n\n        const resolutions = [...new Set([\n          1200, 1600, 2000, 2400, 3000, originalWidth\n        ])];\n\n        resolutions.forEach(function (width) {\n          if (\n            width <= originalWidth &&\n            !srcset.includes(' ' + width + 'w')\n          ) {\n            url.searchParams.set('width', width);\n            srcset += ', ' + url.toString() + ' ' + width + 'w';\n          }\n        });\n\n        img.setAttribute('sizes', displayWidth + 'px');\n        img.setAttribute('srcset', srcset);\n\n      } catch (error) {}\n    });\n  }\n\n  if (document.readyState === 'loading') {\n    document.addEventListener('DOMContentLoaded', enableHDImages, { once: true });\n  } else {\n    enableHDImages();\n  }\n})();\n</script>\n{% endif %}",
         "color_scheme": "",
-        "padding_top": 40,
-        "padding_bottom": 52
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_liquid_A8eF8p": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "{% if request.page_type == 'index' %}\n\n<svg width=\"0\" height=\"0\" aria-hidden=\"true\"\nstyle=\"position:absolute;pointer-events:none;\">\n  <defs>\n    <filter id=\"hndrd-christmas-logo\" color-interpolation-filters=\"sRGB\">\n      <feColorMatrix\n        in=\"SourceGraphic\"\n        type=\"matrix\"\n        values=\"\n          0 0 0 0 1\n          0 0 0 0 1\n          0 0 0 0 1\n          -6 -6 -6 0 1\"\n        result=\"blackPixels\"/>\n      <feComposite\n        in=\"blackPixels\"\n        in2=\"SourceAlpha\"\n        operator=\"in\"\n        result=\"whiteLogo\"/>\n      <feMerge>\n        <feMergeNode in=\"SourceGraphic\"/>\n        <feMergeNode in=\"whiteLogo\"/>\n      </feMerge>\n    </filter>\n  </defs>\n</svg>\n\n<style>\n\n/* Seamless video and header overlap */\n\n#MainContent > #shopify-section-template--24462120091941__hero_video_component_46bRD8:first-child {\n  margin-top: calc(-1 * var(--header-height, 56px)) !important;\n}\n\n/* Smooth transition */\n\n.section-header .header-wrapper {\n  transition:\n    background-color 0.4s ease,\n    backdrop-filter 0.4s ease,\n    border-color 0.4s ease;\n}\n\n/* Completely transparent header over video */\n\nbody:has(#MainContent > #shopify-section-template--24462120091941__hero_video_component_46bRD8:first-child)\n.section-header:not(.scrolled-past-header):not(:has(details[open]))\n.header-wrapper {\n  background: transparent !important;\n  background-image: none !important;\n  backdrop-filter: none !important;\n  -webkit-backdrop-filter: none !important;\n  border-bottom: 1px solid transparent !important;\n  box-shadow: none !important;\n}\n\n/* White HNDRD logo, preserve coloured Santa hat */\n\nbody:has(#MainContent > #shopify-section-template--24462120091941__hero_video_component_46bRD8:first-child)\n.section-header:not(.scrolled-past-header):not(:has(details[open]))\n.header__heading-logo {\n  filter: brightness(0) invert(1) !important;\n}\n\n/* White navigation text and icons */\n\nbody:has(#MainContent > #shopify-section-template--24462120091941__hero_video_component_46bRD8:first-child)\n.section-header:not(.scrolled-past-header):not(:has(details[open]))\n:is(\n  .header__menu-item:not([href=\"/collections/december-winter-sale\"]),\n  .header__menu-item:not([href=\"/collections/december-winter-sale\"]) span,\n  .header__icon\n) {\n  color: #ffffff !important;\n}\n\n/* Subtle contrast on moving video backgrounds */\n\n.section-header:not(.scrolled-past-header):not(:has(details[open]))\n.header__inline-menu .header__menu-item {\n  text-shadow: 0 1px 4px rgba(0,0,0,0.25);\n}\n\n/* Customer account icon in white */\n\nbody:has(#MainContent > #shopify-section-template--24462120091941__hero_video_component_46bRD8:first-child)\n.section-header:not(.scrolled-past-header):not(:has(details[open]))\n#svgkp-path {\n  fill: #ffffff !important;\n  stroke: #ffffff !important;\n}\n\n/* Preserve original red SALE colour */\n\n.section-header .header__inline-menu\na[href=\"/collections/december-winter-sale\"],\n\n.section-header .header__inline-menu\na[href=\"/collections/december-winter-sale\"] span {\n  color: #e53935 !important;\n}\n\n/* Accessibility */\n\n@media (prefers-reduced-motion: reduce) {\n  .section-header .header-wrapper {\n    transition: none !important;\n  }\n}\n\n</style>\n\n{% endif %}",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     }
   },
   "order": [
+    "hero_video_component_46bRD8",
     "media_X6cHbF",
     "swipeable_products_MdBFpW",
-    "hero_video_component_46bRD8",
     "swipeable_products_Kb8HEn",
     "media_rbydFb",
     "swipeable_products_MYpUMw",
@@ -423,6 +433,7 @@
     "hero_component_Dd4CVH",
     "swipeable_products_HyzyGP",
     "multicolumn_aLMb78",
-    "custom_liquid_Enn8pH"
+    "custom_liquid_Enn8pH",
+    "custom_liquid_A8eF8p"
   ]
 }
