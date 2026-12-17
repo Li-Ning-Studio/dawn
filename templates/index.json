@@ -118,22 +118,6 @@
         "padding_bottom": 20
       }
     },
-    "hero_component_WF9GDh": {
-      "type": "hero-component",
-      "name": "Hero Component",
-      "settings": {
-        "image": "shopify://shop_images/Banner_b99c3fd0-77c3-48a4-9c02-be4f9d53756d.png",
-        "mobile_image": "shopify://shop_images/Banner_R_73fe6945-5203-4f6c-adfe-b26f58b564cf.png",
-        "subtitle": "Introducing",
-        "title": "HYPERARMOUR",
-        "description": "Built like armour. Engineered for endurance.",
-        "button_text": "GET NOW",
-        "link_to": "shopify://products/hyper-armour",
-        "color_scheme": "",
-        "padding_top": 0,
-        "padding_bottom": 60
-      }
-    },
     "custom_liquid_ReR9YN": {
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.presets.name",
@@ -209,37 +193,6 @@
           "nitrix-pro-3u"
         ],
         "show_color_variants": false,
-        "color_scheme": "",
-        "padding_top": 0,
-        "padding_bottom": 20
-      }
-    },
-    "hero_component_EAQyDa": {
-      "type": "hero-component",
-      "name": "Hero Component",
-      "settings": {
-        "image": "shopify://shop_images/Main_cd62345b-5f32-477b-8a12-8f63014708b9.jpg",
-        "mobile_image": "shopify://shop_images/Main_R_6f44ffad-eeb6-4a94-99bb-b8d11121d2e8.jpg",
-        "subtitle": "Nitrix Thunder Series",
-        "title": "Bring the thunder",
-        "description": "Swing fast. Smash hard. A lightweight carbon frame built for relentless attack.",
-        "button_text": "UNLEASH THE THUNDER",
-        "link_to": "shopify://products/nitrix-thunder",
-        "color_scheme": "scheme-1",
-        "padding_top": 24,
-        "padding_bottom": 24
-      }
-    },
-    "swipeable_products_Y8n63R": {
-      "type": "swipeable-products",
-      "name": "Swipeable Products",
-      "settings": {
-        "title": "Nitrix Thunder Series",
-        "products": [
-          "nitrix-thunder",
-          "nitrix-thunder-5u"
-        ],
-        "show_color_variants": true,
         "color_scheme": "",
         "padding_top": 0,
         "padding_bottom": 20
@@ -435,6 +388,16 @@
         "padding_top": 36,
         "padding_bottom": 68
       }
+    },
+    "custom_liquid_Enn8pH": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "{% if request.page_type == 'index' %}\n<script>\n(function () {\n  function enableHDImages() {\n    document.querySelectorAll('.card__media img[srcset]').forEach(function (img) {\n      try {\n        const originalWidth = Number(img.getAttribute('width'));\n        const displayWidth = Math.ceil(img.getBoundingClientRect().width);\n\n        if (!originalWidth || !displayWidth) return;\n\n        const url = new URL(img.src, window.location.href);\n\n        if (!url.searchParams.has('width')) return;\n\n        let srcset = img.getAttribute('srcset').trim().replace(/,$/, '');\n\n        const resolutions = [...new Set([\n          1200, 1600, 2000, 2400, 3000, originalWidth\n        ])];\n\n        resolutions.forEach(function (width) {\n          if (\n            width <= originalWidth &&\n            !srcset.includes(' ' + width + 'w')\n          ) {\n            url.searchParams.set('width', width);\n            srcset += ', ' + url.toString() + ' ' + width + 'w';\n          }\n        });\n\n        img.setAttribute('sizes', displayWidth + 'px');\n        img.setAttribute('srcset', srcset);\n\n      } catch (error) {}\n    });\n  }\n\n  if (document.readyState === 'loading') {\n    document.addEventListener('DOMContentLoaded', enableHDImages, { once: true });\n  } else {\n    enableHDImages();\n  }\n})();\n</script>\n{% endif %}",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
     }
   },
   "order": [
@@ -446,15 +409,12 @@
     "swipeable_products_MYpUMw",
     "media_w6iAct",
     "swipeable_products_3mXzea",
-    "hero_component_WF9GDh",
     "custom_liquid_ReR9YN",
     "custom_liquid_Q7GHFb",
     "hero_component_G3BHfh",
     "swipeable_products_dp9iPg",
     "custom_liquid_kxpHLq",
     "swipeable_products_TAq9PU",
-    "hero_component_EAQyDa",
-    "swipeable_products_Y8n63R",
     "multicolumn_Ktr9dz",
     "swipeable_products_TRadWW",
     "custom_liquid_Q8rCj8",
@@ -462,6 +422,7 @@
     "custom_liquid_nnJyGE",
     "hero_component_Dd4CVH",
     "swipeable_products_HyzyGP",
-    "multicolumn_aLMb78"
+    "multicolumn_aLMb78",
+    "custom_liquid_Enn8pH"
   ]
 }
