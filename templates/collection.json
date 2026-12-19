@@ -292,7 +292,9 @@
         "merchandising_item_MDJwAW",
         "merchandising_item_MKzeWd"
       ],
-      "custom_css": [],
+      "custom_css": [
+        ".merchandising-grid-item {display: none !important;}"
+      ],
       "settings": {
         "products_per_page": 24,
         "columns_desktop": 3,
