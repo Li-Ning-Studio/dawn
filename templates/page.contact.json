@@ -19,6 +19,15 @@
     },
     "form": {
       "type": "contact-form",
+      "custom_css": [
+        ".contact {max-width: 780px; --inputs-radius: 14px; --inputs-radius-outset: 14px; --inputs-border-opacity: 0.12;}",
+        ".title {font-size: 40px; font-weight: 600; letter-spacing: -1.6px;}",
+        ".field__input {background: #f5f6f7; min-height: 56px;}",
+        ".field__input:focus {background: #fff; box-shadow: 0 0 0 1px #111;}",
+        "textarea.field__input {min-height: 160px;}",
+        ".button {width: 100%; min-height: 54px; border-radius: 50px; font-weight: 600;}",
+        ".button:hover {background: #ffc52d; color: #111;}"
+      ],
       "settings": {
         "heading": "Contact Us",
         "heading_size": "h0",
@@ -40,7 +49,7 @@
         "text_PEhc6Y": {
           "type": "text",
           "settings": {
-            "text": "<h3>Customer Service Team</h3><p>Call us: +91-8859-100-100</p><p>Customer service desk (Opening Hours): Mon - Sat: 10am to 7pm</p><h3>Email us</h3><p>You can reach out to us at: <a href=\"mailto:support@hndrd.co\">support@hndrd.co</a></p><h3>Grievance Officer</h3><p>In case, we are unable to solve your issue to your satisfaction, you can reach our nominated Grievance Officer: Shreyas Nagaraj (<a href=\"mailto:grievance.officer@hndrd.co\">grievance.officer@hndrd.co</a> )</p><h3>Headquarters</h3><p>Warehouse Shed, Chinna Golconda, Hameedulla Nagar Village, Shamshabad Mandal, Shamshabad, Ranga Reddi, Telangana 501218</p>"
+            "text": "<h3>Customer Service Team</h3><p>Call us:&nbsp;+91-8859-100-100</p><p>Customer service desk (Opening Hours): Mon - Sat: 10am to 7pm</p><h3>Email us</h3><p>You can reach out to us at:&nbsp;<a href=\"mailto:support@hndrd.co\">support@hndrd.co</a></p><h3>Grievance Officer</h3><p>In case, we are unable to solve your issue to your satisfaction, you can reach our nominated Grievance Officer:&nbsp;Shreyas Nagaraj&nbsp;(<a href=\"mailto:grievance.officer@hndrd.co\">grievance.officer@hndrd.co</a>&nbsp;)</p><h3>Headquarters</h3><p>Warehouse Shed, Chinna Golconda, Hameedulla Nagar Village, Shamshabad Mandal, Shamshabad, Ranga Reddi, Telangana 501218</p>"
           }
         },
         "button_PfyAEa": {
@@ -60,6 +69,7 @@
         "text_PEhc6Y",
         "button_PfyAEa"
       ],
+      "disabled": true,
       "name": "t:sections.rich-text.presets.name",
       "settings": {
         "desktop_content_position": "center",
@@ -69,11 +79,23 @@
         "padding_top": 0,
         "padding_bottom": 52
       }
+    },
+    "custom_liquid_EnMHgC": {
+      "type": "custom-liquid",
+      "custom_css": [],
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<style>\n.hnd-contact-grid, .hnd-contact-grid * { box-sizing:border-box }\n.hnd-contact-grid {\n  display:grid;\n  grid-template-columns:repeat(2,minmax(0,1fr));\n  gap:20px;\n  width:100%;\n  max-width:1080px;\n  margin:0 auto;\n  padding:0 20px;\n  text-align:left;\n  font-family:var(--font-body-family,inherit);\n  letter-spacing:normal;\n}\n.hnd-contact-grid article {\n  min-width:0;\n  padding:clamp(22px,3vw,36px);\n  background:#f5f6f7;\n  border-radius:20px;\n}\n.hnd-contact-grid svg {\n  display:block;\n  width:46px;\n  height:46px;\n  padding:11px;\n  border-radius:50%;\n  background:#ffca32;\n  margin:0 0 20px;\n}\n.hnd-contact-grid h2 {\n  margin:0 0 10px;\n  font-family:inherit;\n  font-size:22px;\n  line-height:1.25;\n  font-weight:600;\n  letter-spacing:-.6px;\n  text-transform:none;\n  color:#111315;\n}\n.hnd-contact-grid p {\n  margin:0;\n  font-size:16px;\n  font-weight:400;\n  line-height:1.65;\n  color:#484b50;\n  overflow-wrap:anywhere;\n  text-wrap:pretty;\n}\n.hnd-contact-grid p+p { margin-top:4px }\n.hnd-contact-grid a {\n  color:#111;\n  font-weight:500;\n  text-decoration:underline;\n  text-decoration-color:#dbab17;\n  text-underline-offset:4px;\n}\n.hnd-contact-grid a:hover { text-decoration-color:currentColor }\n.hnd-contact-grid a:focus-visible { outline:2px solid #111; outline-offset:4px }\n@media(max-width:749px){\n  .hnd-contact-grid { grid-template-columns:100%; gap:16px; padding-inline:16px }\n  .hnd-contact-grid h2 { font-size:20px }\n  .hnd-contact-grid p { font-size:15px }\n}\n</style>\n\n<section class=\"hnd-contact-grid\" aria-label=\"Contact information\">\n  <article>\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#141517\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 13v-1a9 9 0 0 1 18 0v4q0 5-8 5h-1\"/><rect x=\"3\" y=\"11\" width=\"4\" height=\"7\" rx=\"1\"/><rect x=\"17\" y=\"11\" width=\"4\" height=\"7\" rx=\"1\"/></svg>\n    <h2>Customer Service Team</h2>\n    <p>Call us: <a href=\"tel:+918859100100\">+91-8859-100-100</a></p>\n    <p>Customer service desk (Opening Hours): Mon - Sat: 10am to 7pm</p>\n  </article>\n  <article>\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#141517\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\"/><path d=\"m3 7 9 6 9-6\"/></svg>\n    <h2>Email us</h2>\n    <p>You can reach out to us at: <a href=\"mailto:support@hndrd.co\">support@hndrd.co</a></p>\n  </article>\n  <article>\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#141517\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z\"/><path d=\"m8.5 11.5 2.5 2.5 5-5\"/></svg>\n    <h2>Grievance Officer</h2>\n    <p>In case, we are unable to solve your issue to your satisfaction, you can reach our nominated Grievance Officer: Shreyas Nagaraj (<a href=\"mailto:grievance.officer@hndrd.co\">grievance.officer@hndrd.co</a>)</p>\n  </article>\n  <article>\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#141517\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>\n    <h2>Headquarters</h2>\n    <p>Warehouse Shed, Chinna Golconda, Hameedulla Nagar Village, Shamshabad Mandal, Shamshabad, Ranga Reddi, Telangana 501218</p>\n  </article>\n</section>",
+        "color_scheme": "",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
     }
   },
   "order": [
     "main",
     "form",
-    "rich_text_z4eGD3"
+    "rich_text_z4eGD3",
+    "custom_liquid_EnMHgC"
   ]
 }
