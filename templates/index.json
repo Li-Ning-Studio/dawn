@@ -146,7 +146,7 @@
       "type": "custom-liquid",
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
-        "custom_liquid": "<div id=\"list\">\n  \n  <div class=\"videoItem\">\n    <video playsinline=\"true\" autoplay=\"autoplay\" muted=\"muted\" loop=\"loop\" preload=\"metadata\">\n      <source src=\"https://cdn.shopify.com/videos/c/o/v/a933e7188e094b4f9cb624d57e44376c.mp4\" type=\"video/mp4\">\n    </video>\n    <h1>PERFORMANCE SERVED RIGHT</h1>\n    <p>The shoe that every player needs</p>\n    <a href=\"/pages/phenom\">SHOP THE PHENOM</a>\n  </div>\n\n  <div class=\"videoItem\">\n    <video playsinline=\"true\" autoplay=\"autoplay\" muted=\"muted\" loop=\"loop\" preload=\"metadata\">\n      <source src=\"https://cdn.shopify.com/videos/c/o/v/8a2d58b55e28461eb29b73ed322910b6.mp4\" type=\"video/mp4\">\n    </video>\n    <h1>A BREATH OF INNOVATION</h1>\n    <p>Every detail matters. Meet Phenom Flow.</p>\n    <a href=\"/pages/phenom-flow\">EXPLORE PHENOM FLOW</a>\n  </div>\n\n</div>\n\n<style>\n  #list { \n    display: flex;\n    column-gap: 20px;\n    margin: 0 20px;\n  }\n  .videoItem {\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    text-align: center;\n    margin: 30px 0;\n  }\n  .videoItem video {\n    width: 100%;\n    aspect-ratio: 1 / 1;\n    object-fit: cover;\n    display: block;\n  }\n  .videoItem a {\n    margin-top: auto;\n    text-decoration: none;\n    color: black;\n    background: #ebedf0;\n    padding: 20px 30px;\n    border-radius: 40px;\n    font-weight: 500;\n    font-size: 1.5rem;\n  }\n  .videoItem p {\n    margin-bottom: 40px;\n  }\n  .videoItem h1 {\n    font-weight: bolder;\n  }\n  @media screen and (max-width: 750px) {\n    #list {\n      flex-direction: column;\n      margin: 0;\n    }\n    .videoItem h1 {\n      margin: 10px 10px;\n    }\n  }\n</style>",
+        "custom_liquid": "<div id=\"list\">\n  \n  <div class=\"videoItem\">\n    <video playsinline=\"true\" autoplay=\"autoplay\" muted=\"muted\" loop=\"loop\" preload=\"metadata\">\n      <source src=\"https://cdn.shopify.com/videos/c/o/v/8a2d58b55e28461eb29b73ed322910b6.mp4\" type=\"video/mp4\">\n    </video>\n    <h1>A BREATH OF INNOVATION</h1>\n    <p>Every detail matters. Meet Phenom Flow.</p>\n    <a href=\"/pages/phenom-flow\">EXPLORE PHENOM FLOW</a>\n  </div>\n\n  <div class=\"videoItem\">\n    <video playsinline=\"true\" autoplay=\"autoplay\" muted=\"muted\" loop=\"loop\" preload=\"metadata\">\n      <source src=\"https://cdn.shopify.com/videos/c/o/v/a933e7188e094b4f9cb624d57e44376c.mp4\" type=\"video/mp4\">\n    </video>\n    <h1>PERFORMANCE SERVED RIGHT</h1>\n    <p>The shoe that every player needs</p>\n    <a href=\"/pages/phenom\">SHOP THE PHENOM</a>\n  </div>\n\n</div>\n\n<style>\n  #list { \n    display: flex;\n    column-gap: 20px;\n    margin: 0 20px;\n  }\n  .videoItem {\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    text-align: center;\n    margin: 30px 0;\n  }\n  .videoItem video {\n    width: 100%;\n    aspect-ratio: 1 / 1;\n    object-fit: cover;\n    display: block;\n  }\n  .videoItem a {\n    margin-top: auto;\n    text-decoration: none;\n    color: black;\n    background: #ebedf0;\n    padding: 20px 30px;\n    border-radius: 40px;\n    font-weight: 500;\n    font-size: 1.5rem;\n  }\n  .videoItem p {\n    margin-bottom: 40px;\n  }\n  .videoItem h1 {\n    font-weight: bolder;\n  }\n  @media screen and (max-width: 750px) {\n    #list {\n      flex-direction: column;\n      margin: 0;\n    }\n    .videoItem h1 {\n      margin: 10px 10px;\n    }\n  }\n</style>",
         "color_scheme": "scheme-1",
         "padding_top": 24,
         "padding_bottom": 28
@@ -187,11 +187,39 @@
       "type": "swipeable-products",
       "name": "Swipeable Products",
       "settings": {
-        "title": "Swipeable Products",
+        "title": "Hypercourt",
         "products": [
           "hypercourt"
         ],
         "show_color_variants": true,
+        "color_scheme": "",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "swipeable_products_aPA7yA": {
+      "type": "swipeable-products",
+      "name": "Swipeable Products",
+      "settings": {
+        "title": "Badminton Strings",
+        "products": [
+          "jp65-magnite",
+          "jp58-magnite",
+          "jp-70-magnite",
+          "jp-63-hunter",
+          "jp-70-hunter",
+          "jp-66-hunter-x",
+          "jp-58-magnite-reel",
+          "jp-65-magnite-reel",
+          "jp-63-hunter-1",
+          "700-s",
+          "66-x-pro-string",
+          "70x-boost",
+          "600-s",
+          "63-z",
+          "66x-boost"
+        ],
+        "show_color_variants": false,
         "color_scheme": "",
         "padding_top": 20,
         "padding_bottom": 20
@@ -416,6 +444,7 @@
     "swipeable_products_ekha9p",
     "hero_component_NxQbjq",
     "swipeable_products_aangEX",
+    "swipeable_products_aPA7yA",
     "hero_component_Eda4nY",
     "swipeable_products_DqfCFr",
     "hero_component_pCEkcz",
