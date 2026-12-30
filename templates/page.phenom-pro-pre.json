@@ -17,21 +17,10 @@
         "padding_bottom": 28
       }
     },
-    "media_6PWCJD": {
-      "type": "media",
-      "name": "Media",
-      "settings": {
-        "desktop_image": "shopify://shop_images/01_f929fbb7-941d-4229-a3b8-26423106b391.jpg",
-        "mobile_image": "shopify://shop_images/01_R_2cedd95a-bad2-48dc-b9d6-ecfbf22c97a7.jpg",
-        "color_scheme": "",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "hero_video_component_JixAH9": {
       "type": "hero-video-component",
       "custom_css": [
-        "video {display: block; }"
+        "video {display: block;}"
       ],
       "name": "Hero Video Component",
       "settings": {
@@ -68,6 +57,17 @@
         "padding_bottom": 0
       }
     },
+    "media_6PWCJD": {
+      "type": "media",
+      "name": "Media",
+      "settings": {
+        "desktop_image": "shopify://shop_images/01_f929fbb7-941d-4229-a3b8-26423106b391.jpg",
+        "mobile_image": "shopify://shop_images/01_R_2cedd95a-bad2-48dc-b9d6-ecfbf22c97a7.jpg",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
     "179843605586415389": {
       "type": "apps",
       "blocks": {
@@ -99,10 +99,10 @@
   },
   "order": [
     "main",
-    "media_6PWCJD",
     "hero_video_component_JixAH9",
     "custom_liquid_NLbfme",
     "custom_liquid_bmEerk",
+    "media_6PWCJD",
     "179843605586415389"
   ]
 }
