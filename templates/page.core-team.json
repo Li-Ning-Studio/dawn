@@ -66,13 +66,11 @@
       "blocks": {
         "column_eFiYPi": {
           "type": "column",
-          "repeater": "{{ page.metafields.custom.sponsored_athletes.value }}",
+          "repeater": "{{ page.metafields.custom.core_team_members.value }}",
           "settings": {
             "image": "{{ block.repeater.portrait.value }}",
             "title": "{{ block.repeater.name.value }}",
-            "text": "<p>{{ block.repeater.description | metafield_tag }}</p>",
-            "link_label": "",
-            "link": ""
+            "text": "{{ block.repeater.description | metafield_tag }}"
           }
         }
       },
