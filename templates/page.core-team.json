@@ -1,0 +1,279 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "custom_liquid_LGJ6bw": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div class=\"hero\">\n  <h1 class=\"headline\">Club HNDRD</h1>\n</div>",
+        "color_scheme": "scheme-4",
+        "padding_top": 100,
+        "padding_bottom": 4
+      }
+    },
+    "custom_liquid_YiDMDb": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<section class=\"hero\">\n  <p class=\"headline\">\n   At <span style=\"color: #ffa300\">HNDRD</span>, we stand beside our athletes through every <span>triumph and setback</span>. They carry more than our brand—they carry our <span>belief</span>, our <span>passion</span>, and our <span>commitment</span> to their dreams. Club HNDRD consists of a global roster of <span>over 70 athletes</span>.\n  </p>\n\n</section>\n\n<style>\n.hero {\n  color: #9f9f9f;\n  text-align: left;\n  padding: 0rem 2rem;\n}\n.hero .headline {\n  max-width: 800px;\n  margin: 0 auto;\n  font-size: 1.6rem;\n  font-weight: 500;\n  line-height: 1.6;\n  letter-spacing: 0px;\n}\n.hero .headline span {\n  color: white;\n}\n\n@media (min-width: 600px) {\n  .hero {\n    padding: 0rem 2rem;\n  }\n  .hero .headline {\n    font-size: 1.9rem;\n  }\n}\n</style>",
+        "color_scheme": "scheme-4",
+        "padding_top": 36,
+        "padding_bottom": 40
+      }
+    },
+    "custom_liquid_jVNxhm": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [],
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div class=\"marquee-container\">\n  <div class=\"marquee-track\">\n    <span>Alexandra Boje</span>\n    <span>Srikanth Kidambi</span>\n    <span>Line Kjærsfeldt</span>\n    <span>Mathias Christiansen</span>\n    <span>Mads Christophersen</span>\n    <span>Callum Hemming</span>\n    <span>Estelle Van Leeuwen</span>\n    <span>Shubhankar Dey</span>\n    <span>Rasmus Gemke</span>\n    <span>Leo Rossi</span>\n    <span>Armaan Bhatia</span>\n\n    <span>Alexandra Boje</span>\n    <span>Srikanth Kidambi</span>\n    <span>Line Kjærsfeldt</span>\n    <span>Mathias Christiansen</span>\n    <span>Mads Christophersen</span>\n    <span>Callum Hemming</span>\n    <span>Estelle Van Leeuwen</span>\n    <span>Shubhankar Dey</span>\n    <span>Rasmus Gemke</span>\n    <span>Leo Rossi</span>\n    <span>Armaan Bhatia</span>\n  </div>\n</div>\n\n<style>\n  .marquee-track > span {\n    border: 1.5px solid white;\n    border-radius: 100px;\n    padding: 5px 13px;\n    display: inline-block;\n    margin: 2rem 0.3rem;\n    font-size: 1.5rem;\n  }\n  /* 1. The Container: Hides the text that scrolls off screen */\n  .marquee-container {\n    overflow: hidden;\n    white-space: nowrap; /* Ensures spans stay in one line */\n    width: 100%;\n  }\n\n  /* 2. The Track: Holds the spans and performs the animation */\n  .marquee-track {\n    display: inline-block; /* or 'flex' depending on your styling preference */\n    animation: scroll-left 30s linear infinite;\n  }\n\n  @media screen and (min-width: 768px) {\n    .marquee-track > span {\n      font-size: 1.7rem;\n        margin: 2rem 0.5rem;\n    }\n  }\n\n  /* 3. The Animation Logic */\n  @keyframes scroll-left {\n    0% {\n      transform: translateX(0);\n    }\n    100% {\n      /* Moves the track exactly 50% to the left. \n       Because we duplicated the content, the start of the \n       second set will align perfectly with the start of the animation. */\n      transform: translateX(-50%);\n    }\n  }\n</style>",
+        "color_scheme": "scheme-4",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "custom_liquid_rkTYKh": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "custom_css": [],
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div class=\"marquee-container-2\">\n  <div class=\"marquee-track-2\">\n    <span>Lionel Messi</span>\n    <span>Erling Haaland</span>\n    <span>Kylian Mbappé</span>\n    <span>Jude Bellingham</span>\n    <span>Kevin De Bruyne</span>\n    <span>Vinícius Júnior</span>\n    <span>Mohamed Salah</span>\n    <span>Harry Kane</span>\n    <span>Bukayo Saka</span>\n    <span>Rodri</span>\n    <span>Antoine Griezmann</span>\n\n    <span>Lionel Messi</span>\n    <span>Erling Haaland</span>\n    <span>Kylian Mbappé</span>\n    <span>Jude Bellingham</span>\n    <span>Kevin De Bruyne</span>\n    <span>Vinícius Júnior</span>\n    <span>Mohamed Salah</span>\n    <span>Harry Kane</span>\n    <span>Bukayo Saka</span>\n    <span>Rodri</span>\n    <span>Antoine Griezmann</span>\n  </div>\n</div>\n\n<style>\n  .marquee-track-2 > span {\n    border: 1.5px solid white;\n    border-radius: 100px;\n    padding: 5px 10px;\n    display: inline-block;\n    margin: 2rem 0.5rem;\n  }\n  /* 1. The Container: Hides the text that scrolls off screen */\n  .marquee-container-2 {\n    overflow: hidden;\n    white-space: nowrap; /* Ensures spans stay in one line */\n    width: 100%;\n  }\n\n /* Update the animation call */\n.marquee-track-2 {\n  display: inline-block;\n  /* Changed animation name to 'scroll-right' */\n  animation: scroll-right 30s linear infinite;\n}\n\n/* Update the Keyframes */\n@keyframes scroll-right {\n  0% {\n    /* Start with the track shifted left, showing the duplicated copy */\n    transform: translateX(-50%);\n  }\n  100% {\n    /* Move the track right until the start aligns again */\n    transform: translateX(0);\n  }\n}\n</style>",
+        "color_scheme": "scheme-4",
+        "padding_top": 0,
+        "padding_bottom": 60
+      }
+    },
+    "multicolumn_UbJTA7": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_eFiYPi": {
+          "type": "column",
+          "repeater": "{{ page.metafields.custom.sponsored_athletes.value }}",
+          "settings": {
+            "image": "{{ block.repeater.portrait.value }}",
+            "title": "{{ block.repeater.name.value }}",
+            "text": "<p>{{ block.repeater.description | metafield_tag }}</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_eFiYPi"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "color_scheme": "scheme-4",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "custom_liquid_NxTXT7": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Club Hundred Hero</title>\n  <style>\n    .ch-hero-section {\n      background-color: #ffffff;\n      padding: 80px 20px 0 20px;\n      box-sizing: border-box;\n    }\n\n    .ch-hero-container {\n      max-width: 1400px;\n      margin: 0 auto;\n      display: grid;\n      grid-template-columns: 1fr 1fr;\n      gap: 80px;\n      align-items: center;\n    }\n\n    .ch-hero-content {\n      display: flex;\n      flex-direction: column;\n      gap: 40px;\n    }\n\n    .ch-hero-logo {\n      max-width: 450px;\n      width: 100%;\n      height: auto;\n      display: block;\n    }\n\n    .ch-hero-text {\n      font-size: 18px;\n      line-height: 1.8;\n      color: #666666;\n      max-width: 550px;\n      font-weight: 700;\n    }\n\n    .ch-hero-text p {\n      margin: 0 0 20px 0;\n      font-weight: 700;\n    }\n\n    .ch-hero-text p:last-child {\n      margin-bottom: 0;\n    }\n\n    .ch-hero-image-wrapper {\n      position: relative;\n      width: 100%;\n      display: flex;\n      flex-direction: column;\n      align-items: center;\n      gap: 10px;\n      perspective: 1000px;\n    }\n\n    .ch-hero-card-inner {\n      position: relative;\n      width: 100%;\n      max-width: 600px;\n      transition: transform 0.6s;\n      transform-style: preserve-3d;\n      cursor: pointer;\n    }\n\n    .ch-hero-card-inner.flipped {\n      transform: rotateY(180deg);\n    }\n\n    .ch-hero-card-front,\n    .ch-hero-card-back {\n      width: 100%;\n      backface-visibility: hidden;\n      -webkit-backface-visibility: hidden;\n    }\n\n    .ch-hero-card-back {\n      position: absolute;\n      top: 0;\n      left: 0;\n      transform: rotateY(180deg);\n    }\n\n    .ch-hero-athlete-image {\n      width: 100%;\n      height: auto;\n      object-fit: cover;\n      display: block;\n    }\n\n    .ch-hero-card-front .ch-hero-athlete-image {\n      filter: grayscale(100%);\n    }\n\n    .ch-hero-athlete-name {\n      font-size: 15px;\n      font-weight: 600;\n      color: #000000;\n      margin: 0;\n      text-align: center;\n    }\n\n    .ch-hero-athlete-flag {\n      font-size: 14px;\n      text-align: center;\n    }\n\n\n\n    @media screen and (max-width: 989px) {\n      .ch-hero-section {\n        padding: 60px 20px 0 20px;\n      }\n\n      .ch-hero-container {\n        grid-template-columns: 1fr;\n        gap: 50px;\n      }\n\n      .ch-hero-content {\n        order: 1;\n        align-items: center;\n        text-align: center;\n      }\n\n      .ch-hero-logo {\n        max-width: 280px;\n      }\n\n      .ch-hero-text {\n        max-width: 100%;\n        font-size: 16px;\n        line-height: 1.6;\n      }\n\n      .ch-hero-image-wrapper {\n        order: 2;\n      }\n\n      .ch-hero-athlete-name {\n        font-size: 15px;\n      }\n    }\n  </style>\n</head>\n<body>\n\n  <div class=\"ch-hero-section\">\n    <div class=\"ch-hero-container\">\n      \n      <!-- Left Side: Logo & Content -->\n      <div class=\"ch-hero-content\">\n        <img \n          src=\"https://cdn.shopify.com/s/files/1/0742/6336/3817/files/club_hundred_logo.png?v=1759896855\" \n          alt=\"Club Hundred Logo\"\n          class=\"ch-hero-logo\"\n        >\n        \n        <div class=\"ch-hero-text\">\n          <p>At Club Hundred, we stand beside our athletes through every triumph and setback. They carry more than our brand—they carry our belief, our passion, and our commitment to their dreams. Together, we're inspiring a generation to believe in the extraordinary.</p>\n        </div>\n      </div>\n\n      <!-- Right Side: Featured Athlete -->\n      <div class=\"ch-hero-image-wrapper\">\n        <div class=\"ch-hero-card-inner\" onclick=\"this.classList.toggle('flipped')\">\n          <div class=\"ch-hero-card-front\">\n            <img \n              src=\"https://cdn.shopify.com/s/files/1/0742/6336/3817/files/1_d40a3eb3-0b9c-468c-af73-b15c15d9dec4.png?v=1759896956\" \n              alt=\"Srikanth Kidambi\"\n              class=\"ch-hero-athlete-image\"\n            >\n          </div>\n          <div class=\"ch-hero-card-back\">\n            <img \n              src=\"https://cdn.shopify.com/s/files/1/0742/6336/3817/files/2.png?v=1759898348\" \n              alt=\"Srikanth Kidambi Color\"\n              class=\"ch-hero-athlete-image\"\n            >\n          </div>\n        </div>\n        <h3 class=\"ch-hero-athlete-name\">Srikanth Kidambi</h3>\n        <div class=\"ch-hero-athlete-flag\">🇮🇳</div>\n      </div>\n\n    </div>\n  </div>\n\n</body>\n</html>",
+        "color_scheme": "scheme-1",
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_4RqEfa": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_CL7GAK": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5.png",
+            "title": "<strong>Alexandra Bøje </strong>",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_MAXNdW": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5.jpg",
+            "title": "<strong>Callum Hemming</strong>",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_MD6AWf": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/4.jpg",
+            "title": "<strong>Estelle Van Leeuwen</strong>",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_UyU4AG": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5_a69df42d-ec3a-42b4-b802-34d0154e5992.png",
+            "title": "<strong>Leo Rossi</strong>",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_iai3VH": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5_01d90227-235f-47ee-af5e-0e0f24029b50.png",
+            "title": "<strong>Eloi Adam</strong>",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_bRGbgk": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/6.png",
+            "title": "<strong>Line Kjærsfeldt</strong>",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_d3AkWQ": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/1.png",
+            "title": "<strong>Mads Christopherson</strong>",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_MCGzWd": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5_ea2b235b-f564-4054-bde7-508fd8db64ef.png",
+            "title": "<strong>Mael Cattoen</strong>",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_pgQMFG": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/4.png",
+            "title": "<strong>Lucas Renoir</strong>",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_NQa7LB": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5_db630a52-a22e-42b3-932c-9000b8108006.png",
+            "title": "<strong>Mathias Christiansen</strong>",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_GWCtkD": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5_9696ad23-0fdd-431b-8c91-b372367e014d.png",
+            "title": "<strong>Rasmus Gemke</strong>",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_BiUjfK": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/2.jpg",
+            "title": "<strong>Shubhankar Dey</strong>",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_CL7GAK",
+        "column_MAXNdW",
+        "column_MD6AWf",
+        "column_UyU4AG",
+        "column_iai3VH",
+        "column_bRGbgk",
+        "column_d3AkWQ",
+        "column_MCGzWd",
+        "column_pgQMFG",
+        "column_NQa7LB",
+        "column_GWCtkD",
+        "column_BiUjfK"
+      ],
+      "disabled": true,
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 2,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_liquid_LGJ6bw",
+    "custom_liquid_YiDMDb",
+    "custom_liquid_jVNxhm",
+    "custom_liquid_rkTYKh",
+    "multicolumn_UbJTA7",
+    "custom_liquid_NxTXT7",
+    "multicolumn_4RqEfa"
+  ]
+}
