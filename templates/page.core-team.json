@@ -19,6 +19,7 @@
     },
     "custom_liquid_LGJ6bw": {
       "type": "custom-liquid",
+      "disabled": true,
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
         "custom_liquid": "<div class=\"hero\">\n  <h1 class=\"headline\">Club HNDRD</h1>\n</div>",
@@ -29,6 +30,7 @@
     },
     "custom_liquid_YiDMDb": {
       "type": "custom-liquid",
+      "disabled": true,
       "name": "t:sections.custom-liquid.presets.name",
       "settings": {
         "custom_liquid": "<section class=\"hero\">\n  <p class=\"headline\">\n   At <span style=\"color: #ffa300\">HNDRD</span>, we stand beside our athletes through every <span>triumph and setback</span>. They carry more than our brand—they carry our <span>belief</span>, our <span>passion</span>, and our <span>commitment</span> to their dreams. Club HNDRD consists of a global roster of <span>over 70 athletes</span>.\n  </p>\n\n</section>\n\n<style>\n.hero {\n  color: #9f9f9f;\n  text-align: left;\n  padding: 0rem 2rem;\n}\n.hero .headline {\n  max-width: 800px;\n  margin: 0 auto;\n  font-size: 1.6rem;\n  font-weight: 500;\n  line-height: 1.6;\n  letter-spacing: 0px;\n}\n.hero .headline span {\n  color: white;\n}\n\n@media (min-width: 600px) {\n  .hero {\n    padding: 0rem 2rem;\n  }\n  .hero .headline {\n    font-size: 1.9rem;\n  }\n}\n</style>",
@@ -70,7 +72,7 @@
           "settings": {
             "image": "{{ block.repeater.portrait.value }}",
             "title": "{{ block.repeater.name.value }}",
-            "text": "{{ block.repeater.description | metafield_tag }}"
+            "text": "<p>{{ block.repeater.description | metafield_tag }}</p>"
           }
         }
       },
@@ -262,6 +264,37 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "rich_text_p7Brgy": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_BNgNQj": {
+          "type": "heading",
+          "settings": {
+            "heading": "Core Team",
+            "heading_size": "h1"
+          }
+        },
+        "text_NjiEDq": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The people behind HNDRD, leading the brand across Asia.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_BNgNQj",
+        "text_NjiEDq"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-4",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
     }
   },
   "order": [
@@ -270,6 +303,7 @@
     "custom_liquid_YiDMDb",
     "custom_liquid_jVNxhm",
     "custom_liquid_rkTYKh",
+    "rich_text_p7Brgy",
     "multicolumn_UbJTA7",
     "custom_liquid_NxTXT7",
     "multicolumn_4RqEfa"
