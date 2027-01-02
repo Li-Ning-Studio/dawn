@@ -502,19 +502,19 @@
         "button_JcHrEQ"
       ],
       "custom_css": [
-        ".rich-text{background:#000;color:#fff}",
-        ".rich-text__caption{color:#b9b9b9}",
-        ".rich-text__heading{color:#a66bff!important;font-size:clamp(30px,6vw,50px);font-weight:900;letter-spacing:-1.5px;line-height:1.1}",
-        ".rte{font-size:18px}",
-        ".button{background:#000!important;color:#fff!important;border:2px solid #a66bff;border-radius:50px;opacity:1!important;min-height:60px;padding:0 36px}",
-        ".button:after{box-shadow:none}",
-        "@media(max-width:749px){.rte{font-size:14px;line-height:1.4}.button{min-height:48px;padding:0 24px}}"
+        ".rich-text {background: #000; color: #fff;}",
+        ".rich-text__caption {color: #b9b9b9; font-weight: 600;}",
+        ".rich-text__heading {color: #a66bff !important; font-size: clamp(30px, 6vw, 50px) !important; font-weight: 900; letter-spacing: -1.5px;}",
+        ".rte {font-size: 18px;}",
+        ".button {background: #000; color: #fff !important; border: 2px solid #a66bff !important; border-radius: 50px; opacity: 1 !important; min-height: 60px; padding: 0 36px;}",
+        ".button:after {box-shadow: none;}",
+        "@media (max-width: 749px) {.rte {font-size: 14px; } .button {min-height: 48px; padding: 0 24px; }}"
       ],
       "name": "t:sections.rich-text.presets.name",
       "settings": {
         "desktop_content_position": "center",
         "content_alignment": "center",
-        "color_scheme": "",
+        "color_scheme": "scheme-4",
         "full_width": true,
         "padding_top": 40,
         "padding_bottom": 52
