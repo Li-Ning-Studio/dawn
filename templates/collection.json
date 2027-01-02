@@ -11,9 +11,16 @@
   "sections": {
     "banner": {
       "type": "main-collection-banner",
+      "custom_css": [
+        ".collection-hero__text-wrapper {display: none !important;}",
+        ".collection-hero__inner {padding: 0 !important; max-width: 100% !important;}",
+        ".collection-hero__image-container {width: 100% !important; margin: 0 !important; min-height: 0 !important; aspect-ratio: auto;}",
+        ".collection-hero {padding: 0 !important;}",
+        ".collection-hero__image-container img {position: relative !important; width: 100%; height: auto !important; display: block;}"
+      ],
       "settings": {
         "show_collection_description": false,
-        "show_collection_image": false,
+        "show_collection_image": true,
         "color_scheme": "scheme-1"
       }
     },
