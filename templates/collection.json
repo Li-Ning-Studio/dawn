@@ -9,15 +9,20 @@
  */
 {
   "sections": {
+    "custom_liquid_yzH8gp": {
+      "type": "custom-liquid",
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<style>\n  .collection-hero {\n    display: none !important;\n  }\n\n  .hn-collection-banner {\n    width: 100%;\n    padding: 0;\n    margin: 0;\n    overflow: hidden;\n  }\n\n  .hn-collection-banner img {\n    display: block;\n    width: 100%;\n    height: auto;\n    max-width: none;\n    object-fit: contain;\n    image-rendering: auto;\n    filter: none !important;\n    opacity: 1 !important;\n  }\n\n  .hn-collection-title {\n    padding: clamp(24px, 4vw, 48px);\n    max-width: var(--page-width, 1440px);\n    margin: 0 auto;\n  }\n\n  .hn-collection-title h1 {\n    margin: 0;\n    font-family: inherit;\n    font-size: clamp(26px, 4vw, 40px);\n    font-weight: 600;\n    line-height: 1.2;\n  }\n</style>\n\n{% if collection.image != blank %}\n\n  <div class=\"hn-collection-banner\">\n    <img\n      src=\"{{ collection.image | image_url: width: 3840 }}\"\n      alt=\"{{ collection.title | escape }}\"\n      width=\"{{ collection.image.width }}\"\n      height=\"{{ collection.image.height }}\"\n      loading=\"eager\"\n      fetchpriority=\"high\"\n    >\n  </div>\n\n{% else %}\n\n  <div class=\"hn-collection-title\">\n    <h1>{{ collection.title | escape }}</h1>\n  </div>\n\n{% endif %}",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
     "banner": {
       "type": "main-collection-banner",
-      "custom_css": [
-        ".collection-hero__text-wrapper {display: none !important;}",
-        ".collection-hero__inner {padding: 0 !important; max-width: 100% !important;}",
-        ".collection-hero__image-container {width: 100% !important; margin: 0 !important; min-height: 0 !important; aspect-ratio: auto;}",
-        ".collection-hero {padding: 0 !important;}",
-        ".collection-hero__image-container img {position: relative !important; width: 100%; height: auto !important; display: block;}"
-      ],
+      "disabled": true,
+      "custom_css": [],
       "settings": {
         "show_collection_description": false,
         "show_collection_image": true,
@@ -343,6 +348,7 @@
     }
   },
   "order": [
+    "custom_liquid_yzH8gp",
     "banner",
     "media_kRN3M7",
     "featured_collection_WMmjDn",
