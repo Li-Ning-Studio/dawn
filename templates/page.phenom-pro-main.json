@@ -71,13 +71,13 @@
         "button_wBfhyz"
       ],
       "custom_css": [
-        ".rich-text,a{background:#000;color:#fff!important}",
-        ".rich-text__caption{color:#b9b9b9;font-weight:600}",
-        "h2{color:#a66bff!important;font-size:clamp(30px,6vw,50px)!important;font-weight:900;letter-spacing:-1.5px;line-height:1.1!important}",
-        ".rte{font-size:clamp(14px,2.4vw,18px)}",
-        "a{border:2px solid #a66bff!important;border-radius:50px;opacity:1!important;min-height:clamp(48px,8vw,60px);padding:0 clamp(24px,5vw,36px);margin-top:6px}",
-        "a:after{box-shadow:none}",
-        ".rich-text__blocks>*+*{margin-top:8px!important}"
+        ".rich-text,a {background: #000; color: #fff !important;}",
+        ".rich-text__caption {color: #b9b9b9; font-weight: 600;}",
+        "h2 {color: #a66bff !important; font-size: clamp(30px, 6vw, 50px) !important; font-weight: 900; letter-spacing: -1.5px; line-height: 1.1 !important;}",
+        ".rte {font-size: clamp(14px, 2.4vw, 18px);}",
+        "a {border: 2px solid #a66bff !important; border-radius: 50px; opacity: 1 !important; min-height: clamp(48px, 8vw, 60px); padding: 0 clamp(24px, 5vw, 36px); margin-top: 6px;}",
+        "a:after {box-shadow: none;}",
+        ".rich-text__blocks > * + * {margin-top: 8px !important;}"
       ],
       "name": "t:sections.rich-text.presets.name",
       "settings": {
@@ -85,8 +85,8 @@
         "content_alignment": "center",
         "color_scheme": "",
         "full_width": true,
-        "padding_top": 40,
-        "padding_bottom": 52
+        "padding_top": 60,
+        "padding_bottom": 60
       }
     },
     "hero_component_w9HjW3": {
@@ -126,32 +126,25 @@
         "padding_bottom": 36
       }
     },
-    "rich_text_eRqgyP": {
-      "type": "rich-text",
-      "blocks": {
-        "heading_xxbnWJ": {
-          "type": "heading",
-          "settings": {
-            "heading": "Engineered for every move.",
-            "heading_size": "h0"
-          }
-        }
-      },
-      "block_order": [
-        "heading_xxbnWJ"
-      ],
-      "custom_css": [
-        "h2 {font-weight: 900; font-size: 48px;}",
-        "@media screen and (max-width: 749px) {h2 {font-size: 28px; }}"
-      ],
-      "name": "t:sections.rich-text.presets.name",
+    "studio_text_mb9jKe": {
+      "type": "studio-text",
+      "name": "t:sections.studio-text.presets.name",
       "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
         "color_scheme": "scheme-4",
-        "full_width": true,
+        "subtext": "",
+        "text": "<p><strong>Engineered for every move.</strong></p>",
+        "max_width": 1000,
+        "font_size_desktop": 44,
+        "font_size_mobile": 26,
+        "letter_spacing": -1,
+        "font_weight": 800,
+        "line_height": 1.4,
+        "muted_opacity": 0.5,
+        "text_align": "center",
+        "button_label": "",
+        "button_link": "",
         "padding_top": 20,
-        "padding_bottom": 20
+        "padding_bottom": 12
       }
     },
     "image_with_text_9pHadN": {
@@ -503,13 +496,13 @@
         "button_JcHrEQ"
       ],
       "custom_css": [
-        ".rich-text,a{background:#000;color:#fff!important}",
-        ".rich-text__caption{color:#b9b9b9;font-weight:600}",
-        "h2{color:#a66bff!important;font-size:clamp(30px,6vw,50px)!important;font-weight:900;letter-spacing:-1.5px;line-height:1.1!important}",
-        ".rte{font-size:clamp(14px,2.4vw,18px)}",
-        "a{border:2px solid #a66bff!important;border-radius:50px;opacity:1!important;min-height:clamp(48px,8vw,60px);padding:0 clamp(24px,5vw,36px);margin-top:6px}",
-        "a:after{box-shadow:none}",
-        ".rich-text__blocks>*+*{margin-top:8px!important}"
+        ".rich-text,a {background: #000; color: #fff !important;}",
+        ".rich-text__caption {color: #b9b9b9; font-weight: 600;}",
+        "h2 {color: #a66bff !important; font-size: clamp(30px, 6vw, 50px) !important; font-weight: 900; letter-spacing: -1.5px; line-height: 1.1 !important;}",
+        ".rte {font-size: clamp(14px, 2.4vw, 18px);}",
+        "a {border: 2px solid #a66bff !important; border-radius: 50px; opacity: 1 !important; min-height: clamp(48px, 8vw, 60px); padding: 0 clamp(24px, 5vw, 36px); margin-top: 6px;}",
+        "a:after {box-shadow: none;}",
+        ".rich-text__blocks > * + * {margin-top: 8px !important;}"
       ],
       "name": "t:sections.rich-text.presets.name",
       "settings": {
@@ -530,6 +523,18 @@
         "padding_top": 0,
         "padding_bottom": 0
       }
+    },
+    "countdown_timer_GQ3M83": {
+      "type": "countdown-timer",
+      "disabled": true,
+      "name": "Countdown Timer",
+      "settings": {
+        "title": "Flash Sale Ends Soon!",
+        "end_time": "2027-11-20",
+        "background": "linear-gradient(180deg, rgba(245, 29, 29, 1), rgba(0, 0, 0, 1) 100%)",
+        "text_color": "#ffffff",
+        "padding_top": 24
+      }
     }
   },
   "order": [
@@ -538,7 +543,7 @@
     "rich_text_eVHtV7",
     "hero_component_w9HjW3",
     "studio_text_9taLnC",
-    "rich_text_eRqgyP",
+    "studio_text_mb9jKe",
     "image_with_text_9pHadN",
     "image_with_text_nQaiwG",
     "image_with_text_Mpymp9",
@@ -546,6 +551,7 @@
     "image_with_text_RNbdPA",
     "swipeable_products_zQwHcW",
     "rich_text_cRGx7E",
-    "custom_liquid_eaegB9"
+    "custom_liquid_eaegB9",
+    "countdown_timer_GQ3M83"
   ]
 }
