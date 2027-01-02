@@ -28,30 +28,6 @@
         "padding_bottom": 0
       }
     },
-    "custom_liquid_mbEGzR": {
-      "type": "custom-liquid",
-      "disabled": true,
-      "custom_css": [],
-      "name": "t:sections.custom-liquid.presets.name",
-      "settings": {
-        "custom_liquid": "",
-        "color_scheme": "scheme-4",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "custom_liquid_eXJLmf": {
-      "type": "custom-liquid",
-      "disabled": true,
-      "custom_css": [],
-      "name": "t:sections.custom-liquid.presets.name",
-      "settings": {
-        "custom_liquid": "{% comment %}\n  HNDRD PHENOM PRO\n  Premium Introduction Section\n  Original Shopify Theme Fonts\n  Electric Violet Accent: #A66BFF\n  Pure Black Background\n{% endcomment %}\n\n<style>\n.hn-pp-premium,\n.hn-pp-premium * {\n  box-sizing: border-box;\n}\n\n.hn-pp-premium {\n  --pp-accent: #A66BFF;\n  position: relative;\n  isolation: isolate;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  min-height: 360px;\n  margin: 0;\n  padding: 75px 28px;\n  overflow: hidden;\n  background: #000 !important;\n  color: #fff;\n  font-family: var(--font-body-family, Arial, sans-serif);\n}\n\n.hn-pp-premium__inner {\n  position: relative;\n  z-index: 1;\n  width: 100%;\n  max-width: 1100px;\n  margin: 0 auto;\n  text-align: center;\n}\n\n/* Eyebrow */\n.hn-pp-premium .hn-pp-premium__eyebrow {\n  display: block;\n  margin: 0 0 18px;\n  padding: 0;\n  font-family: inherit !important;\n  font-size: 15px !important;\n  font-weight: 600 !important;\n  font-style: normal !important;\n  letter-spacing: .12em !important;\n  line-height: 1.5 !important;\n  text-transform: uppercase !important;\n  color: #b9b9b9 !important;\n}\n\n/* Solid violet headline, using the original theme font */\n.hn-pp-premium .hn-pp-premium__title {\n  display: block;\n  width: 100%;\n  max-width: 1100px;\n  margin: 0 auto 20px;\n  padding: 0;\n  font-family: inherit !important;\n  font-size: 5rem !important;\n  font-weight: 900 !important;\n  font-style: normal !important;\n  letter-spacing: -1.5px !important;\n  line-height: 1.12 !important;\n  text-align: center !important;\n  text-transform: none !important;\n  overflow-wrap: break-word;\n  text-wrap: balance;\n  background: none !important;\n  color: var(--pp-accent) !important;\n  -webkit-text-fill-color: var(--pp-accent) !important;\n}\n\n.hn-pp-premium .hn-pp-premium__description {\n  display: block;\n  width: 100%;\n  max-width: 720px;\n  margin: 0 auto;\n  padding: 0;\n  font-family: inherit !important;\n  font-size: 18px !important;\n  font-weight: 400 !important;\n  font-style: normal !important;\n  letter-spacing: 0 !important;\n  line-height: 1.65 !important;\n  text-align: center !important;\n  text-transform: none !important;\n  text-wrap: balance;\n  color: #d6d6d6 !important;\n}\n\n/* Premium violet outline CTA */\n.hn-pp-premium .hn-pp-premium__cta,\n.hn-pp-premium .hn-pp-premium__cta:visited {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 28px;\n  min-height: 62px;\n  max-width: 100%;\n  margin-top: 36px;\n  padding: 8px 9px 8px 28px;\n  border: 2px solid var(--pp-accent) !important;\n  border-radius: 999px;\n  background: #000 !important;\n  color: #fff !important;\n  font-family: inherit !important;\n  font-size: 15px !important;\n  font-weight: 600 !important;\n  font-style: normal !important;\n  letter-spacing: .025em !important;\n  line-height: 1.3 !important;\n  text-align: center;\n  text-transform: none !important;\n  text-decoration: none !important;\n  cursor: pointer;\n  -webkit-tap-highlight-color: transparent;\n  transition:\n    background .3s ease,\n    border-color .3s ease,\n    transform .3s ease,\n    box-shadow .3s ease;\n}\n\n.hn-pp-premium .hn-pp-premium__cta-text {\n  display: inline-block;\n  min-width: 0;\n  font-family: inherit !important;\n  font-size: inherit !important;\n  font-weight: inherit !important;\n  line-height: inherit !important;\n  letter-spacing: inherit !important;\n  color: #fff !important;\n}\n\n.hn-pp-premium .hn-pp-premium__arrow {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 44px;\n  height: 44px;\n  flex: 0 0 44px;\n  border-radius: 50%;\n  background: #fff !important;\n  color: #101010 !important;\n  transition: transform .3s ease, background .3s ease;\n}\n\n.hn-pp-premium .hn-pp-premium__arrow svg {\n  display: block;\n  width: 21px;\n  height: 21px;\n}\n\n@media (hover: hover) {\n  .hn-pp-premium .hn-pp-premium__cta:hover {\n    background: rgba(166,107,255,.10) !important;\n    transform: translateY(-3px);\n    box-shadow: 0 8px 28px rgba(166,107,255,.22);\n  }\n  .hn-pp-premium .hn-pp-premium__cta:hover .hn-pp-premium__arrow {\n    transform: translateX(3px);\n  }\n}\n\n.hn-pp-premium .hn-pp-premium__cta:active {\n  transform: scale(.98);\n}\n\n.hn-pp-premium .hn-pp-premium__cta:focus-visible {\n  outline: 2px solid var(--pp-accent);\n  outline-offset: 5px;\n}\n\n/* Tablet */\n@media (min-width: 769px) and (max-width: 1100px) {\n  .hn-pp-premium {\n    min-height: 340px;\n    padding: 65px 28px;\n  }\n  .hn-pp-premium .hn-pp-premium__description {\n    font-size: 15px !important;\n  }\n}\n\n/* Mobile */\n@media (max-width: 768px) {\n  .hn-pp-premium {\n    min-height: 300px;\n    padding: 55px 22px;\n  }\n  .hn-pp-premium__inner {\n    max-width: 480px;\n  }\n  .hn-pp-premium .hn-pp-premium__eyebrow {\n    margin-bottom: 14px;\n    font-size: 10px !important;\n    letter-spacing: .1em !important;\n  }\n  .hn-pp-premium .hn-pp-premium__title {\n    margin-bottom: 16px;\n    line-height: 1.14 !important;\n  }\n  .hn-pp-premium .hn-pp-premium__description {\n    font-size: 14px !important;\n    line-height: 1.55 !important;\n  }\n  .hn-pp-premium .hn-pp-premium__cta,\n  .hn-pp-premium .hn-pp-premium__cta:visited {\n    min-height: 56px;\n    margin-top: 30px;\n    padding: 7px 8px 7px 22px;\n    gap: 18px;\n    font-size: 14px !important;\n  }\n  .hn-pp-premium .hn-pp-premium__arrow {\n    width: 40px;\n    height: 40px;\n    flex-basis: 40px;\n  }\n  .hn-pp-premium .hn-pp-premium__arrow svg {\n    width: 19px;\n    height: 19px;\n  }\n}\n\n@media (max-width: 749px) {\n  .hn-pp-premium .hn-pp-premium__title {\n    font-size: 3.3rem !important;\n  }\n}\n\n@media (max-width: 400px) {\n  .hn-pp-premium {\n    padding: 48px 18px;\n  }\n  .hn-pp-premium .hn-pp-premium__cta,\n  .hn-pp-premium .hn-pp-premium__cta:visited {\n    gap: 12px;\n    padding-left: 18px;\n    font-size: 13px !important;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .hn-pp-premium .hn-pp-premium__cta,\n  .hn-pp-premium .hn-pp-premium__arrow {\n    transition: none !important;\n    transform: none !important;\n  }\n}\n</style>\n\n<section class=\"hn-pp-premium\" aria-label=\"Introducing Phenom Pro\">\n  <div class=\"hn-pp-premium__inner\">\n\n    <p class=\"hn-pp-premium__eyebrow\">\n      INTRODUCING PHENOM PRO\n    </p>\n\n    <h2 class=\"hn-pp-premium__title\">\n      Not for the average.\n    </h2>\n\n    <p class=\"hn-pp-premium__description\">\n      Precision-engineered for uncompromising performance on court.\n    </p>\n\n    <!-- Update the product URL here if the final handle differs. -->\n    <a class=\"hn-pp-premium__cta\"\n       href=\"https://in.hndrd.co/products/phenom-pro\"\n       aria-label=\"Explore Phenom Pro\">\n      <span class=\"hn-pp-premium__cta-text\">EXPLORE PHENOM PRO</span>\n      <span class=\"hn-pp-premium__arrow\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\">\n          <path d=\"M5 12h14m-6-6 6 6-6 6\"\n                stroke=\"currentColor\"\n                stroke-width=\"1.8\"\n                stroke-linecap=\"round\"\n                stroke-linejoin=\"round\"/>\n        </svg>\n      </span>\n    </a>\n\n  </div>\n</section>",
-        "color_scheme": "scheme-4",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
     "rich_text_eVHtV7": {
       "type": "rich-text",
       "blocks": {
@@ -97,11 +73,11 @@
       "custom_css": [
         ".rich-text {background: #000; color: #fff;}",
         ".rich-text__caption {color: #b9b9b9; font-weight: 600;}",
-        ".rich-text__heading {color: #a66bff; font-size: 5rem; font-weight: 900; letter-spacing: -1.5px;}",
-        ".rich-text__text {color: #fff; font-size: 18px;}",
-        ".button {background: #000 !important; color: #fff !important; border: 2px solid #a66bff !important; border-radius: 50px; opacity: 1 !important; min-height: 60px; padding: 0 36px; font-size: 15px;}",
-        ".button:after {box-shadow: none !important;}",
-        "@media (max-width: 749px) {.rich-text__heading {font-size: 3.3rem; }}"
+        ".rich-text__heading {color: #a66bff !important; font-size: clamp(30px, 6vw, 50px) !important; font-weight: 900; letter-spacing: -1.5px;}",
+        ".rte {font-size: 18px;}",
+        ".button {background: #000; color: #fff !important; border: 2px solid #a66bff !important; border-radius: 50px; opacity: 1 !important; min-height: 60px; padding: 0 36px;}",
+        ".button:after {box-shadow: none;}",
+        "@media (max-width: 749px) {.rte {font-size: 14px; } .button {min-height: 48px; padding: 0 24px; }}"
       ],
       "name": "t:sections.rich-text.presets.name",
       "settings": {
@@ -526,13 +502,13 @@
         "button_JcHrEQ"
       ],
       "custom_css": [
-        ".rich-text {background: #000; color: #fff;}",
-        ".rich-text__caption {color: #b9b9b9; font-weight: 600;}",
-        ".rich-text__heading {color: #a66bff; font-size: 5rem; font-weight: 900; letter-spacing: -1.5px;}",
-        ".rich-text__text {color: #fff; font-size: 18px;}",
-        ".button {background: #000 !important; color: #fff !important; border: 2px solid #a66bff !important; border-radius: 50px; opacity: 1 !important; min-height: 60px; padding: 0 36px; font-size: 15px;}",
-        ".button:after {box-shadow: none !important;}",
-        "@media (max-width: 749px) {.rich-text__heading {font-size: 3.3rem; }}"
+        ".rich-text{background:#000;color:#fff}",
+        ".rich-text__caption{color:#b9b9b9}",
+        ".rich-text__heading{color:#a66bff!important;font-size:clamp(30px,6vw,50px);font-weight:900;letter-spacing:-1.5px;line-height:1.1}",
+        ".rte{font-size:18px}",
+        ".button{background:#000!important;color:#fff!important;border:2px solid #a66bff;border-radius:50px;opacity:1!important;min-height:60px;padding:0 36px}",
+        ".button:after{box-shadow:none}",
+        "@media(max-width:749px){.rte{font-size:14px;line-height:1.4}.button{min-height:48px;padding:0 24px}}"
       ],
       "name": "t:sections.rich-text.presets.name",
       "settings": {
@@ -558,8 +534,6 @@
   "order": [
     "main",
     "media_jn7ijW",
-    "custom_liquid_mbEGzR",
-    "custom_liquid_eXJLmf",
     "rich_text_eVHtV7",
     "hero_component_w9HjW3",
     "studio_text_9taLnC",
